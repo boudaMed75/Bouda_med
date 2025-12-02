@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${sujet}">Notification</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+        .header { background: #4CAF50; color: white; padding: 10px; text-align: center; }
+        .content { background: #f9f9f9; padding: 20px; margin: 10px 0; }
+        .footer { text-align: center; padding: 10px; font-size: 12px; color: #666; }
+        .button { background: #4CAF50; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 th:text="${titre}">Notification</h1>
+        </div>
+        
+        <div class="content">
+            <p>Bonjour <span th:text="${nom}">[Nom]</span>,</p>
+            
+            <p th:text="${message}">Votre message ici...</p>
+            
+            <div th:if="${lien}">
+                <p>
+                    <a th:href="${lien}" class="button">Accéder à l'application</a>
+                </p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Cet email a été envoyé automatiquement, merci de ne pas y répondre.</p>
+            <p>&copy; 2024 Votre Société. Tous droits réservés.</p>
+        </div>
+    </div>
+</body>
+</html>

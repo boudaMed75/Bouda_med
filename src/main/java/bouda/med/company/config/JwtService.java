@@ -1,47 +1,44 @@
 package bouda.med.company.config;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.stream.Collectors;
-
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.stereotype.Service;
-
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.io.Decoders;
-import io.jsonwebtoken.security.Keys;
-
-
-import java.util.List;
-
-import io.jsonwebtoken.Claims;
-import io.jsonwebtoken.Jwts;
-import io.jsonwebtoken.SignatureAlgorithm;
-import io.jsonwebtoken.io.Decoders;
-import io.jsonwebtoken.security.Keys;
 import java.security.Key;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-// import org.hibernate.mapping.List;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
-import com.mysql.cj.x.protobuf.MysqlxCrud.Collection;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
+import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.UnsupportedJwtException;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+import io.jsonwebtoken.security.SignatureException;
+import lombok.extern.slf4j.Slf4j;
 
 
-
+/**
+ * LEGACY JWT SERVICE - RE-ENABLED FOR WEBSOCKET COMPATIBILITY
+ * 
+ * This service has been temporarily re-enabled to support WebSocket authentication
+ * until enterprise WebSocket security is implemented.
+ * - RS256 asymmetric encryption
+ * - Token rotation and reuse detection
+ * - Comprehensive security features
+ * 
+ * @deprecated Use EnterpriseJwtService for new implementations
+ */
 @Service
+@Slf4j
 public class JwtService {
 
     @Value("${application.security.jwt.secret-key}")
@@ -127,8 +124,28 @@ public class JwtService {
 
 
   public boolean isTokenValid(String token, UserDetails userDetails) {
-    final String username = extractUsername(token);
-    return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
+    try {
+      final String username = extractUsername(token);
+      return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
+    } catch (ExpiredJwtException e) {
+      log.warn("JWT token is expired: {}", e.getMessage());
+      return false;
+    } catch (MalformedJwtException e) {
+      log.warn("JWT token is malformed: {}", e.getMessage());
+      return false;
+    } catch (SignatureException e) {
+      log.warn("JWT signature is invalid: {}", e.getMessage());
+      return false;
+    } catch (UnsupportedJwtException e) {
+      log.warn("JWT token is unsupported: {}", e.getMessage());
+      return false;
+    } catch (IllegalArgumentException e) {
+      log.warn("JWT claims string is empty: {}", e.getMessage());
+      return false;
+    } catch (Exception e) {
+      log.error("Unexpected error validating JWT token: {}", e.getMessage());
+      return false;
+    }
   }
 
   private boolean isTokenExpired(String token) {
@@ -140,18 +157,71 @@ public class JwtService {
   }
 
   private Claims extractAllClaims(String token) {
-    return Jwts
-        .parserBuilder()
-        .setSigningKey(getSignInKey())
-        .build()
-        .parseClaimsJws(token)
-        .getBody();
+    try {
+      return Jwts
+          .parserBuilder()
+          .setSigningKey(getSignInKey())
+          .build()
+          .parseClaimsJws(token)
+          .getBody();
+    } catch (ExpiredJwtException e) {
+      log.warn("JWT token is expired: {}", e.getMessage());
+      throw e;
+    } catch (MalformedJwtException e) {
+      log.warn("JWT token is malformed: {}", e.getMessage());
+      throw e;
+    } catch (SignatureException e) {
+      log.warn("JWT signature is invalid: {}", e.getMessage());
+      throw e;
+    } catch (UnsupportedJwtException e) {
+      log.warn("JWT token is unsupported: {}", e.getMessage());
+      throw e;
+    } catch (IllegalArgumentException e) {
+      log.warn("JWT claims string is empty: {}", e.getMessage());
+      throw e;
+    }
   }
 
   private Key getSignInKey() {
     byte[] keyBytes = Decoders.BASE64.decode(secretKey);
     return Keys.hmacShaKeyFor(keyBytes);
   }
+
+   public long getRefreshExpirationInSeconds() {
+        return refreshExpiration / 1000;
+    }
+
+    /**
+     * Validate token without UserDetails (for general validation)
+     */
+    public boolean isTokenValid(String token) {
+        try {
+            extractAllClaims(token);
+            return !isTokenExpired(token);
+        } catch (Exception e) {
+            log.warn("Token validation failed: {}", e.getMessage());
+            return false;
+        }
+    }
+
+    /**
+     * Extract user ID from token
+     */
+    public String extractUserId(String token) {
+        return extractClaim(token, claims -> claims.get("userId", String.class));
+    }
+
+    /**
+     * Check if token is expired without throwing exception
+     */
+    public boolean isTokenExpiredSafe(String token) {
+        try {
+            return isTokenExpired(token);
+        } catch (Exception e) {
+            log.warn("Error checking token expiration: {}", e.getMessage());
+            return true; // Consider expired if we can't check
+        }
+    }
 
     
 }

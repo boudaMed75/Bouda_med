@@ -1,13 +1,13 @@
-package bouda.med.company.user.PublicService;
+// package bouda.med.company.user.PublicService;
 
-import java.io.IOException;
+// import java.io.IOException;
 
-import com.itextpdf.text.DocumentException;
+// import com.itextpdf.text.DocumentException;
 
-public interface PublicService {
+// public interface PublicService {
 
-    byte[] getRenioSumary(String id) throws DocumentException, IOException ;
+//     byte[] getRenioSumary(String id) throws DocumentException, IOException ;
 
-    byte[] getRenioSumaryOld(String id) throws DocumentException, IOException ;
+//     byte[] getRenioSumaryOld(String id) throws DocumentException, IOException ;
     
-}
+// }

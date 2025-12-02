@@ -10,9 +10,8 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class AjouterTacheDto {
-
-    private String name ;
-    private String description ;
-    private String chapitre;
-    
+    private String name;
+    private String description;
+    private Boolean completed;
+    private String chapitreId;
 }

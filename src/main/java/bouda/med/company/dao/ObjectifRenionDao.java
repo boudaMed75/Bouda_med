@@ -15,6 +15,7 @@ public interface ObjectifRenionDao extends JpaRepository<Objectif,String> {
     Optional<Objectif> findTopByOrderByIdDesc();
 
     List<Objectif> findByObjRenion(Renion objRenion);
+    List<Objectif> findByObjRenionId(String renionId);
 
 
 }

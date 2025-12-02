@@ -12,7 +12,7 @@ import lombok.NoArgsConstructor;
 @Builder
 
 public class RegisterRes {
-    private Long id ;
+    private String id ;
     private String nom ;
     private String prenom ;
     private String email ;

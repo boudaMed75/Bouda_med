@@ -1,0 +1,363 @@
+{
+\t\"info\": {
+\t\t\"name\": \"Bouda Med Enterprise Auth API\",
+\t\t\"description\": \"Enterprise-grade JWT authentication API with RS256, token rotation, and comprehensive security features.\",
+\t\t\"version\": \"1.0.0\",
+\t\t\"schema\": \"https://schema.getpostman.com/json/collection/v2.1.0/collection.json\"
+\t},
+\t\"variable\": [
+\t\t{
+\t\t\t\"key\": \"baseUrl\",
+\t\t\t\"value\": \"http://localhost:8080\",
+\t\t\t\"type\": \"string\"
+\t\t},
+\t\t{
+\t\t\t\"key\": \"accessToken\",
+\t\t\t\"value\": \"\",
+\t\t\t\"type\": \"string\"
+\t\t},
+\t\t{
+\t\t\t\"key\": \"refreshToken\",
+\t\t\t\"value\": \"\",
+\t\t\t\"type\": \"string\"
+\t\t}
+\t],
+\t\"item\": [
+\t\t{
+\t\t\t\"name\": \"Authentication\",
+\t\t\t\"item\": [
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Health Check\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"GET\",
+\t\t\t\t\t\t\"header\": [],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/health\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"health\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Check if the authentication service is healthy\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Login\",
+\t\t\t\t\t\"event\": [
+\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\"listen\": \"test\",
+\t\t\t\t\t\t\t\"script\": {
+\t\t\t\t\t\t\t\t\"exec\": [
+\t\t\t\t\t\t\t\t\t\"// Store access token for subsequent requests\",
+\t\t\t\t\t\t\t\t\t\"if (pm.response.code === 200) {\",
+\t\t\t\t\t\t\t\t\t\"    const response = pm.response.json();\",
+\t\t\t\t\t\t\t\t\t\"    pm.collectionVariables.set('accessToken', response.accessToken);\",
+\t\t\t\t\t\t\t\t\t\"    \",
+\t\t\t\t\t\t\t\t\t\"    // Extract refresh token from cookies\",
+\t\t\t\t\t\t\t\t\t\"    const cookies = pm.cookies.all();\",
+\t\t\t\t\t\t\t\t\t\"    const refreshTokenCookie = cookies.find(cookie => cookie.name === 'refreshToken');\",
+\t\t\t\t\t\t\t\t\t\"    if (refreshTokenCookie) {\",
+\t\t\t\t\t\t\t\t\t\"        pm.collectionVariables.set('refreshToken', refreshTokenCookie.value);\",
+\t\t\t\t\t\t\t\t\t\"    }\",
+\t\t\t\t\t\t\t\t\t\"    \",
+\t\t\t\t\t\t\t\t\t\"    console.log('Login successful, tokens stored');\",
+\t\t\t\t\t\t\t\t\t\"}\"
+\t\t\t\t\t\t\t\t],
+\t\t\t\t\t\t\t\t\"type\": \"text/javascript\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}
+\t\t\t\t\t],
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"POST\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Content-Type\",
+\t\t\t\t\t\t\t\t\"value\": \"application/json\"
+\t\t\t\t\t\t\t},
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"User-Agent\",
+\t\t\t\t\t\t\t\t\"value\": \"Postman/1.0 (Test Client)\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"body\": {
+\t\t\t\t\t\t\t\"mode\": \"raw\",
+\t\t\t\t\t\t\t\"raw\": \"{\n    \\\"email\\\": \\\"admin@test.com\\\",\n    \\\"password\\\": \\\"admin123\\\",\n    \\\"rememberMe\\\": false\n}\"
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/login\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"login\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Authenticate user and receive access token + refresh token cookie\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Refresh Tokens\",
+\t\t\t\t\t\"event\": [
+\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\"listen\": \"test\",
+\t\t\t\t\t\t\t\"script\": {
+\t\t\t\t\t\t\t\t\"exec\": [
+\t\t\t\t\t\t\t\t\t\"// Update access token after refresh\",
+\t\t\t\t\t\t\t\t\t\"if (pm.response.code === 200) {\",
+\t\t\t\t\t\t\t\t\t\"    const response = pm.response.json();\",
+\t\t\t\t\t\t\t\t\t\"    pm.collectionVariables.set('accessToken', response.accessToken);\",
+\t\t\t\t\t\t\t\t\t\"    console.log('Tokens refreshed successfully');\",
+\t\t\t\t\t\t\t\t\t\"}\"
+\t\t\t\t\t\t\t\t],
+\t\t\t\t\t\t\t\t\"type\": \"text/javascript\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t}
+\t\t\t\t\t],
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"POST\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Content-Type\",
+\t\t\t\t\t\t\t\t\"value\": \"application/json\"
+\t\t\t\t\t\t\t},
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"User-Agent\",
+\t\t\t\t\t\t\t\t\"value\": \"Postman/1.0 (Test Client)\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/refresh\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"refresh\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Refresh access token using refresh token cookie (with rotation)\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Logout\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"POST\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Content-Type\",
+\t\t\t\t\t\t\t\t\"value\": \"application/json\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"body\": {
+\t\t\t\t\t\t\t\"mode\": \"raw\",
+\t\t\t\t\t\t\t\"raw\": \"{\n    \\\"logoutFromAllDevices\\\": false\n}\"
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/logout\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"logout\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Logout user and revoke refresh token\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Logout All Devices\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"POST\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Content-Type\",
+\t\t\t\t\t\t\t\t\"value\": \"application/json\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"body\": {
+\t\t\t\t\t\t\t\"mode\": \"raw\",
+\t\t\t\t\t\t\t\"raw\": \"{\n    \\\"logoutFromAllDevices\\\": true\n}\"
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/logout\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"logout\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Logout user from all devices and revoke all refresh tokens\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t}
+\t\t\t]
+\t\t},
+\t\t{
+\t\t\t\"name\": \"Protected Endpoints\",
+\t\t\t\"item\": [
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Get User Sessions\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"GET\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Authorization\",
+\t\t\t\t\t\t\t\t\"value\": \"Bearer {{accessToken}}\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/sessions\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"sessions\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Get current user's active sessions\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Revoke Session\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"DELETE\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Authorization\",
+\t\t\t\t\t\t\t\t\"value\": \"Bearer {{accessToken}}\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/sessions/session-id-here\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"sessions\", \"session-id-here\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Revoke a specific session\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t}
+\t\t\t]
+\t\t},
+\t\t{
+\t\t\t\"name\": \"Error Scenarios\",
+\t\t\t\"item\": [
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Login - Invalid Credentials\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"POST\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Content-Type\",
+\t\t\t\t\t\t\t\t\"value\": \"application/json\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"body\": {
+\t\t\t\t\t\t\t\"mode\": \"raw\",
+\t\t\t\t\t\t\t\"raw\": \"{\n    \\\"email\\\": \\\"admin@test.com\\\",\n    \\\"password\\\": \\\"wrongpassword\\\"\n}\"
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/login\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"login\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Test authentication failure with wrong password\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Access Protected Without Token\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"GET\",
+\t\t\t\t\t\t\"header\": [],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/sessions\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"sessions\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Test unauthorized access without token\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Access Protected With Invalid Token\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"GET\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Authorization\",
+\t\t\t\t\t\t\t\t\"value\": \"Bearer invalid.token.here\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/sessions\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"sessions\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Test access with malformed/invalid token\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t},
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"Refresh With Invalid Token\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"POST\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Content-Type\",
+\t\t\t\t\t\t\t\t\"value\": \"application/json\"
+\t\t\t\t\t\t\t},
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Cookie\",
+\t\t\t\t\t\t\t\t\"value\": \"refreshToken=invalid.refresh.token\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/refresh\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"refresh\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Test refresh with invalid refresh token\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t}
+\t\t\t]
+\t\t},
+\t\t{
+\t\t\t\"name\": \"CORS Testing\",
+\t\t\t\"item\": [
+\t\t\t\t{
+\t\t\t\t\t\"name\": \"CORS Preflight Request\",
+\t\t\t\t\t\"request\": {
+\t\t\t\t\t\t\"method\": \"OPTIONS\",
+\t\t\t\t\t\t\"header\": [
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Origin\",
+\t\t\t\t\t\t\t\t\"value\": \"http://localhost:3000\"
+\t\t\t\t\t\t\t},
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Access-Control-Request-Method\",
+\t\t\t\t\t\t\t\t\"value\": \"POST\"
+\t\t\t\t\t\t\t},
+\t\t\t\t\t\t\t{
+\t\t\t\t\t\t\t\t\"key\": \"Access-Control-Request-Headers\",
+\t\t\t\t\t\t\t\t\"value\": \"Content-Type, Authorization\"
+\t\t\t\t\t\t\t}
+\t\t\t\t\t\t],
+\t\t\t\t\t\t\"url\": {
+\t\t\t\t\t\t\t\"raw\": \"{{baseUrl}}/api/v1/auth/login\",
+\t\t\t\t\t\t\t\"host\": [\"{{baseUrl}}\"],
+\t\t\t\t\t\t\t\"path\": [\"api\", \"v1\", \"auth\", \"login\"]
+\t\t\t\t\t\t},
+\t\t\t\t\t\t\"description\": \"Test CORS preflight request handling\"
+\t\t\t\t\t},
+\t\t\t\t\t\"response\": []
+\t\t\t\t}
+\t\t\t]
+\t\t}
+\t],
+\t\"event\": [
+\t\t{
+\t\t\t\"listen\": \"prerequest\",
+\t\t\t\"script\": {
+\t\t\t\t\"type\": \"text/javascript\",
+\t\t\t\t\"exec\": [
+\t\t\t\t\t\"// Global pre-request script\",
+\t\t\t\t\t\"console.log('Request to: ' + pm.request.url.toString());\"
+\t\t\t\t]
+\t\t\t}
+\t\t},
+\t\t{
+\t\t\t\"listen\": \"test\",
+\t\t\t\"script\": {
+\t\t\t\t\"type\": \"text/javascript\",
+\t\t\t\t\"exec\": [
+\t\t\t\t\t\"// Global test script\",
+\t\t\t\t\t\"console.log('Response status: ' + pm.response.code);\"
+\t\t\t\t]
+\t\t\t}
+\t\t}
+\t]
+}

@@ -1,45 +1,62 @@
 package bouda.med.company.controller.User;
 
-import java.util.List;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-
-import bouda.med.company.DTO.modules.ModuleResSimple;
-import bouda.med.company.models.Modules;
-import bouda.med.company.user.EmployeService.EmployeService;
+import bouda.med.company.DTO.ModulesDTO.ModulesDto;
+import bouda.med.company.DTO.ModulesDTO.ModulesReDto;
+import bouda.med.company.encadrantsServices.modulesServices.ModuleService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/user/modules")
-@PreAuthorize("hasRole('USER')")
 @RequiredArgsConstructor
-
+@PreAuthorize("hasRole('USER')")
 public class ModuleUserController {
 
-    @Autowired
-    private EmployeService employeService;
+    private final ModuleService moduleService;
 
-
-    @GetMapping("/getModuleActuelle")
-    public ResponseEntity<List<Modules>> getModulesActuelle(){
-        return ResponseEntity.ok(employeService.getModulesDansProjetActuelle());
+    @GetMapping("/my")
+    public List<ModulesReDto> getMyModules() {
+        return moduleService.getAllModules();
     }
 
-    @GetMapping("/getAllModules")
-    public ResponseEntity<List<Modules>> getAllModules(){
-        return ResponseEntity.ok(employeService.getAllModules());
+    @GetMapping("/my/project/{projectId}")
+    public List<ModulesReDto> getMyModulesByProject(@PathVariable String projectId) {
+        return moduleService.getCurrentUserModulesByProject(projectId);
     }
 
-    @GetMapping("/getModuleByProjects")
-    public ResponseEntity<List<Modules>> getAllModulesByProjects(@RequestParam String id){
-        return ResponseEntity.ok(employeService.getModulesParProjet(id));
+    @GetMapping("/my/active-projects")
+    public List<ModulesReDto> getMyModulesInActiveProjects() {
+        return moduleService.getCurrentUserModulesInActiveProjects();
     }
 
-    
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ModulesDto createModule(@RequestBody ModulesDto modulesDto) {
+        return moduleService.createModules(modulesDto);
+    }
+
+    @PutMapping("/{id}")
+    public ModulesDto updateModule(@PathVariable String id, @RequestBody ModulesDto modulesDto) {
+        return moduleService.updateModules(id, modulesDto);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteModule(@PathVariable String id) {
+        moduleService.deleteModules(id);
+    }
+
+    @GetMapping("/{id}")
+    public ModulesDto getModuleById(@PathVariable String id) {
+        return moduleService.getModulesById(id);
+    }
+
+    @GetMapping("/project/{projectId}")
+    public List<ModulesReDto> getModulesByProjectId(@PathVariable String projectId) {
+        return moduleService.getModulessByProjectId(projectId);
+    }
 }

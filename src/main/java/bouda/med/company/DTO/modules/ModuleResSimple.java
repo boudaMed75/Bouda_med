@@ -20,11 +20,8 @@ public class ModuleResSimple {
     private String description ;
     private Date start_date;
     private Date end_date ;
-    private Boolean is_active ;
     private Double note_mo;
-
-    private User user;
+    private String reponsable;
     private String project_name ;
-    private String project_id ;
     
 }
