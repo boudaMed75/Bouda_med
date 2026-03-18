@@ -1,7 +1,9 @@
 package bouda.med.company.services.Renion;
 
 import bouda.med.company.DTO.Renion.AjouterRenionReqDto;
+import bouda.med.company.DTO.Renion.AnnulerRenionDto;
 import bouda.med.company.DTO.Renion.RenionResDto;
+import bouda.med.company.DTO.Renion.ReporterRenionDto;
 import bouda.med.company.models.Participant;
 import bouda.med.company.user.User;
 import java.util.List;
@@ -16,6 +18,9 @@ public interface RenionService {
     RenionResDto updateRenion(String id, AjouterRenionReqDto renionDto);
     void deleteRenion(String id);
     List<RenionResDto> getRenionsByProjet(String projetId);
+
+    RenionResDto reporterRenion(String id, ReporterRenionDto reportDto);
+    void annulerRenion(String id, AnnulerRenionDto annulerDto);
     
     // New methods for participant management
     

@@ -1,0 +1,85 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------------------< [0;36mbouda.med:company[0;1m >--------------------------[m
+[[1;34mINFO[m] [1mBuilding company 0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m>>> [0;32mspring-boot-maven-plugin:3.3.0:run[m [1m(default-cli)[0;1m > [0;1mtest-compile[m @ [36mcompany[0;1m >>>[m
+[[1;33mWARNING[m] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mgit-commit-id-maven-plugin:5.0.0:revision[m [1m(default)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] dotGitDirectory /root/nvm/.git
+[[1;34mINFO[m] Collected git.build.user.name with value boudaMed75
+[[1;34mINFO[m] Collected git.build.user.email with value boudamohamed060@gmail.com
+[[1;34mINFO[m] Collected git.branch with value result-s7
+[[1;34mINFO[m] --always = true
+[[1;34mINFO[m] --dirty = -dirty
+[[1;34mINFO[m] --abbrev = 7
+[[1;34mINFO[m] Tag refs [[]]
+[[1;34mINFO[m] Created map: [{}]
+[[1;34mINFO[m] evalCommit is [0e202a2eb5c360b27e902e0deb3bd83655751af4]
+[[1;34mINFO[m] Collected git.commit.id.describe with value 0e202a2-dirty
+[[1;34mINFO[m] Collected git.commit.id.describe-short with value 0e202a2-dirty
+[[1;34mINFO[m] Collected git.commit.id with value 0e202a2eb5c360b27e902e0deb3bd83655751af4
+[[1;34mINFO[m] Collected git.commit.id.abbrev with value 0e202a2
+[[1;34mINFO[m] Collected git.dirty with value true
+[[1;34mINFO[m] Collected git.commit.user.name with value boudaMed75
+[[1;34mINFO[m] Collected git.commit.user.email with value boudamohamed060@gmail.com
+[[1;34mINFO[m] Collected git.commit.message.full with value result s7
+[[1;34mINFO[m] Collected git.commit.message.short with value result s7
+[[1;34mINFO[m] Collected git.commit.time with value 2026-02-16T16:27:42+0000
+[[1;34mINFO[m] Collected git.commit.author.time with value 2026-02-16T16:24:13+0000
+[[1;34mINFO[m] Collected git.commit.committer.time with value 2026-02-16T16:24:13+0000
+[[1;34mINFO[m] Collected git.remote.origin.url with value https://github.com/zoulikhaelfarissi03-eng/Bouda_med.git
+[[1;34mINFO[m] Collected git.tags with value 
+[[1;34mINFO[m] evalCommit is [0e202a2eb5c360b27e902e0deb3bd83655751af4]
+[[1;34mINFO[m] Tag refs [[]]
+[[1;34mINFO[m] Created map: [{}]
+[[1;34mINFO[m] Collected git.closest.tag.name with value 
+[[1;34mINFO[m] evalCommit is [0e202a2eb5c360b27e902e0deb3bd83655751af4]
+[[1;34mINFO[m] Tag refs [[]]
+[[1;34mINFO[m] Created map: [{}]
+[[1;34mINFO[m] Collected git.closest.tag.commit.count with value 
+[[1;34mINFO[m] Collected git.total.commit.count with value 9
+[[1;34mINFO[m] Collected git.local.branch.ahead with value NO_REMOTE
+[[1;34mINFO[m] Collected git.local.branch.behind with value NO_REMOTE
+[[1;34mINFO[m] Collected git.build.time with value 2026-03-16T22:35:06+0000
+[[1;34mINFO[m] Collected git.build.version with value 0.0.1-SNAPSHOT
+[[1;34mINFO[m] Collected git.build.host with value lkns-care
+[[1;34mINFO[m] including property git.tags in results
+[[1;34mINFO[m] including property git.build.version in results
+[[1;34mINFO[m] including property git.branch in results
+[[1;34mINFO[m] including property git.build.host in results
+[[1;34mINFO[m] including property git.commit.id in results
+[[1;34mINFO[m] including property git.commit.user.email in results
+[[1;34mINFO[m] including property git.local.branch.behind in results
+[[1;34mINFO[m] including property git.commit.author.time in results
+[[1;34mINFO[m] including property git.build.user.name in results
+[[1;34mINFO[m] including property git.dirty in results
+[[1;34mINFO[m] including property git.closest.tag.commit.count in results
+[[1;34mINFO[m] including property git.commit.user.name in results
+[[1;34mINFO[m] including property git.commit.id.abbrev in results
+[[1;34mINFO[m] including property git.commit.id.describe-short in results
+[[1;34mINFO[m] including property git.total.commit.count in results
+[[1;34mINFO[m] including property git.commit.id.describe in results
+[[1;34mINFO[m] including property git.build.user.email in results
+[[1;34mINFO[m] including property git.commit.message.short in results
+[[1;34mINFO[m] including property git.commit.committer.time in results
+[[1;34mINFO[m] including property git.closest.tag.name in results
+[[1;34mINFO[m] including property git.local.branch.ahead in results
+[[1;34mINFO[m] including property git.commit.time in results
+[[1;34mINFO[m] including property git.build.time in results
+[[1;34mINFO[m] including property git.commit.message.full in results
+[[1;34mINFO[m] including property git.remote.origin.url in results
+[[1;34mINFO[m] Reading existing properties file [/root/nvm/target/classes/git.properties] (for module company)...
+[[1;34mINFO[m] Properties file [/root/nvm/target/classes/git.properties] is up-to-date (for module company)...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mproperties-maven-plugin:1.1.0:read-project-properties[m [1m(default)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 10 resources from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged source code[m.
+[[1;34mINFO[m] Compiling 647 source files with javac [debug parameters release 17] to target/classes

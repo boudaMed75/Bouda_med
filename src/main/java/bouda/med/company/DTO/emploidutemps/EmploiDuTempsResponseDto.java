@@ -3,6 +3,7 @@ package bouda.med.company.DTO.emploidutemps;
 import java.util.Date;
 import java.util.List;
 
+import bouda.med.company.models.TypeEmploiDuTemps;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -23,6 +24,7 @@ public class EmploiDuTempsResponseDto {
     private String projetId;
     private String projetNom;
     private int nombreSeances;
+    private TypeEmploiDuTemps type;
     private List<SeanceResponseDto> seances;
     
     // Statistiques

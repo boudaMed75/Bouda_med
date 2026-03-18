@@ -21,6 +21,7 @@ public class SeanceResponseDto {
     private Seance.JourSemaine jourSemaine;
     private Date dateSeance;
     private Seance.StatusSeance statusSeance;
+    private Seance.TypeSeance typeSeance;
     private String salle;
     private String notes;
     private Integer dureeMinutes;

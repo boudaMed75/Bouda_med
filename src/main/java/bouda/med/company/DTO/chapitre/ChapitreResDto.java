@@ -16,6 +16,8 @@ public class ChapitreResDto {
     private String name;
     private String description;
     private String chapitreContent;
+    private int order;
     private List<TachesResDto> taches;
     private String sousModuleId; // Ajouté pour référence
+    private bouda.med.company.models.enums.StepType stepType;
 }

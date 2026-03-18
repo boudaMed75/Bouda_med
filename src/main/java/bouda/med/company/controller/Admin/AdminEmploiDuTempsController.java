@@ -16,11 +16,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import bouda.med.company.DTO.emploidutemps.CreateSeanceRequestDto;
 import bouda.med.company.DTO.emploidutemps.EmploiDuTempsRequestDto;
 import bouda.med.company.DTO.emploidutemps.EmploiDuTempsResponseDto;
 import bouda.med.company.DTO.emploidutemps.SeanceResponseDto;
 import bouda.med.company.models.EmploiDuTemps;
 import bouda.med.company.models.Seance;
+import bouda.med.company.models.TypeEmploiDuTemps;
 import bouda.med.company.repositories.SeanceRepository;
 import bouda.med.company.services.emploidutemps.EmploiDuTempsService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -58,7 +60,8 @@ public class AdminEmploiDuTempsController {
                 request.getNom(),
                 request.getDescription(),
                 request.getDateDebut(),
-                request.getDateFin()
+                request.getDateFin(),
+                TypeEmploiDuTemps.NORMAL
             );
             
             EmploiDuTempsResponseDto response = convertToResponseDto(emploiDuTemps);
@@ -67,6 +70,47 @@ public class AdminEmploiDuTempsController {
             
         } catch (RuntimeException e) {
             log.error("Erreur lors de la création de l'emploi du temps: {}", e.getMessage());
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+
+    /**
+     * Récupérer un emploi du temps spécifique par son ID
+     */
+    @GetMapping("/{id}")
+    @Operation(summary = "Récupérer un emploi du temps par ID", description = "Obtenir les détails complets et les statistiques d'un emploi du temps via son ID")
+    public ResponseEntity<EmploiDuTempsResponseDto> getEmploiDuTempsById(@PathVariable String id) {
+        try {
+            // On appelle la méthode du service qui retourne déjà le DTO complet avec les stats
+            EmploiDuTempsResponseDto response = emploiDuTempsService.getEmploiDuTempsById(id);
+            return ResponseEntity.ok(response);
+            
+        } catch (RuntimeException e) {
+            // Si l'ID n'est pas trouvé (le service lance une RuntimeException)
+            log.error("Impossible de récupérer l'emploi du temps {}: {}", id, e.getMessage());
+            return ResponseEntity.notFound().build();
+        }
+    }
+
+    /**
+     * Ajouter manuellement une séance à un emploi du temps
+     */
+    @PostMapping("/{emploiDuTempsId}/seances")
+    @Operation(summary = "Ajouter une séance", description = "Ajouter une nouvelle séance manuellement à un emploi du temps existant")
+    public ResponseEntity<SeanceResponseDto> ajouterSeance(
+            @PathVariable String emploiDuTempsId,
+            @Valid @RequestBody CreateSeanceRequestDto request) {
+        
+        log.info("Ajout d'une séance pour l'emploi du temps: {}", emploiDuTempsId);
+        
+        try {
+            SeanceResponseDto seanceCreee = emploiDuTempsService.ajouterSeance(emploiDuTempsId, request);
+            return ResponseEntity.status(HttpStatus.CREATED).body(seanceCreee);
+            
+        } catch (RuntimeException e) {
+            log.error("Erreur lors de l'ajout de la séance: {}", e.getMessage());
+            // Vous pouvez retourner badRequest ou un message d'erreur plus précis selon votre gestion d'erreurs
             return ResponseEntity.badRequest().build();
         }
     }
@@ -87,12 +131,17 @@ public class AdminEmploiDuTempsController {
     
 
     @GetMapping("/projet/{projetId}")
-    @Operation(summary = "Récupérer l'emploi du temps d'un projet", description = "Obtenir l'emploi du temps associé à un projet")
-    public ResponseEntity<EmploiDuTempsResponseDto> getEmploiDuTempsParProjet(@PathVariable String projetId) {
+    @Operation(summary = "Récupérer les emplois du temps d'un projet", description = "Obtenir les emplois du temps associés à un projet")
+    public ResponseEntity<List<EmploiDuTempsResponseDto>> getEmploiDuTempsParProjet(@PathVariable String projetId) {
         
-        return emploiDuTempsService.getEmploiDuTempsParProjet(projetId)
-                .map(emploi -> ResponseEntity.ok(convertToResponseDto(emploi)))
-                .orElse(ResponseEntity.notFound().build());
+        List<EmploiDuTemps> edtList = emploiDuTempsService.getEmploiDuTempsParProjet(projetId);
+        if (edtList.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+        List<EmploiDuTempsResponseDto> response = edtList.stream()
+                .map(this::convertToResponseDto)
+                .collect(Collectors.toList());
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -204,7 +253,8 @@ public class AdminEmploiDuTempsController {
                 .estActif(emploi.getEstActif())
                 .projetId(emploi.getProjet() != null ? emploi.getProjet().getProjectID() : null)
                 .projetNom(emploi.getProjet() != null ? emploi.getProjet().getName() : null)
-                .nombreSeances(emploi.getNombreSeances())
+                // .nombreSeances(emploi.getNombreSeances())
+                
                 .seancesPlannifiees(seanceRepository.countByEmploiDuTempsIdAndStatus(emploi.getId(), Seance.StatusSeance.PLANIFIEE))
                 .seancesTerminees(seanceRepository.countByEmploiDuTempsIdAndStatus(emploi.getId(), Seance.StatusSeance.TERMINEE))
                 .seancesAnnulees(seanceRepository.countByEmploiDuTempsIdAndStatus(emploi.getId(), Seance.StatusSeance.ANNULEE))

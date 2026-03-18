@@ -41,6 +41,7 @@ public class ChapitreUserService {
                 .name(dto.getName())
                 .description(dto.getDescription())
                 .sousModules(sousModule)
+                .order(dto.getOrder())
                 .build();
 
         Chapitre saved = chapitreRepository.save(chapitre);
@@ -50,7 +51,7 @@ public class ChapitreUserService {
     public ChapitreAvecTachesResDto createChapitreAvecTaches(AjouterChapitreAvecTachesDto dto) {
         //accessChecker.verifyAccessToEntity(dto.getSousModuleId(), SousModules.class);
 
-        SousModules sousModule = sousModulesRepository.findById(dto.getSousModuleId())
+        SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
                 .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
 
         // Create the chapter
@@ -58,6 +59,7 @@ public class ChapitreUserService {
                 .name(dto.getName())
                 .description(dto.getDescription())
                 .sousModules(sousModule)
+                .order(dto.getOrder())
                 .build();
 
         Chapitre savedChapitre = chapitreRepository.save(chapitre);

@@ -20,4 +20,6 @@ public class TachesResDto {
     private String markDowmn;
     private int tacheOrder;
     private LocalDateTime dateValidation;
+    private java.util.List<TaskSubmissionDto> submissions;
+    private bouda.med.company.models.enums.StepType stepType;
 }

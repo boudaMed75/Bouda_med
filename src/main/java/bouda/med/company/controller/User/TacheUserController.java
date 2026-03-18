@@ -3,6 +3,7 @@ package bouda.med.company.controller.User;
 import bouda.med.company.DTO.SousModule.SousModuleTaskStatsDto;
 import bouda.med.company.DTO.tache.AjouterTacheDto;
 import bouda.med.company.DTO.tache.TachesResDto;
+import bouda.med.company.DTO.tache.TaskSubmissionDto;
 import bouda.med.company.encadrantsServices.tacheService.TacheUserService;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -33,6 +34,13 @@ public class TacheUserController {
     public ResponseEntity<TachesResDto> createTache(@RequestBody AjouterTacheDto dto) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(tacheService.createTache(dto));
+    }
+
+    @PostMapping("/batch")
+    @Operation(summary = "Créer plusieurs tâches simultanément pour un même chapitre")
+    public ResponseEntity<List<TachesResDto>> createMultipleTaches(@RequestBody List<AjouterTacheDto> dtos) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(tacheService.createMultipleTaches(dtos));
     }
 
     @GetMapping("/{id}")
@@ -98,8 +106,6 @@ public class TacheUserController {
         return ResponseEntity.ok(tacheService.getTachePosition(id));
     }
 
-
-
     // Dans TacheUserController.java
 
     @GetMapping("/{tacheId}/chapitre/{chapitreId}")
@@ -111,7 +117,6 @@ public class TacheUserController {
         return ResponseEntity.ok(tacheService.getTacheByIdAndChapitreId(tacheId, chapitreId));
     }
 
-
     // Dans TacheUserController.java
 
     @PostMapping("/{id}/validate")
@@ -119,7 +124,7 @@ public class TacheUserController {
     public ResponseEntity<TachesResDto> validateTache(
             @PathVariable String id,
             @RequestBody String markdown) {
-        return ResponseEntity.ok(tacheService.validateTache(id,markdown));
+        return ResponseEntity.ok(tacheService.validateTache(id, markdown));
     }
 
     @GetMapping("/{id}/validate/check")
@@ -139,11 +144,37 @@ public class TacheUserController {
     public ResponseEntity<String> getMarkdownHtml(@PathVariable String id) {
         return ResponseEntity.ok(tacheService.getMarkdownHtml(id));
     }
-    
+
     // New endpoint for submodule task statistics
     @GetMapping("/statistics/submodule")
     @Operation(summary = "Récupérer les statistiques des tâches par sous-module pour l'utilisateur connecté")
     public ResponseEntity<List<SousModuleTaskStatsDto>> getTaskStatisticsBySubmodule() {
         return ResponseEntity.ok(tacheService.getTaskStatisticsBySubmodule());
+    }
+
+    @PostMapping("/{id}/submissions")
+    @Operation(summary = "Soumettre un travail (HTML ou LaTeX) pour une tâche")
+    public ResponseEntity<TaskSubmissionDto> submitTache(
+            @PathVariable String id,
+            @RequestBody TaskSubmissionDto submissionDto) {
+        return ResponseEntity.ok(tacheService.submitTask(id, submissionDto.getContent(), submissionDto.getType()));
+    }
+
+    @GetMapping("/{id}/submissions")
+    @Operation(summary = "Récupérer toutes les soumissions d'une tâche")
+    public ResponseEntity<List<TaskSubmissionDto>> getTaskSubmissions(@PathVariable String id) {
+        return ResponseEntity.ok(tacheService.getTaskSubmissions(id));
+    }
+
+    @GetMapping("/project/{projectId}/current")
+    @Operation(summary = "Récupérer les tâches courantes (non terminées) pour un projet")
+    public ResponseEntity<List<TachesResDto>> getCurrentTasks(@PathVariable String projectId) {
+        return ResponseEntity.ok(tacheService.getEncadrantTasks(projectId, false));
+    }
+
+    @GetMapping("/project/{projectId}/archived")
+    @Operation(summary = "Récupérer les tâches archivées (terminées) pour un projet")
+    public ResponseEntity<List<TachesResDto>> getArchivedTasks(@PathVariable String projectId) {
+        return ResponseEntity.ok(tacheService.getEncadrantTasks(projectId, true));
     }
 }

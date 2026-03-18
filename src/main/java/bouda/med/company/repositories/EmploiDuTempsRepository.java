@@ -1,7 +1,6 @@
 package bouda.med.company.repositories;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -14,9 +13,9 @@ import bouda.med.company.models.EmploiDuTemps;
 public interface EmploiDuTempsRepository extends JpaRepository<EmploiDuTemps, String> {
     
     /**
-     * Trouve l'emploi du temps par ID de projet
+     * Trouve les emplois du temps par ID de projet
      */
-    Optional<EmploiDuTemps> findByProjetProjectID(String projetId);
+    List<EmploiDuTemps> findByProjetProjectID(String projetId);
     
     /**
      * Trouve tous les emplois du temps actifs

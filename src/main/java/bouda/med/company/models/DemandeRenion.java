@@ -14,7 +14,10 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import lombok.EqualsAndHashCode;
+
 @Data
+@EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -25,19 +28,17 @@ public class DemandeRenion extends AuditableEntity {
 
     @Id
     private Long id;
-    
-    @EncryptedField
-    private String name ; 
-    
-    @EncryptedField
-    private String content ; 
 
     @EncryptedField
-    private String sous_module_id ;
+    private String name;
 
     @EncryptedField
-    private String status ;
+    private String content;
 
-    
-    
+    @EncryptedField
+    private String sous_module_id;
+
+    @EncryptedField
+    private String status;
+
 }

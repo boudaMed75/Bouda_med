@@ -9,158 +9,123 @@ import com.fasterxml.jackson.annotation.JsonManagedReference;
 
 import bouda.med.company.models.Projet;
 import bouda.med.company.models.audit.AuditableEntity;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.Table;
-import jakarta.persistence.Temporal;
-import jakarta.persistence.TemporalType;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
-import lombok.ToString;
+import jakarta.persistence.*;
+import lombok.*;
 
-/**
- * Entity representing the file structure of a project.
- * Each project has one file structure containing directories for meetings and modules.
- */
 @Entity
 @Table(name = "projet_file_structures")
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@EqualsAndHashCode(callSuper = true, exclude = {"projet", "directories"})
-@ToString(exclude = {"projet", "directories"})
+@EqualsAndHashCode(callSuper = true, exclude = { "projet", "rootDirectory" })
+@ToString(exclude = { "projet", "rootDirectory" })
 public class ProjetFileStructure extends AuditableEntity {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id")
     private String id;
-    
-    @Column(name = "nom", nullable = false, length = 255)
+
+    @Column(name = "nom", nullable = false)
     private String nom;
-    
-    @Column(name = "description", columnDefinition = "TEXT")
-    private String description;
-    
-    @Column(name = "structure_version", nullable = false)
-    @Builder.Default
-    private Integer structureVersion = 1;
-    
-    @Column(name = "taille_totale_bytes")
-    @Builder.Default
-    private Long tailleTotaleBytes = 0L;
-    
-    @Column(name = "nombre_total_fichiers")
-    @Builder.Default
-    private Integer nombreTotalFichiers = 0;
-    
-    @Column(name = "est_actif", nullable = false)
+
+    @Column(name = "est_actif")
     @Builder.Default
     private Boolean estActif = true;
-    
-    @Column(name = "encryption_enabled", nullable = false)
-    @Builder.Default
-    private Boolean encryptionEnabled = true;
-    
-    @Column(name = "compression_enabled", nullable = false)
-    @Builder.Default
-    private Boolean compressionEnabled = true;
-    
-    @Column(name = "derniere_synchronisation")
-    @Temporal(TemporalType.TIMESTAMP)
-    private Date derniereSynchronisation;
-    
-    // Relationship with Projet (One-to-One)
+
+    // Lien vers le Projet (Parent)
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "projet_id", nullable = false, unique = true)
     @JsonBackReference
     private Projet projet;
-    
-    // Relationship with FileDirectory (One-to-Many)
-    @OneToMany(mappedBy = "projetFileStructure", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+
+    // Lien vers la Racine unique (Le dossier "/")
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    @JoinColumn(name = "root_directory_id")
     @JsonManagedReference
-    @Builder.Default
-    private List<FileDirectory> directories = new ArrayList<>();
-    
+    private FileDirectory rootDirectory;
+
     /**
-     * Gets the meetings directory.
+     * Initialise l'arborescence standard :
+     * 1. Racine
+     * 2. Réunions
+     * 3. Modules
+     * 4. Gestion RH
+     * 5. Finance -> Bilans Financiers
      */
-    public FileDirectory getMeetingsDirectory() {
-        return directories.stream()
-                .filter(dir -> FileDirectory.DirectoryType.MEETINGS.equals(dir.getType()))
-                .findFirst()
-                .orElse(null);
-    }
-    
-    /**
-     * Gets the modules directory.
-     */
-    public FileDirectory getModulesDirectory() {
-        return directories.stream()
-                .filter(dir -> FileDirectory.DirectoryType.MODULES.equals(dir.getType()))
-                .findFirst()
-                .orElse(null);
-    }
-    
-    /**
-     * Adds a directory to the structure.
-     */
-    public void addDirectory(FileDirectory directory) {
-        if (directories == null) {
-            directories = new ArrayList<>();
+    public void initializeStandardTree() {
+        // 1. Création Racine "/"
+        this.rootDirectory = FileDirectory.builder()
+                .nom("Racine")
+                .cheminComplet("/")
+                .type(FileDirectory.DirectoryType.ROOT)
+                .niveauProfondeur(0)
+                .estProtege(true)
+                .projetFileStructure(this)
+                .build();
+
+        // 2. Dossier Réunions
+        FileDirectory reunionsDir = createSystemDirectory(rootDirectory, "Réunions",
+                FileDirectory.DirectoryType.MEETINGS, "PVs de réunions");
+
+        // 2.1 Sous-dossiers par type de réunion
+        for (bouda.med.company.models.Renion.TypeReunion type : bouda.med.company.models.Renion.TypeReunion.values()) {
+            createSystemDirectory(reunionsDir, type.name(), FileDirectory.DirectoryType.MEETINGS,
+                    "Réunions de type " + type.name());
         }
-        directories.add(directory);
-        directory.setProjetFileStructure(this);
+
+        // 3. Dossier Modules (Conteneur global)
+        createSystemDirectory(rootDirectory, "Modules", FileDirectory.DirectoryType.MODULES_ROOT, "Espace pédagogique");
+
+        // 4. Dossier RH
+        createSystemDirectory(rootDirectory, "Gestion RH", FileDirectory.DirectoryType.HR_ROOT, "Contrats et infos RH");
+
+        // 5. Dossier Finance
+        FileDirectory financeDir = createSystemDirectory(rootDirectory, "Finance",
+                FileDirectory.DirectoryType.FINANCE_ROOT, "Gestion financière");
+
+        // 5.1 Sous-dossier Bilans (dans Finance)
+        createSystemDirectory(financeDir, "Bilans Financiers", FileDirectory.DirectoryType.FINANCIAL_BALANCE,
+                "Bilans annuels et mensuels");
     }
-    
-    /**
-     * Removes a directory from the structure.
-     */
-    public void removeDirectory(FileDirectory directory) {
-        if (directories != null) {
-            directories.remove(directory);
-            directory.setProjetFileStructure(null);
+
+    // Helper pour créer un dossier proprement
+    private FileDirectory createSystemDirectory(FileDirectory parent, String name, FileDirectory.DirectoryType type,
+            String desc) {
+        FileDirectory dir = FileDirectory.builder()
+                .nom(name)
+                .description(desc)
+                .type(type)
+                .estProtege(true) // On protège les dossiers systèmes
+                .projetFileStructure(this)
+                .build();
+
+        // L'ajout via cette méthode gère automatiquement le chemin et le parent
+        parent.addSubDirectory(dir);
+        return dir;
+    }
+
+    // --- Helpers pour récupérer les dossiers clés rapidement ---
+
+    public FileDirectory getModulesRootDirectory() {
+        return findDirectoryByType(rootDirectory, FileDirectory.DirectoryType.MODULES_ROOT);
+    }
+
+    // Algorithme de recherche simple (DFS)
+    private FileDirectory findDirectoryByType(FileDirectory node, FileDirectory.DirectoryType type) {
+        if (node == null)
+            return null;
+        if (node.getType() == type)
+            return node;
+
+        if (node.getSubDirectories() != null) {
+            for (FileDirectory child : node.getSubDirectories()) {
+                FileDirectory res = findDirectoryByType(child, type);
+                if (res != null)
+                    return res;
+            }
         }
-    }
-    
-    /**
-     * Updates the total size and file count.
-     */
-    public void updateStatistics() {
-        if (directories != null) {
-            this.tailleTotaleBytes = directories.stream()
-                    .mapToLong(FileDirectory::getTailleTotaleBytes)
-                    .sum();
-            this.nombreTotalFichiers = directories.stream()
-                    .mapToInt(FileDirectory::getNombreTotalFichiers)
-                    .sum();
-        }
-        this.derniereSynchronisation = new Date();
-    }
-    
-    /**
-     * Gets the project ID for convenience.
-     */
-    public String getProjetId() {
-        return projet != null ? projet.getProjectID() : null;
-    }
-    
-    /**
-     * Gets the project name for convenience.
-     */
-    public String getProjetNom() {
-        return projet != null ? projet.getName() : null;
+        return null;
     }
 }

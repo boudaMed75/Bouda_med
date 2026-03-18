@@ -37,25 +37,26 @@ public class MeetingNotificationService {
     }
 
     /**
-     * Récupérer les réunions du samedi de cette semaine pour un utilisateur spécifique
+     * Récupérer les réunions du samedi de cette semaine pour un utilisateur
+     * spécifique
      */
     public List<WeekendMeetingNotificationDto> getThisWeekendMeetingsForUser(String userId) {
         LocalDate thisSaturday = getThisSaturday();
         Date saturdayDate = Date.from(thisSaturday.atStartOfDay(ZoneId.systemDefault()).toInstant());
-        
+
         // Récupérer tous les modules de l'encadrant
         List<Modules> userModules = modulesDao.findByEncadrantId(userId);
-        
+
         // Récupérer toutes les réunions du samedi pour les projets de cet encadrant
         List<Renion> saturdayMeetings = new ArrayList<>();
         for (Modules module : userModules) {
             if (module.getProjet() != null) {
                 List<Renion> projectMeetings = renionDao.findByProjetRenionAndDateOnly(
-                    module.getProjet(), saturdayDate);
+                        module.getProjet(), saturdayDate);
                 saturdayMeetings.addAll(projectMeetings);
             }
         }
-        
+
         // Convertir en DTO de notification
         return saturdayMeetings.stream()
                 .map(this::convertToNotificationDto)
@@ -68,7 +69,7 @@ public class MeetingNotificationService {
     public boolean isNotificationPeriod() {
         LocalDate today = LocalDate.now();
         DayOfWeek dayOfWeek = today.getDayOfWeek();
-        
+
         // Notifications valables du lundi au samedi
         return dayOfWeek != DayOfWeek.SUNDAY;
     }
@@ -110,15 +111,13 @@ public class MeetingNotificationService {
         return WeekendMeetingNotificationDto.builder()
                 .meetingId(renion.getId())
                 .titre(renion.getTitre())
-                .date(renion.getDate())
+                .date(renion.getDate() != null ? java.sql.Date.valueOf(renion.getDate()) : null)
                 .heure(renion.getDateHeure())
                 .lieu(renion.getLieu())
                 .type(renion.getType())
                 .statut(renion.getStatut())
-                .projectName(renion.getProjetRenion() != null ? 
-                    renion.getProjetRenion().getName() : null)
-                .projectId(renion.getProjetRenion() != null ? 
-                    renion.getProjetRenion().getProjectID() : null)
+                .projectName(renion.getProjetRenion() != null ? renion.getProjetRenion().getName() : null)
+                .projectId(renion.getProjetRenion() != null ? renion.getProjetRenion().getProjectID() : null)
                 .isThisWeekend(true)
                 .daysUntilMeeting(calculateDaysUntilSaturday())
                 .notificationMessage(generateNotificationMessage(renion))
@@ -139,18 +138,18 @@ public class MeetingNotificationService {
      */
     private String generateNotificationMessage(Renion renion) {
         int daysUntil = calculateDaysUntilSaturday();
-        String projectName = renion.getProjetRenion() != null ? 
-            renion.getProjetRenion().getName() : "Projet non spécifié";
-        
+        String projectName = renion.getProjetRenion() != null ? renion.getProjetRenion().getName()
+                : "Projet non spécifié";
+
         if (daysUntil == 0) {
-            return String.format("Réunion AUJOURD'HUI: %s - Projet: %s à %s", 
-                renion.getTitre(), projectName, renion.getDateHeure());
+            return String.format("Réunion AUJOURD'HUI: %s - Projet: %s à %s",
+                    renion.getTitre(), projectName, renion.getDateHeure());
         } else if (daysUntil == 1) {
-            return String.format("Réunion DEMAIN: %s - Projet: %s à %s", 
-                renion.getTitre(), projectName, renion.getDateHeure());
+            return String.format("Réunion DEMAIN: %s - Projet: %s à %s",
+                    renion.getTitre(), projectName, renion.getDateHeure());
         } else {
-            return String.format("Réunion dans %d jours: %s - Projet: %s à %s", 
-                daysUntil, renion.getTitre(), projectName, renion.getDateHeure());
+            return String.format("Réunion dans %d jours: %s - Projet: %s à %s",
+                    daysUntil, renion.getTitre(), projectName, renion.getDateHeure());
         }
     }
 
@@ -161,12 +160,12 @@ public class MeetingNotificationService {
     @Scheduled(cron = "0 0 8 * * MON-SAT")
     public void sendDailyMeetingNotifications() {
         log.info("Envoi des notifications de réunions du weekend...");
-        
+
         if (!isNotificationPeriod()) {
             log.info("Période de notification non valide (Dimanche)");
             return;
         }
-        
+
         // Récupérer tous les encadrants ayant des réunions ce samedi
         // Cette logique peut être étendue selon vos besoins
         log.info("Notifications de réunions envoyées");
@@ -177,7 +176,7 @@ public class MeetingNotificationService {
      */
     public void markNotificationAsRead(String meetingId, String userId) {
         // Implémentation pour marquer la notification comme lue
-        log.info("Notification marquée comme lue pour la réunion {} par l'utilisateur {}", 
+        log.info("Notification marquée comme lue pour la réunion {} par l'utilisateur {}",
                 meetingId, userId);
     }
 
@@ -187,7 +186,7 @@ public class MeetingNotificationService {
     public NotificationSummaryDto getNotificationSummary() {
         String userId = securityUtils.getCurrentUserIdOrThrow();
         List<WeekendMeetingNotificationDto> weekendMeetings = getThisWeekendMeetingsForUser(userId);
-        
+
         return NotificationSummaryDto.builder()
                 .userId(userId)
                 .hasWeekendMeetings(hasWeekendMeetings(userId))

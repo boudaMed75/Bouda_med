@@ -167,13 +167,28 @@ public class GoogleAuthController {
      */
     @Data
     public static class GoogleUserInfo {
+        @com.google.api.client.util.Key
         private String sub;           // Google user ID
+        
+        @com.google.api.client.util.Key
         private String name;          // Full name
+        
+        @com.google.api.client.util.Key("given_name")
         private String givenName;     // First name
+        
+        @com.google.api.client.util.Key("family_name")
         private String familyName;    // Last name
+        
+        @com.google.api.client.util.Key
         private String picture;       // Profile picture URL
+        
+        @com.google.api.client.util.Key
         private String email;         // Email address
+        
+        @com.google.api.client.util.Key("email_verified")
         private Boolean emailVerified; // Email verification status
+        
+        @com.google.api.client.util.Key
         private String locale;        // Locale
     }
 }

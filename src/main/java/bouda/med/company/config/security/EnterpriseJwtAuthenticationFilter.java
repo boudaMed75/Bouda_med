@@ -22,7 +22,8 @@ import java.util.List;
 
 /**
  * Enterprise JWT authentication filter with comprehensive security validation.
- * Validates access tokens and establishes security context for protected endpoints.
+ * Validates access tokens and establishes security context for protected
+ * endpoints.
  */
 @Component
 @RequiredArgsConstructor
@@ -41,8 +42,14 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
             "/actuator/health",
             "/api/v1/auth/oauth2/google/verify",
             "/actuator/info",
-            "/error"
-    );
+            "/error");
+
+    @Override
+    protected boolean shouldNotFilter(@NonNull HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return EXCLUDED_PATHS.stream().anyMatch(path::startsWith) ||
+                request.getMethod().equals("OPTIONS"); // Allow CORS preflight
+    }
 
     @Override
     protected void doFilterInternal(
@@ -51,11 +58,6 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
             @NonNull FilterChain filterChain) throws ServletException, IOException {
 
         try {
-            // Skip JWT validation for excluded paths
-            if (shouldSkipFilter(request)) {
-                filterChain.doFilter(request, response);
-                return;
-            }
 
             // Extract JWT token from Authorization header
             String authHeader = request.getHeader("Authorization");
@@ -67,7 +69,6 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
 
             String jwtToken = authHeader.substring(7);
 
-
             System.out.println(jwtToken);
 
             // Validate JWT token
@@ -76,14 +77,14 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
             System.out.println(validation.toString());
 
             if (!validation.isValid()) {
-                
+
                 handleInvalidToken(response, validation);
                 return;
             }
 
             // Ensure this is an access token (not refresh token)
             if (validation.getTokenType() != TokenType.ACCESS) {
-                log.warn("Non-access token used for request to {}: {}", 
+                log.warn("Non-access token used for request to {}: {}",
                         request.getRequestURI(), validation.getTokenType());
                 handleInvalidToken(response, validation);
                 return;
@@ -101,16 +102,16 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
 
             // Additional token validation with user context
             if (!jwtService.isTokenValidForUser(jwtToken, userDetails)) {
-                // log.warn("Token validation failed for user {} on request to {}", 
-                //         username, request.getRequestURI());
+                // log.warn("Token validation failed for user {} on request to {}",
+                // username, request.getRequestURI());
                 handleInvalidToken(response, validation);
                 return;
             }
 
             // Check token revocation (for access tokens, we might implement blacklisting)
             if (isTokenRevoked(validation.getJti())) {
-                // log.warn("Revoked token used by user {} for request to {}", 
-                //         username, request.getRequestURI());
+                // log.warn("Revoked token used by user {} for request to {}",
+                // username, request.getRequestURI());
                 handleRevokedToken(response);
                 return;
             }
@@ -119,33 +120,23 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
             UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(
                     userDetails,
                     null,
-                    userDetails.getAuthorities()
-            );
+                    userDetails.getAuthorities());
             authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 
             // Set authentication in security context
             SecurityContextHolder.getContext().setAuthentication(authToken);
 
-            log.debug("Successfully authenticated user {} for request to {}", 
+            log.debug("Successfully authenticated user {} for request to {}",
                     username, request.getRequestURI());
 
         } catch (Exception e) {
-            log.error("Error during JWT authentication for request to {}", 
+            log.error("Error during JWT authentication for request to {}",
                     request.getRequestURI(), e);
             handleAuthenticationError(response);
             return;
         }
 
         filterChain.doFilter(request, response);
-    }
-
-    /**
-     * Check if the filter should be skipped for this request
-     */
-    private boolean shouldSkipFilter(HttpServletRequest request) {
-        String path = request.getRequestURI();
-        return EXCLUDED_PATHS.stream().anyMatch(path::startsWith) ||
-               request.getMethod().equals("OPTIONS"); // Allow CORS preflight
     }
 
     /**
@@ -162,7 +153,7 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
     /**
      * Handle invalid token response
      */
-    private void handleInvalidToken(HttpServletResponse response, JwtValidationResult validation) 
+    private void handleInvalidToken(HttpServletResponse response, JwtValidationResult validation)
             throws IOException {
         response.setContentType("application/json");
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
@@ -173,9 +164,8 @@ public class EnterpriseJwtAuthenticationFilter extends OncePerRequestFilter {
                     "timestamp": "%s"
                 }
                 """.formatted(
-                    validation.getErrorMessage() != null ? validation.getErrorMessage() : "Invalid access token",
-                    java.time.Instant.now().toString()
-                ));
+                validation.getErrorMessage() != null ? validation.getErrorMessage() : "Invalid access token",
+                java.time.Instant.now().toString()));
     }
 
     /**

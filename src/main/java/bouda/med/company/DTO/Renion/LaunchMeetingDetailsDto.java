@@ -19,17 +19,17 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class LaunchMeetingDetailsDto {
-    
+
     private String reunionId;
     private String projectId;
     private String projectName;
-    
+
     // Informations de base de la réunion
     private String titre;
     private Date date;
     private LocalTime heure;
     private String lieu;
-    
+
     // Informations spécifiques au lancement
     private String objectifPrincipal;
     private String presentationEquipe;
@@ -37,23 +37,23 @@ public class LaunchMeetingDetailsDto {
     private String ressourcesNecessaires;
     private String risquesIdentifies;
     private String prochainerEtapes;
-    
+
     // Participants
     private List<String> participantsRequis;
     private List<String> participantsOptionels;
-    
+
     // Ordre du jour
     private List<String> ordreJour;
-    
+
     // Documents à préparer
     private List<String> documentsAPrevoir;
-    
+
     // Statut de remplissage
     private Boolean estRemplie;
     private Boolean presentationPrete;
     private Boolean lieuConfirme;
     private Boolean participantsInvites;
-    
+
     // Commentaires
     private String commentaires;
     private String instructionsSpeciales;
@@ -71,7 +71,7 @@ public class LaunchMeetingDetailsDto {
                 .projectId(renion.getProjetRenion() != null ? renion.getProjetRenion().getProjectID() : null)
                 .projectName(renion.getProjetRenion() != null ? renion.getProjetRenion().getName() : null)
                 .titre(renion.getTitre())
-                .date(renion.getDate())
+                .date(java.sql.Date.valueOf(renion.getDate()))
                 .heure(renion.getDateHeure())
                 .lieu(renion.getLieu())
                 .estRemplie(isRenionRemplie(renion))
@@ -85,10 +85,10 @@ public class LaunchMeetingDetailsDto {
      * Vérifie si une réunion de lancement est complètement remplie
      */
     private static boolean isRenionRemplie(Renion renion) {
-        return renion.getLieu() != null && 
-               !renion.getLieu().equals("À définir") &&
-               renion.getDate() != null &&
-               renion.getDateHeure() != null;
+        return renion.getLieu() != null &&
+                !renion.getLieu().equals("À définir") &&
+                renion.getDate() != null &&
+                renion.getDateHeure() != null;
     }
 
     /**
@@ -101,27 +101,24 @@ public class LaunchMeetingDetailsDto {
                 .titre("Réunion de Lancement - " + projectName)
                 .objectifPrincipal("Lancer officiellement le projet " + projectName)
                 .ordreJour(List.of(
-                    "1. Présentation du projet et objectifs",
-                    "2. Présentation de l'équipe et rôles",
-                    "3. Planning général et jalons",
-                    "4. Ressources et budget",
-                    "5. Gestion des risques",
-                    "6. Communication et reporting",
-                    "7. Questions et discussions",
-                    "8. Prochaines étapes"
-                ))
+                        "1. Présentation du projet et objectifs",
+                        "2. Présentation de l'équipe et rôles",
+                        "3. Planning général et jalons",
+                        "4. Ressources et budget",
+                        "5. Gestion des risques",
+                        "6. Communication et reporting",
+                        "7. Questions et discussions",
+                        "8. Prochaines étapes"))
                 .documentsAPrevoir(List.of(
-                    "Cahier des charges du projet",
-                    "Planning détaillé",
-                    "Organigramme de l'équipe",
-                    "Budget prévisionnel",
-                    "Plan de gestion des risques"
-                ))
+                        "Cahier des charges du projet",
+                        "Planning détaillé",
+                        "Organigramme de l'équipe",
+                        "Budget prévisionnel",
+                        "Plan de gestion des risques"))
                 .participantsRequis(List.of(
-                    "Chef de projet",
-                    "Équipe principale",
-                    "Sponsors du projet"
-                ))
+                        "Chef de projet",
+                        "Équipe principale",
+                        "Sponsors du projet"))
                 .estRemplie(false)
                 .presentationPrete(false)
                 .lieuConfirme(false)
@@ -137,16 +134,26 @@ public class LaunchMeetingDetailsDto {
         int totalFields = 10; // Nombre total de champs importants
         int completedFields = 0;
 
-        if (titre != null && !titre.isEmpty()) completedFields++;
-        if (date != null) completedFields++;
-        if (heure != null) completedFields++;
-        if (lieu != null && !lieu.equals("À définir")) completedFields++;
-        if (objectifPrincipal != null && !objectifPrincipal.isEmpty()) completedFields++;
-        if (ordreJour != null && !ordreJour.isEmpty()) completedFields++;
-        if (participantsRequis != null && !participantsRequis.isEmpty()) completedFields++;
-        if (Boolean.TRUE.equals(presentationPrete)) completedFields++;
-        if (Boolean.TRUE.equals(lieuConfirme)) completedFields++;
-        if (Boolean.TRUE.equals(participantsInvites)) completedFields++;
+        if (titre != null && !titre.isEmpty())
+            completedFields++;
+        if (date != null)
+            completedFields++;
+        if (heure != null)
+            completedFields++;
+        if (lieu != null && !lieu.equals("À définir"))
+            completedFields++;
+        if (objectifPrincipal != null && !objectifPrincipal.isEmpty())
+            completedFields++;
+        if (ordreJour != null && !ordreJour.isEmpty())
+            completedFields++;
+        if (participantsRequis != null && !participantsRequis.isEmpty())
+            completedFields++;
+        if (Boolean.TRUE.equals(presentationPrete))
+            completedFields++;
+        if (Boolean.TRUE.equals(lieuConfirme))
+            completedFields++;
+        if (Boolean.TRUE.equals(participantsInvites))
+            completedFields++;
 
         return (completedFields * 100) / totalFields;
     }
@@ -156,12 +163,12 @@ public class LaunchMeetingDetailsDto {
      */
     public boolean isReadyToConduct() {
         return Boolean.TRUE.equals(estRemplie) &&
-               Boolean.TRUE.equals(presentationPrete) &&
-               Boolean.TRUE.equals(lieuConfirme) &&
-               Boolean.TRUE.equals(participantsInvites) &&
-               date != null &&
-               heure != null &&
-               lieu != null && !lieu.equals("À définir");
+                Boolean.TRUE.equals(presentationPrete) &&
+                Boolean.TRUE.equals(lieuConfirme) &&
+                Boolean.TRUE.equals(participantsInvites) &&
+                date != null &&
+                heure != null &&
+                lieu != null && !lieu.equals("À définir");
     }
 
     /**

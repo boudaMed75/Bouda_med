@@ -25,11 +25,11 @@ import io.jsonwebtoken.security.Keys;
 import io.jsonwebtoken.security.SignatureException;
 import lombok.extern.slf4j.Slf4j;
 
-
 /**
  * LEGACY JWT SERVICE - RE-ENABLED FOR WEBSOCKET COMPATIBILITY
  * 
- * This service has been temporarily re-enabled to support WebSocket authentication
+ * This service has been temporarily re-enabled to support WebSocket
+ * authentication
  * until enterprise WebSocket security is implemented.
  * - RS256 asymmetric encryption
  * - Token rotation and reuse detection
@@ -39,14 +39,15 @@ import lombok.extern.slf4j.Slf4j;
  */
 @Service
 @Slf4j
+@Deprecated
 public class JwtService {
 
-    @Value("${application.security.jwt.secret-key}")
-    private String secretKey;
-    @Value("${application.security.jwt.expiration}")
-    private long jwtExpiration;
-    @Value("${application.security.jwt.refresh-token.expiration}")
-    private long refreshExpiration;
+  @Value("${application.security.jwt.secret-key}")
+  private String secretKey;
+  @Value("${application.security.jwt.expiration}")
+  private long jwtExpiration;
+  @Value("${application.security.jwt.refresh-token.expiration}")
+  private long refreshExpiration;
 
   public String extractUsername(String token) {
     return extractClaim(token, Claims::getSubject);
@@ -63,65 +64,62 @@ public class JwtService {
 
   public String generateToken(
       Map<String, Object> extraClaims,
-      UserDetails userDetails
-  ) {
+      UserDetails userDetails) {
     return buildToken(extraClaims, userDetails, jwtExpiration);
   }
 
   public String generateRefreshToken(
-      UserDetails userDetails
-  ) {
+      UserDetails userDetails) {
     return buildToken(new HashMap<>(), userDetails, refreshExpiration);
   }
 
   private String buildToken(
-          Map<String, Object> extraClaims,
-          UserDetails userDetails,
-          long expiration
-  ) {
+      Map<String, Object> extraClaims,
+      UserDetails userDetails,
+      long expiration) {
 
     java.util.Collection<? extends GrantedAuthority> authorities = userDetails.getAuthorities();
     List<String> roles = authorities.stream()
-            .map(GrantedAuthority::getAuthority)
-            .collect(Collectors.toList());
+        .map(GrantedAuthority::getAuthority)
+        .collect(Collectors.toList());
 
     extraClaims.put("userType", roles);
     return Jwts
-            .builder()
-            .setClaims(extraClaims)
-            .setSubject(userDetails.getUsername())
-            .setIssuedAt(new Date(System.currentTimeMillis()))
-            .setExpiration(new Date(System.currentTimeMillis() + expiration))
-            .signWith(getSignInKey(), SignatureAlgorithm.HS256)
-            .compact();
+        .builder()
+        .setClaims(extraClaims)
+        .setSubject(userDetails.getUsername())
+        .setIssuedAt(new Date(System.currentTimeMillis()))
+        .setExpiration(new Date(System.currentTimeMillis() + expiration))
+        .signWith(getSignInKey(), SignatureAlgorithm.HS256)
+        .compact();
   }
 
   // public String getUserTypeFromToken(String token) {
-  //   Claims claims = extractAllClaims(token);
-  //   // Supposons que le type d'utilisateur soit stocké dans une revendication nommée "userType"
-  //   return claims.get("userType")[1];
+  // Claims claims = extractAllClaims(token);
+  // // Supposons que le type d'utilisateur soit stocké dans une revendication
+  // nommée "userType"
+  // return claims.get("userType")[1];
   // }
 
   public String getUserTypeFromToken(String token) {
     Claims claims = extractAllClaims(token);
     Object userTypeObj = claims.get("userType");
-    
-    if (userTypeObj instanceof ArrayList) {
-        ArrayList<?> userTypeList = (ArrayList<?>) userTypeObj;
-        
-        // Vérifiez si la liste contient au moins un élément avant de l'indexer
-        if (!userTypeList.isEmpty() && userTypeList.get(0) instanceof String) {
-            return (String) userTypeList.get(0);
-        } else {
-            // Gérer le cas où la liste est vide ou le premier élément n'est pas une chaîne
-            throw new IllegalArgumentException("User type information not found or invalid format.");
-        }
-    } else {
-        // Gérer le cas où le type n'est pas une ArrayList
-        throw new IllegalArgumentException("User type information not found or invalid format.");
-    }
-}
 
+    if (userTypeObj instanceof ArrayList) {
+      ArrayList<?> userTypeList = (ArrayList<?>) userTypeObj;
+
+      // Vérifiez si la liste contient au moins un élément avant de l'indexer
+      if (!userTypeList.isEmpty() && userTypeList.get(0) instanceof String) {
+        return (String) userTypeList.get(0);
+      } else {
+        // Gérer le cas où la liste est vide ou le premier élément n'est pas une chaîne
+        throw new IllegalArgumentException("User type information not found or invalid format.");
+      }
+    } else {
+      // Gérer le cas où le type n'est pas une ArrayList
+      throw new IllegalArgumentException("User type information not found or invalid format.");
+    }
+  }
 
   public boolean isTokenValid(String token, UserDetails userDetails) {
     try {
@@ -187,41 +185,40 @@ public class JwtService {
     return Keys.hmacShaKeyFor(keyBytes);
   }
 
-   public long getRefreshExpirationInSeconds() {
-        return refreshExpiration / 1000;
-    }
+  public long getRefreshExpirationInSeconds() {
+    return refreshExpiration / 1000;
+  }
 
-    /**
-     * Validate token without UserDetails (for general validation)
-     */
-    public boolean isTokenValid(String token) {
-        try {
-            extractAllClaims(token);
-            return !isTokenExpired(token);
-        } catch (Exception e) {
-            log.warn("Token validation failed: {}", e.getMessage());
-            return false;
-        }
+  /**
+   * Validate token without UserDetails (for general validation)
+   */
+  public boolean isTokenValid(String token) {
+    try {
+      extractAllClaims(token);
+      return !isTokenExpired(token);
+    } catch (Exception e) {
+      log.warn("Token validation failed: {}", e.getMessage());
+      return false;
     }
+  }
 
-    /**
-     * Extract user ID from token
-     */
-    public String extractUserId(String token) {
-        return extractClaim(token, claims -> claims.get("userId", String.class));
+  /**
+   * Extract user ID from token
+   */
+  public String extractUserId(String token) {
+    return extractClaim(token, claims -> claims.get("userId", String.class));
+  }
+
+  /**
+   * Check if token is expired without throwing exception
+   */
+  public boolean isTokenExpiredSafe(String token) {
+    try {
+      return isTokenExpired(token);
+    } catch (Exception e) {
+      log.warn("Error checking token expiration: {}", e.getMessage());
+      return true; // Consider expired if we can't check
     }
+  }
 
-    /**
-     * Check if token is expired without throwing exception
-     */
-    public boolean isTokenExpiredSafe(String token) {
-        try {
-            return isTokenExpired(token);
-        } catch (Exception e) {
-            log.warn("Error checking token expiration: {}", e.getMessage());
-            return true; // Consider expired if we can't check
-        }
-    }
-
-    
 }

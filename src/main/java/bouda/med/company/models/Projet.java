@@ -1,31 +1,17 @@
 package bouda.med.company.models;
 
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 
 import bouda.med.company.annotation.encryption.EncryptedField;
-import bouda.med.company.models.listeners.EncryptionEntityListener;
 import bouda.med.company.models.audit.AuditableEntity;
 import bouda.med.company.models.filemanagement.ProjetFileStructure;
+import bouda.med.company.models.listeners.EncryptionEntityListener;
 import bouda.med.company.user.User;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EntityListeners;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.ToString;
+import jakarta.persistence.*;
+import lombok.*;
 
 @Entity
 @EntityListeners(EncryptionEntityListener.class)
@@ -33,10 +19,32 @@ import lombok.ToString;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@EqualsAndHashCode(callSuper = true, exclude = {"modules", "renions", "reunionLancement", "reunionCloture", "emploiDuTemps", "fileStructure", "chef"})
-@ToString(exclude = {"modules", "renions", "reunionLancement", "reunionCloture", "emploiDuTemps", "fileStructure", "chef"})
+// Exclusion des listes pour éviter les boucles infinies (StackOverflowError)
+@EqualsAndHashCode(callSuper = true, exclude = {
+    "modules", 
+    "renions", 
+    "reunionLancement", 
+    "reunionCloture", 
+    "emploisDuTemps", 
+    "periodesExamen",
+    "periodesPreparation",
+    "fileStructure", 
+    "chef"
+})
+@ToString(exclude = {
+    "modules", 
+    "renions", 
+    "reunionLancement", 
+    "reunionCloture", 
+    "emploisDuTemps", 
+    "periodesExamen",
+    "periodesPreparation",
+    "fileStructure", 
+    "chef"
+})
 public class Projet extends AuditableEntity {
     
+    // --- IDENTIFICATION ---
     @Id
     private String projectID;
     
@@ -47,49 +55,108 @@ public class Projet extends AuditableEntity {
     @Column(columnDefinition = "TEXT")
     private String description;
     
-    @EncryptedField // Chiffrement de la date de début
-    private Date start_date;
+    // --- DATES GLOBALES DU PROJET (SEMESTRE) ---
+    @EncryptedField 
+    private Date start_date; 
     
-    @EncryptedField // Chiffrement de la date de fin
+    @EncryptedField 
     private Date end_date;
     
-    @EncryptedField // Chiffrement du statut actif/inactif
+    @EncryptedField 
     @Column(name = "is_active")
     private boolean isActive;
     
-    @EncryptedField // Chiffrement de la note
+    @EncryptedField 
     private Double note;
     
-    // Référence à l'utilisateur (ne pas chiffrer les relations)
+    // --- ACTEURS ---
     @ManyToOne
     @JoinColumn(name = "chef_pro")
     private User chef;
     
-    // Collections (ne pas chiffrer les relations)
+    // --- CONTENU PEDAGOGIQUE ---
     @OneToMany(mappedBy = "projet", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Modules> modules;
     
+    // --- GESTION DES REUNIONS (LISTE) ---
     @OneToMany(mappedBy = "projetRenion", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Renion> renions;
     
-    // Référence à la réunion de lancement
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    // --- GESTION DES REUNIONS SPECIFIQUES (Lancement & Cloture) ---
+    
+    // MODIFICATION ICI : Passage en CascadeType.ALL + orphanRemoval = true
+    // Cela garantit que si on supprime le Projet, cette réunion spécifique part avec.
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "reunion_lancement_id")
     private Renion reunionLancement;
     
-    // Référence à la réunion de clôture
-    @OneToOne(cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    // MODIFICATION ICI : Idem pour la clôture
+    @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "reunion_cloture_id")
     private Renion reunionCloture;
     
-    // Emploi du temps du projet
-    @OneToOne(mappedBy = "projet", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private EmploiDuTemps emploiDuTemps;
+    // --- GESTION DU TEMPS (PLANNING & CALENDRIER) ---
+
+    @OneToMany(mappedBy = "projet", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<EmploiDuTemps> emploisDuTemps = new ArrayList<>();
+
+    @OneToMany(mappedBy = "projet", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<PeriodeExamen> periodesExamen = new ArrayList<>();
+
+    @OneToMany(mappedBy = "projet", cascade = CascadeType.ALL, fetch = FetchType.LAZY, orphanRemoval = true)
+    private List<PeriodePreparation> periodesPreparation = new ArrayList<>();
     
-    // Structure de fichiers du projet
+    // --- GESTION DES FICHIERS ---
     @OneToOne(mappedBy = "projet", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private ProjetFileStructure fileStructure;
     
+    // ========================================================================
+    // METHODES UTILITAIRES
+    // ========================================================================
+    
+    public void ajouterEmploiDuTemps(EmploiDuTemps edt) {
+        if (this.emploisDuTemps == null) this.emploisDuTemps = new ArrayList<>();
+        edt.setProjet(this);
+        this.emploisDuTemps.add(edt);
+    }
+    
+    public void retirerEmploiDuTemps(EmploiDuTemps edt) {
+        if (this.emploisDuTemps != null) {
+            this.emploisDuTemps.remove(edt);
+            edt.setProjet(null);
+        }
+    }
+
+    public void ajouterPeriodeExamen(PeriodeExamen periode) {
+        if (this.periodesExamen == null) this.periodesExamen = new ArrayList<>();
+        periode.setProjet(this);
+        this.periodesExamen.add(periode);
+    }
+
+    public void retirerPeriodeExamen(PeriodeExamen periode) {
+        if (this.periodesExamen != null) {
+            this.periodesExamen.remove(periode);
+            periode.setProjet(null);
+        }
+    }
+
+    public void ajouterPeriodePreparation(PeriodePreparation periode) {
+        if (this.periodesPreparation == null) this.periodesPreparation = new ArrayList<>();
+        periode.setProjet(this);
+        this.periodesPreparation.add(periode);
+    }
+
+    public void retirerPeriodePreparation(PeriodePreparation periode) {
+        if (this.periodesPreparation != null) {
+            this.periodesPreparation.remove(periode);
+            periode.setProjet(null);
+        }
+    }
+
+    // ========================================================================
+    // EQUALS & HASHCODE
+    // ========================================================================
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

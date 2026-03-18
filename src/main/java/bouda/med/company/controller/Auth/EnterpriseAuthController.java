@@ -1,10 +1,14 @@
 package bouda.med.company.controller.Auth;
 
-import bouda.med.company.config.security.DeviceInfo;
 import bouda.med.company.services.auth.*;
-import jakarta.servlet.http.Cookie;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -18,13 +22,14 @@ import java.util.Map;
 
 /**
  * Enterprise authentication controller with comprehensive security features.
- * Implements secure login, refresh token rotation, logout, and session management.
+ * Implements secure login, refresh token rotation, logout, and session
+ * management.
  */
 @RestController
 @RequestMapping("/api/v1/auth")
 @RequiredArgsConstructor
 @Slf4j
-
+@Tag(name = "Authentication", description = "Endpoints for enterprise authentication and session management")
 public class EnterpriseAuthController {
 
     private final EnterpriseAuthService authService;
@@ -33,39 +38,82 @@ public class EnterpriseAuthController {
      * User login with device tracking and comprehensive security
      */
     @PostMapping("/login")
+    @Operation(summary = "Login user", description = "Authenticates a user and returns an access token along with a secure refresh token cookie.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successful login"),
+            @ApiResponse(responseCode = "401", description = "Authentication failed"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
     public ResponseEntity<?> login(
             @Valid @RequestBody LoginRequest request,
             HttpServletRequest httpRequest,
             HttpServletResponse httpResponse) {
-        
-        try {
-            DeviceInfo deviceInfo = extractDeviceInfo(httpRequest);
-            AuthenticationResponse response = authService.login(request, deviceInfo);
 
-            System.out.println("Refresh token generated: " + response.getRefreshToken());
+        try {
+            log.info("User {} is logging in", request.getEmail());
+            AuthenticationResponse response = authService.handleLogin(request, httpRequest, httpResponse);
             
-            // Set refresh token as HttpOnly cookie for security
-            setRefreshTokenCookie(httpResponse, response.getRefreshToken());
-            
-            // Remove refresh token from response body for security
-            response.setRefreshToken(null);
-            
-            log.info("User {} logged in successfully from {}", 
-                    request.getEmail(), deviceInfo.getIpAddress());
+            log.info("User {} logged in successfully", request.getEmail());
             
             return ResponseEntity.ok(response);
-            
+
         } catch (EnterpriseAuthService.AuthenticationException e) {
             log.warn("Authentication failed for {}: {}", request.getEmail(), e.getMessage());
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "AUTHENTICATION_FAILED", 
-                               "message", "Invalid credentials"));
-                               
+                    .body(Map.of("error", "AUTHENTICATION_FAILED",
+                            "message", "Invalid credentials"));
+
         } catch (Exception e) {
             log.error("Login error for {}", request.getEmail(), e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "LOGIN_ERROR", 
-                               "message", "Login failed due to server error"));
+                    .body(Map.of("error", "LOGIN_ERROR",
+                            "message", "Login failed due to server error"));
+        }
+    }
+
+    /**
+     * Authenticate user using Google access token under the Enterprise format
+     */
+    @PostMapping("/google")
+    @Operation(summary = "Login user with Google", description = "Authenticates a user using a Google access token and returns an enterprise access token along with a secure refresh token cookie.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successful Google login"),
+            @ApiResponse(responseCode = "400", description = "Missing access token"),
+            @ApiResponse(responseCode = "401", description = "Google authentication failed"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
+    public ResponseEntity<?> authenticateWithGoogle(
+            @RequestBody GoogleAccessTokenRequest request,
+            HttpServletRequest httpRequest,
+            HttpServletResponse httpResponse) {
+            
+        try {
+            log.info("Authenticating with Google access token...");
+            
+            if (request.getAccessToken() == null || request.getAccessToken().isEmpty()) {
+                log.warn("No Google access token provided");
+                return ResponseEntity.badRequest().body(Map.of(
+                    "success", false,
+                    "message", "Google access token is required"
+                ));
+            }
+            
+            AuthenticationResponse response = authService.handleGoogleLogin(request.getAccessToken(), httpRequest, httpResponse);
+            
+            log.info("Google authentication successful");
+            return ResponseEntity.ok(response);
+            
+        } catch (EnterpriseAuthService.AuthenticationException e) {
+            log.warn("Google authentication failed: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("error", "AUTHENTICATION_FAILED",
+                            "message", e.getMessage()));
+                            
+        } catch (Exception e) {
+            log.error("Google Login error", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "LOGIN_ERROR",
+                            "message", "Login failed due to server error"));
         }
     }
 
@@ -73,51 +121,33 @@ public class EnterpriseAuthController {
      * Refresh tokens with rotation and reuse detection
      */
     @PostMapping("/refresh")
+    @Operation(summary = "Refresh tokens", description = "Uses a refresh token (from cookie or body) to generate a new access/refresh token pair.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Tokens successfully refreshed"),
+            @ApiResponse(responseCode = "401", description = "Refresh token missing, invalid, or expired"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
     public ResponseEntity<?> refreshTokens(
             HttpServletRequest httpRequest,
             HttpServletResponse httpResponse,
             @RequestBody(required = false) RefreshTokenRequest request) {
-        
+
         try {
-            // Get refresh token from cookie or request body
-            String refreshToken = getRefreshToken(httpRequest, request);
-            System.out.println("Refresh token received: " + refreshToken);
-            
-            if (refreshToken == null) {
-                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                        .body(Map.of("error", "MISSING_REFRESH_TOKEN", 
-                                   "message", "Refresh token is required"));
-            }
-            
-            DeviceInfo deviceInfo = extractDeviceInfo(httpRequest);
-            RefreshTokenRequest refreshRequest = RefreshTokenRequest.builder()
-                    .refreshToken(refreshToken)
-                    .build();
-                    
-            AuthenticationResponse response = authService.refreshTokens(refreshRequest, deviceInfo);
-            
-            // Set new refresh token as HttpOnly cookie
-            setRefreshTokenCookie(httpResponse, response.getRefreshToken());
-            
-            // Remove refresh token from response body
-            response.setRefreshToken(null);
-            
-            log.info("Tokens refreshed successfully for user {} from {}", 
-                    response.getUser().getEmail(), deviceInfo.getIpAddress());
-            
+            AuthenticationResponse response = authService.handleRefreshTokens(request, httpRequest, httpResponse);
+            log.info("Tokens refreshed successfully");
             return ResponseEntity.ok(response);
-            
+
         } catch (EnterpriseAuthService.SecurityException e) {
             log.warn("Token refresh failed: {}", e.getMessage());
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
-                    .body(Map.of("error", "REFRESH_FAILED", 
-                               "message", e.getMessage()));
-                               
+                    .body(Map.of("error", "REFRESH_FAILED",
+                            "message", e.getMessage()));
+
         } catch (Exception e) {
             log.error("Token refresh error", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "REFRESH_ERROR", 
-                               "message", "Token refresh failed due to server error"));
+                    .body(Map.of("error", "REFRESH_ERROR",
+                            "message", "Token refresh failed due to server error"));
         }
     }
 
@@ -125,32 +155,20 @@ public class EnterpriseAuthController {
      * Logout from current device or all devices
      */
     @PostMapping("/logout")
+    @Operation(summary = "Logout user", description = "Logs out the user from the current device or all devices and clears cookies.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Logout successful")
+    })
     public ResponseEntity<?> logout(
             HttpServletRequest httpRequest,
             HttpServletResponse httpResponse,
             @RequestBody(required = false) LogoutRequest request) {
-        
+
         try {
-            String refreshToken = getRefreshToken(httpRequest, 
-                    RefreshTokenRequest.builder().refreshToken(
-                        request != null ? request.getRefreshToken() : null
-                    ).build());
-                    
-            DeviceInfo deviceInfo = extractDeviceInfo(httpRequest);
-            LogoutRequest logoutRequest = LogoutRequest.builder()
-                    .refreshToken(refreshToken)
-                    .logoutFromAllDevices(request != null ? request.isLogoutFromAllDevices() : false)
-                    .build();
-                    
-            authService.logout(logoutRequest, deviceInfo);
-            
-            // Clear refresh token cookie
-            clearRefreshTokenCookie(httpResponse);
-            
-            log.info("User logged out successfully from {}", deviceInfo.getIpAddress());
-            
+            authService.handleLogout(request, httpRequest, httpResponse);
+            log.info("User logged out successfully");
             return ResponseEntity.ok(Map.of("message", "Logout successful"));
-            
+
         } catch (Exception e) {
             log.error("Logout error", e);
             return ResponseEntity.ok(Map.of("message", "Logout completed")); // Always return success for logout
@@ -162,29 +180,26 @@ public class EnterpriseAuthController {
      */
     @GetMapping("/sessions")
     @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Get user sessions", description = "Retrieves all active sessions for the currently authenticated user.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Sessions retrieved successfully"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
     public ResponseEntity<?> getUserSessions(
-            Authentication authentication,
+            @Parameter(hidden = true) Authentication authentication,
             HttpServletRequest httpRequest) {
         try {
-            // Get authenticated user details
             String userId = authentication.getName();
-            DeviceInfo deviceInfo = extractDeviceInfo(httpRequest);
-            
-            // Get active sessions from service
-            ActiveSessionsResponse sessions = authService.getUserSessions(
-                userId, deviceInfo.getDeviceFingerprint()
-            );
-            
-            log.info("Retrieved {} sessions for user {}", 
-                    sessions.getSessions().size(), userId);
-            
+            ActiveSessionsResponse sessions = authService.handleGetUserSessions(userId, httpRequest);
+
+            log.info("Retrieved {} sessions for user {}", sessions.getSessions().size(), userId);
             return ResponseEntity.ok(sessions);
-            
+
         } catch (Exception e) {
             log.error("Error fetching user sessions", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "SESSIONS_ERROR", 
-                               "message", "Failed to fetch sessions"));
+                    .body(Map.of("error", "SESSIONS_ERROR",
+                            "message", "Failed to fetch sessions"));
         }
     }
 
@@ -193,34 +208,35 @@ public class EnterpriseAuthController {
      */
     @DeleteMapping("/sessions/{sessionId}")
     @PreAuthorize("isAuthenticated()")
+    @Operation(summary = "Revoke user session", description = "Revokes a specific session belonging to the currently authenticated user.")
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Session revoked successfully"),
+            @ApiResponse(responseCode = "404", description = "Session not found or already revoked"),
+            @ApiResponse(responseCode = "500", description = "Internal server error")
+    })
     public ResponseEntity<?> revokeSession(
-            @PathVariable String sessionId,
-            Authentication authentication) {
+            @Parameter(description = "ID of the session to revoke", required = true) @PathVariable String sessionId,
+            @Parameter(hidden = true) Authentication authentication) {
         try {
-            // Get authenticated user details
             String userId = authentication.getName();
-            
-            // Revoke the session
             authService.revokeSession(sessionId, userId);
-            
+
             log.info("Session {} revoked successfully by user {}", sessionId, userId);
-            
             return ResponseEntity.ok(Map.of(
                     "message", "Session revoked successfully",
-                    "sessionId", sessionId
-            ));
-            
+                    "sessionId", sessionId));
+
         } catch (EnterpriseAuthService.SecurityException e) {
             log.warn("Failed to revoke session {}: {}", sessionId, e.getMessage());
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", "SESSION_NOT_FOUND", 
-                               "message", e.getMessage()));
-                               
+                    .body(Map.of("error", "SESSION_NOT_FOUND",
+                            "message", e.getMessage()));
+
         } catch (Exception e) {
             log.error("Error revoking session {}", sessionId, e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body(Map.of("error", "REVOKE_ERROR", 
-                               "message", "Failed to revoke session"));
+                    .body(Map.of("error", "REVOKE_ERROR",
+                            "message", "Failed to revoke session"));
         }
     }
 
@@ -228,132 +244,34 @@ public class EnterpriseAuthController {
      * Health check endpoint
      */
     @GetMapping("/health")
+    @Operation(summary = "Health check", description = "Returns the status of the authentication service.")
+    @ApiResponse(responseCode = "200", description = "Service is healthy")
     public ResponseEntity<?> health() {
         return ResponseEntity.ok(Map.of(
                 "status", "healthy",
                 "timestamp", java.time.Instant.now(),
-                "service", "enterprise-auth"
-        ));
+                "service", "enterprise-auth"));
     }
 
-    // PRIVATE HELPER METHODS
-
     /**
-     * Extract device information from HTTP request
+     * Request DTO for Google access token
      */
-    private DeviceInfo extractDeviceInfo(HttpServletRequest request) {
-        String userAgent = request.getHeader("User-Agent");
-        String ipAddress = getClientIpAddress(request);
-        String deviceFingerprint = DeviceInfo.generateFingerprint(userAgent, ipAddress);
+    public static class GoogleAccessTokenRequest {
+        @JsonProperty("access_token")
+        private String accessToken;
+
+        public GoogleAccessTokenRequest() {}
         
-        return DeviceInfo.builder()
-                .userAgent(userAgent)
-                .ipAddress(ipAddress)
-                .deviceFingerprint(deviceFingerprint)
-                .build();
-    }
-
-    /**
-     * Get client IP address considering proxies
-     */
-    private String getClientIpAddress(HttpServletRequest request) {
-        String[] headerNames = {
-                "X-Forwarded-For",
-                "X-Real-IP",
-                "Proxy-Client-IP",
-                "WL-Proxy-Client-IP",
-                "HTTP_X_FORWARDED_FOR",
-                "HTTP_X_FORWARDED",
-                "HTTP_X_CLUSTER_CLIENT_IP",
-                "HTTP_CLIENT_IP",
-                "HTTP_FORWARDED_FOR",
-                "HTTP_FORWARDED",
-                "HTTP_VIA",
-                "REMOTE_ADDR"
-        };
-
-        for (String header : headerNames) {
-            String ip = request.getHeader(header);
-            if (ip != null && !ip.isEmpty() && !"unknown".equalsIgnoreCase(ip)) {
-                // Handle multiple IPs in X-Forwarded-For
-                if (ip.contains(",")) {
-                    ip = ip.split(",")[0].trim();
-                }
-                return ip;
-            }
-        }
-
-        return request.getRemoteAddr();
-    }
-
-    /**
-     * Get refresh token from cookie or request body
-     */
-    private String getRefreshToken(HttpServletRequest request, RefreshTokenRequest requestBody) {
-        // Log des cookies pour le débogage
-        Cookie[] cookies = request.getCookies();
-        if (cookies != null) {
-            System.out.println("Cookies received:");
-            for (Cookie cookie : cookies) {
-                System.out.println(" - " + cookie.getName() + ": " + cookie.getValue());
-                if ("refreshToken".equals(cookie.getName())) {
-                    System.out.println("Refresh token found in cookie: " + cookie.getValue());
-                    return cookie.getValue();
-                }
-            }
-        } else {
-            System.out.println("No cookies received");
+        public GoogleAccessTokenRequest(String accessToken) {
+            this.accessToken = accessToken;
         }
         
-        // Fallback to request body
-        String bodyToken = requestBody != null ? requestBody.getRefreshToken() : null;
-        if (bodyToken != null) {
-            System.out.println("Refresh token found in request body: " + bodyToken);
+        public String getAccessToken() {
+            return accessToken;
         }
         
-        return bodyToken;
-    }
-
-    /**
-     * Set refresh token as HttpOnly secure cookie - CORRIGÉ
-     */
-    private void setRefreshTokenCookie(HttpServletResponse response, String refreshToken) {
-        Cookie cookie = new Cookie("refreshToken", refreshToken);
-        cookie.setHttpOnly(true);
-        cookie.setSecure(false); // false en développement (localhost), true en production
-        cookie.setPath("/"); // Path racine pour être accessible partout
-        cookie.setMaxAge(7 * 24 * 60 * 60); // 7 jours
-        
-        // Configuration SameSite pour les requêtes cross-origin
-        String cookieHeader = String.format("%s=%s; Path=%s; HttpOnly; Max-Age=%d; SameSite=None%s",
-                cookie.getName(),
-                cookie.getValue(),
-                cookie.getPath(),
-                cookie.getMaxAge(),
-                cookie.getSecure() ? "; Secure" : "");
-        
-        response.addHeader("Set-Cookie", cookieHeader);
-        
-        System.out.println("Cookie set: " + cookieHeader);
-    }
-
-    /**
-     * Clear refresh token cookie - CORRIGÉ
-     */
-    private void clearRefreshTokenCookie(HttpServletResponse response) {
-        Cookie cookie = new Cookie("refreshToken", "");
-        cookie.setHttpOnly(true);
-        cookie.setSecure(false);
-        cookie.setPath("/");
-        cookie.setMaxAge(0);
-        
-        String cookieHeader = String.format("%s=%s; Path=%s; HttpOnly; Max-Age=%d; SameSite=None%s",
-                cookie.getName(),
-                cookie.getValue(),
-                cookie.getPath(),
-                cookie.getMaxAge(),
-                cookie.getSecure() ? "; Secure" : "");
-        
-        response.addHeader("Set-Cookie", cookieHeader);
+        public void setAccessToken(String accessToken) {
+            this.accessToken = accessToken;
+        }
     }
 }

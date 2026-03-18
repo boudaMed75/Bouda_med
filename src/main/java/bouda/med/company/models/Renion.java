@@ -1,6 +1,7 @@
 package bouda.med.company.models;
 
 import java.time.LocalTime;
+
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -26,8 +27,8 @@ import lombok.ToString;
 @Builder
 @Entity
 @EntityListeners(EncryptionEntityListener.class)
-@EqualsAndHashCode(callSuper = true, exclude = {"projetRenion", "objectifs", "demandeEns", "participants"})
-@ToString(exclude = {"projetRenion", "objectifs", "demandeEns", "participants"})
+@EqualsAndHashCode(callSuper = true, exclude = { "projetRenion", "objectifs", "demandeEns", "participants" })
+@ToString(exclude = { "projetRenion", "objectifs", "demandeEns", "participants" })
 public class Renion extends AuditableEntity {
 
     public enum TypeReunion {
@@ -35,22 +36,34 @@ public class Renion extends AuditableEntity {
         LANCEMENT_PROJET,
         FIN_PROJET,
         URGENT_CHEF_PROJET,
-        DEMANDE_ENCADRANT
+        DEMANDE_ENCADRANT,
+        RENION_EVALUATION
     }
 
     public enum StatutReunion {
-        PLANIFIEE,    // Par défaut
-        TERMINEE,     // Réunion effectuée
-        REPORTEE,     // Réunion décalée
-        ANNULEE       // Réunion annulée
+        PLANIFIEE, // Par défaut
+        TERMINEE, // Réunion effectuée
+        REPORTEE, // Réunion décalée
+        ANNULEE // Réunion annulée
     }
 
     @Id
     private String id;
 
+    @Column(name = "date", nullable = false)
     @EncryptedField
-    private Date date;
-    
+    private java.time.LocalDate date;
+
+    /**
+     * Helper to get the full date and time of the meeting
+     */
+    public java.time.LocalDateTime getStartDateTime() {
+        if (date == null || getDateHeure() == null) {
+            return null;
+        }
+        return java.time.LocalDateTime.of(date, getDateHeure());
+    }
+
     @EncryptedField
     private String titre;
 
@@ -72,11 +85,11 @@ public class Renion extends AuditableEntity {
 
     // Pour les réunions reportées
     @EncryptedField
-    private Date nouvelleDate; 
-    
+    private Date nouvelleDate;
+
     @EncryptedField
     private LocalTime nouvelleHeure;
-    
+
     @EncryptedField
     private String motifReport;
 
@@ -88,9 +101,11 @@ public class Renion extends AuditableEntity {
     @EncryptedField
     private Integer duree = 2;
 
-    public Integer getDuree(){
+    public Integer getDuree() {
         return duree != null ? duree : 2;
     }
+
+
 
     @JsonIgnore
     @ManyToOne
@@ -131,12 +146,15 @@ public class Renion extends AuditableEntity {
         this.statut = StatutReunion.ANNULEE;
         this.motifReport = motif;
     }
-    
+
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
+        if (this == o)
+            return true;
+        if (o == null || getClass() != o.getClass())
+            return false;
+        if (!super.equals(o))
+            return false;
         Renion renion = (Renion) o;
         return compteRenduFait == renion.compteRenduFait &&
                 Objects.equals(id, renion.id) &&
@@ -151,10 +169,10 @@ public class Renion extends AuditableEntity {
                 Objects.equals(motifReport, renion.motifReport) &&
                 Objects.equals(duree, renion.duree);
     }
-    
+
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), id, date, titre, type, statut, dateHeure, lieu, 
+        return Objects.hash(super.hashCode(), id, date, titre, type, statut, dateHeure, lieu,
                 nouvelleDate, nouvelleHeure, motifReport, compteRenduFait, duree);
     }
 }

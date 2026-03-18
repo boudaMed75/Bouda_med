@@ -1,0 +1,10 @@
+email	role
+Arabelunix@gmail.com	USER
+marketingdigital@gmail.com	USER
+svtnetwork@gmail.com	USER
+mathia9869@gmail.com	USER
+medmechel59@gmail.com	USER
+pcjavapython@gmail.com	USER
+languenouveau@gmail.com	USER
+boudamohamed060@gmail.com	ADMIN
+geow6505@gmail.com	USER

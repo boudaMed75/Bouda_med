@@ -12,6 +12,7 @@ import java.time.LocalTime;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
 @Service
@@ -222,5 +223,18 @@ public class SeanceUserService {
      */
     public boolean hasSeancesInActiveProjects() {
         return countCurrentUserSeancesInActiveProjects() > 0;
+    }
+
+    /**
+     * Récupère une séance par son identifiant.
+     * @param seanceId ID de la séance
+     * @return Le DTO de la séance
+     * @throws NoSuchElementException si la séance est introuvable
+     */
+    public SeanceResponseDto getSeanceById(String seanceId) {
+        log.info("Récupération de la séance avec l'id: {}", seanceId);
+        Seance seance = seanceRepository.findById(seanceId)
+                .orElseThrow(() -> new NoSuchElementException("Séance introuvable avec l'id : " + seanceId));
+        return SeanceResponseDto.fromEntity(seance);
     }
 }

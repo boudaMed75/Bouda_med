@@ -20,4 +20,5 @@ public class TacheResDto {
     private String markdownContent;
     private int tacheOrder;
     private LocalDateTime dateValidation;
+    private bouda.med.company.models.enums.StepType stepType;
 }

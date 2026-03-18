@@ -3,6 +3,8 @@ package bouda.med.company.services.auth;
 import lombok.Builder;
 import lombok.Data;
 
+import java.util.List;
+
 /**
  * Authentication response DTO
  */
@@ -14,4 +16,7 @@ public class AuthenticationResponse {
     private String tokenType;
     private long expiresIn;
     private UserResponse user;
+    private boolean chefDeProjet;
+    private List<ChefDeProjetInfo> projetsInfo;
+    private boolean admin;
 }

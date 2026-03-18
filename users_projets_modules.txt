@@ -1,0 +1,152 @@
+========================================================================================================================
+RAPPORT DE SUPPRESSION DES UTILISATEURS ET MODULES
+Filtre: Utilisateurs avec nom contenant 'user'
+Action: Suppression de l'utilisateur, de ses tokens et de ses modules dirigés
+========================================================================================================================
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: User1 Test1 (ID: 11ef305d-4f6a-4337-82b1-7ddb0f0fc84c)
+Email: user1@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES SUPPRIMÉS:
+    ├─ Module ID: 113cc899-037d-42ff-802d-e17217e2e675
+    │  Nom: m1
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: 1a538cfd-f86a-4873-ab43-81615cc5078d
+    │  Nom: fff
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: 1b5c8bc0-30b5-433f-8b10-c9782ab4c462
+    │  Nom: module 1 
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: 2e0d3f6c-b3fd-49ef-be26-65852754c5ac
+    │  Nom: hdhhfh
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: 43b793aa-89b5-42ca-8b95-2f34c7e55775
+    │  Nom: hdhhfh
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: 497a487c-6da7-4b13-9577-027c046e8512
+    │  Nom: hdhhfh
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: 585d5d50-c4a4-4a85-8b76-c79812514849
+    │  Nom: Module tset
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: 8432cbd9-d76a-4d06-8418-1d48d5be2190
+    │  Nom: module 1 
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: a88f8275-78b4-464e-8f45-6599292ad40c
+    │  Nom: module 1 
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+    ├─ Module ID: de5c561a-deef-422b-946f-b2469c0261aa
+    │  Nom: php advanced 
+    │  Code Module: N/A
+    │  [SUPPRIMÉ]
+    │
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: User9 Test9 (ID: 1520e133-dbb1-4960-8e31-06dd61fbdaef)
+Email: user9@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:IOg1ox/lbvuZNEZmcSEDc9sVXpNQiLRF8V3qzm4qagU= ENC:VPv1mQUOF1E1cLM81YwaAIJTNEYEBIA/4tl+T+ue4Og= (ID: 27df3dd7-6227-4110-b91f-6a892f553494)
+Email: user6@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:N2pX0nOF2bRIzo+o+w4r/21AHXhKV+4gsYWc1beIZAM= ENC:Uira640kZpSv964zklDcmD/Jci3h4IWy5rda+3Ev0tQ= (ID: 32036d0a-a8cc-45fe-982e-e17a8de7d1e2)
+Email: user5@company.com
+------------------------------------------------------------------------------------------------------------------------
+  > Suppression de 1 tokens associés...
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:S9YjRAV3jA00QTk16IxT2UxXMr9pI40DVckHP+sY3A4= ENC:Bt/vXLCNdNjZQPtw71O7fjkfU+NSiKRTiI2HF/B0Ct4= (ID: 86565b47-3db8-46cf-ba12-5a102586dc36)
+Email: user10@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:t0FcZDpESPEDAFKjAp20KshbR8dwWlDWg+s0F1Uk1sQ= ENC:q6OiPn++9hM2DJy8A7raDVI7F9/8skg8yL+yW0fYLfg= (ID: 8d93997f-6b7e-4129-93ea-74bf43eca96f)
+Email: user7@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:I9tbCklFn6WQvvcNvkqUQiIHho/SzWVRmDyrJbj38ys= ENC:1uS07LRKelS9rAOjNnGAiUfKdR9h6AGmXntnhDgVfic= (ID: bf774608-22f9-4f14-b2f0-77069da6074c)
+Email: user8@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:3H1SMLcpaKUqmacYJunM15eW2QMcWmZ2K9EihtB24Us= ENC:tCelXrjKssn4EQ2fBJ9Agg6RNhrJYWNCphCKEjKK/LY= (ID: dc6cf89c-10a6-4c51-929f-a8ec6fe9051a)
+Email: user4@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:AcD5aUb+zaKBiFLT3oczdoEwu/gmacaT/aiiS1XkFj8= ENC:nBS/Ax3yMxhED7mcQwBQsq7wYd1dv4fBu9gTblhnKVM= (ID: ec6e446f-41c5-4eef-bc57-ec0e98cc2c95)
+Email: user3@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+------------------------------------------------------------------------------------------------------------------------
+UTILISATEUR À SUPPRIMER: ENC:eSySm/EmHepEWUFnsbfr4/P2KwSEjrkDr3JwK4IYBa0= ENC:ESWLrm7OqKJ/E0VtYwfA5NdhMjEi75qJ2DpUS5XZplU= (ID: fdf21f6e-c39e-4ec5-9deb-69e5a85cc688)
+Email: user2@company.com
+------------------------------------------------------------------------------------------------------------------------
+
+  MODULES ENCADRÉS: Aucun trouvé
+
+  >> UTILISATEUR SUPPRIMÉ AVEC SUCCÈS
+
+========================================================================================================================
+Total utilisateurs supprimés: 10
+Total tokens supprimés: 1
+Total modules supprimés: 10
+========================================================================================================================

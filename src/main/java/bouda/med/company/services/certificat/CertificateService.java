@@ -9,7 +9,6 @@ import bouda.med.company.models.*;
 import bouda.med.company.repositories.CertificateRequestRepository;
 import bouda.med.company.repositories.ModuleCertificateRepository;
 import bouda.med.company.security.SecurityUtils;
-import bouda.med.company.user.User;
 import bouda.med.company.user.UserDao;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -41,8 +40,8 @@ public class CertificateService {
      */
     @Transactional
     public CertificateRequest requestModuleAccess(String moduleId ,
-                                                String reason, CertificatePermission permission, 
-                                                int duration, TimeUnit timeUnit) {
+                                                  String reason, CertificatePermission permission, 
+                                                  int duration, TimeUnit timeUnit) {
         Modules module = modulesDao.findByIdAndEncadrantId(moduleId,securityUtils.getCurrentUserIdOrThrow())
             .orElseThrow(() -> new EntityNotFoundException("Module not found or you are not authorized to access it"));
 
@@ -86,8 +85,8 @@ public class CertificateService {
      */
     @Transactional
     public boolean approveCertificateRequest(String requestId ,
-                                                     CertificatePermission finalPermission, 
-                                                     int duration, TimeUnit timeUnit) {
+                                                 CertificatePermission finalPermission, 
+                                                 int duration, TimeUnit timeUnit) {
         
         CertificateRequest request = requestRepository.findById(requestId)
             .orElseThrow(() -> new IllegalArgumentException("Request not found"));
@@ -198,8 +197,10 @@ public class CertificateService {
             .findActiveCertificateForUserAndModule(moduleId, userId, now);
         
         return certificate.isPresent() && 
-               certificate.get().isValid() &&
-               !certificate.get().getPermissions().equals(CertificatePermission.READ_ONLY);
+                certificate.get().isValid() &&
+                // CORRECTION : Vérification de nullité
+                certificate.get().getPermissions() != null &&
+                !certificate.get().getPermissions().equals(CertificatePermission.READ_ONLY);
     }
     
     /**
@@ -216,8 +217,10 @@ public class CertificateService {
         System.out.println(certificate.isPresent() + " => " + (certificate.isPresent() ? certificate.get().isValid() : "nope"));
         
         boolean certificat = certificate.isPresent() && 
-               certificate.get().isValid() &&
-               certificate.get().getPermissions().equals(CertificatePermission.FULL_ACCESS);
+                certificate.get().isValid() &&
+                // CORRECTION : Ajout de la vérification de nullité
+                certificate.get().getPermissions() != null &&
+                certificate.get().getPermissions().equals(CertificatePermission.FULL_ACCESS);
 
         System.out.println(certificat);
         return certificat;
@@ -304,8 +307,8 @@ public class CertificateService {
         List<ModuleCertificate> certificates = certificateRepository.findActiveCertificatesForUser(userId, now);
         
         return certificates.stream()
-                .map(this::enhanceWithManagementInfo)
-                .collect(Collectors.toList());
+                 .map(this::enhanceWithManagementInfo)
+                 .collect(Collectors.toList());
     }
 
     /**
@@ -337,17 +340,17 @@ public class CertificateService {
         Date now = new Date();
         
         return userModules.stream()
-                .map(module -> {
-                    Optional<ModuleCertificate> certificate = certificateRepository
-                        .findActiveCertificateForUserAndModule(module.getId(), userId, now);
-                    
-                    if (certificate.isPresent()) {
-                        return enhanceWithManagementInfo(certificate.get());
-                    } else {
-                        return createBasicManagementDTO(module, userId);
-                    }
-                })
-                .collect(Collectors.toList());
+                 .map(module -> {
+                     Optional<ModuleCertificate> certificate = certificateRepository
+                         .findActiveCertificateForUserAndModule(module.getId(), userId, now);
+                     
+                     if (certificate.isPresent()) {
+                         return enhanceWithManagementInfo(certificate.get());
+                     } else {
+                         return createBasicManagementDTO(module, userId);
+                     }
+                 })
+                 .collect(Collectors.toList());
     }
 
     /**
@@ -406,15 +409,15 @@ public class CertificateService {
      */
     private UserCertificateManagementDTO createBasicManagementDTO(Modules module, String userId) {
         UserCertificateManagementDTO dto = UserCertificateManagementDTO.builder()
-                .moduleId(module.getId())
-                .moduleName(module.getName())
-                .moduleDescription(module.getDescription())
-                .moduleStartDate(module.getStart_date())
-                .moduleEndDate(module.getEnd_date())
-                .moduleNote(module.getNote_mo())
-                .isModuleActive(module.getStart_date() != null && module.getEnd_date() != null &&
-                              new Date().after(module.getStart_date()) && new Date().before(module.getEnd_date()))
-                .build();
+                 .moduleId(module.getId())
+                 .moduleName(module.getName())
+                 .moduleDescription(module.getDescription())
+                 .moduleStartDate(module.getStart_date())
+                 .moduleEndDate(module.getEnd_date())
+                 .moduleNote(module.getNote_mo())
+                 .isModuleActive(module.getStart_date() != null && module.getEnd_date() != null &&
+                                new Date().after(module.getStart_date()) && new Date().before(module.getEnd_date()))
+                 .build();
         
         // Informations sur l'encadrant
         if (module.getEncadrant() != null) {
@@ -433,7 +436,7 @@ public class CertificateService {
                 dto.setHasChefDepartement(true);
                 dto.setChefDepartementId(module.getProjet().getChef().getId());
                 dto.setChefDepartementName(module.getProjet().getChef().getNom() + " " + 
-                                         module.getProjet().getChef().getPrenom());
+                                             module.getProjet().getChef().getPrenom());
                 dto.setChefDepartementEmail(module.getProjet().getChef().getEmail());
             } else {
                 dto.setHasChefDepartement(false);
@@ -480,9 +483,9 @@ public class CertificateService {
     
     private boolean isModuleActive(Modules module) {
         return 
-               module.getProjet() != null && 
-               new Date().after(module.getProjet().getStart_date()) &&
-               new Date().before(module.getProjet().getEnd_date());
+                module.getProjet() != null && 
+                new Date().after(module.getProjet().getStart_date()) &&
+                new Date().before(module.getProjet().getEnd_date());
     }
     
     private Date calculateExpirationDate(int duration, TimeUnit timeUnit) {

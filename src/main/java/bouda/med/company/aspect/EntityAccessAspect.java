@@ -40,7 +40,7 @@ public class EntityAccessAspect {
         String entityId = findEntityIdParameter(joinPoint, annotation.entityIdParam());
         RequestAccessDTO projectId = findProjectIdForEntity(entityId, annotation.entityType());
         
-        projectAccessAspect.verifyAccesToModules(projectId.id, projectId.certificat);
+        projectAccessAspect.verifyAccesToModules(projectId.id,projectId.getModuleId() , projectId.certificat);
     }
 
     private RequestAccessDTO findProjectIdForEntity(String entityId, Class<?> entityType) {
@@ -103,5 +103,6 @@ public class EntityAccessAspect {
 @Data
 class RequestAccessDTO {
     String id;
+    String moduleId;
     boolean certificat;
 }

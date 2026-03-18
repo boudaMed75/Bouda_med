@@ -5,8 +5,10 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Date;
+import java.time.LocalDate;
 import java.util.List;
+
+import bouda.med.company.models.ResultatRenion;
 
 @Data
 @AllArgsConstructor
@@ -16,8 +18,10 @@ public class ResultatRenionResDto {
     private String id;
     private String title;
     private String description;
-    private Date dateStart;
-    private Date dateEnd;
+    private LocalDate dateStart;
+    private LocalDate dateEnd;
+    private ResultatRenion.StatutResultat statut;
+    private Integer pourcentageAvancement;
     private String demandeId;
     private String demandeTitre;
     private List<String> mecanismSuivreIds;

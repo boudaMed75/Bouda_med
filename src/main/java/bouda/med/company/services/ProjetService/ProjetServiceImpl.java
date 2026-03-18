@@ -6,7 +6,6 @@ import bouda.med.company.dao.ProjetDao;
 import bouda.med.company.exception.EntityNotFoundException;
 import bouda.med.company.models.Projet;
 import bouda.med.company.models.Renion;
-import bouda.med.company.services.Renion.AutomaticMeetingGenerationService;
 import bouda.med.company.user.User;
 import bouda.med.company.user.UserDao;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +23,7 @@ public class ProjetServiceImpl implements ProjetService {
 
     private final ProjetDao Dao;
     private final UserDao userRepository;
-    private final AutomaticMeetingGenerationService automaticMeetingService;
+   
 
     @Override
     @Transactional
@@ -51,9 +50,9 @@ public class ProjetServiceImpl implements ProjetService {
         
         // Générer automatiquement les réunions du projet
         try {
-            List<Renion> generatedMeetings = automaticMeetingService.generateProjectMeetings(savedProjet);
-            log.info("Générées {} réunions automatiquement pour le projet {}", 
-                    generatedMeetings.size(), savedProjet.getProjectID());
+            //List<Renion> generatedMeetings = automaticMeetingService.generateProjectMeetings(savedProjet);
+           
+                   // generatedMeetings.size(), savedProjet.getProjectID());
         } catch (Exception e) {
             log.error("Erreur lors de la génération automatique des réunions pour le projet {}", 
                     savedProjet.getProjectID(), e);
@@ -82,8 +81,8 @@ public class ProjetServiceImpl implements ProjetService {
         
         // Régénérer les réunions mensuelles si les dates ont changé
         try {
-            automaticMeetingService.regenerateMonthlyMeetingsIfNeeded(
-                updatedProjet, oldStartDate, oldEndDate);
+            // automaticMeetingService.regenerateMonthlyMeetingsIfNeeded(
+            //     updatedProjet, oldStartDate, oldEndDate);
         } catch (Exception e) {
             log.error("Erreur lors de la régénération des réunions pour le projet {}", id, e);
             // Ne pas faire échouer la mise à jour si la régénération échoue

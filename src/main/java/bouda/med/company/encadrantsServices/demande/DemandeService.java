@@ -15,7 +15,7 @@ import bouda.med.company.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -38,7 +38,7 @@ public class DemandeService {
         demande.setTitre(demandeDTO.getTitre());
         demande.setDescription(demandeDTO.getDescription());
         demande.setTypeDemande(demandeDTO.getTypeDemande());
-        demande.setDate_demande(new Date());
+        demande.setDateDemande(LocalDate.now());
         demande.setAcceptation(null);
         
 
@@ -86,7 +86,7 @@ public class DemandeService {
         }
         
         demande.setAcceptation(true);
-        demande.setDate_acceptation(new Date());
+        demande.setDateAcceptation(LocalDate.now());
         
         DemandeEn updatedDemande = demandeRepository.save(demande);
         return mapToResponseDTO(updatedDemande);
@@ -98,9 +98,9 @@ public class DemandeService {
                 .id(demande.getId())
                 .titre(demande.getTitre())
                 .description(demande.getDescription())
-                .dateDemande(demande.getDate_demande())
+                .dateDemande(demande.getDateDemande())
                 .acceptation(demande.getAcceptation())
-                .dateAcceptation(demande.getDate_acceptation())
+                .dateAcceptation(demande.getDateAcceptation())
                 .typeDemande(demande.getTypeDemande())
                 .moduleNom(demande.getDemandedModel() != null ? demande.getDemandedModel().getName() : null)
                 .renionNom(demande.getDemandeRenion() != null ? demande.getDemandeRenion().getTitre() : null)

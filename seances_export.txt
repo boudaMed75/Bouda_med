@@ -1,0 +1,312 @@
+======================================================
+                 EXPORT DES SÉANCES                   
+======================================================
+
+SÉANCE ID: 075ede53-2f8f-4a65-94de-48baa3f5c391
+  Jour: MARDI
+  Heure Début: 10:15
+  Heure Fin: 11:45
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Ingénierie DevOps
+    Type: null
+    ENCADRANT:
+      Nom: Pyhthon
+      Prénom: Pc Java
+      Email: pcjavapython@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: 2bd884e8-a311-4f50-aecd-fc210a0f801a
+  Jour: LUNDI
+  Heure Début: 13:30
+  Heure Fin: 15:30
+  Salle: AR10
+  Type: TP
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Administration de Bases de Données
+    Type: null
+    ENCADRANT:
+      Nom: web
+      Prénom: Geo
+      Email: geow6505@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: 3341f14e-dc17-45ab-8954-d1a62383de24
+  Jour: MERCREDI
+  Heure Début: 08:30
+  Heure Fin: 10:00
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Apprentissage par Renforcement (Reinforcement Learning)
+    Type: null
+    ENCADRANT:
+      Nom: Arabe
+      Prénom: Lunix
+      Email: Arabelunix@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: 56e4095c-fb79-46a4-94c3-db02a37436cc
+  Jour: MERCREDI
+  Heure Début: 14:00
+  Heure Fin: 15:30
+  Salle: À désigner
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Atelier des Activités Pratiques et Projets
+    Type: null
+    ENCADRANT:
+      Nom: Med 
+      Prénom: Mechel
+      Email: medmechel59@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: a0946eb4-ca9b-4e8d-884c-eb14d767d75a
+  Jour: VENDREDI
+  Heure Début: 10:15
+  Heure Fin: 11:45
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Langues et Techniques de Communication 4
+    Type: null
+    ENCADRANT:
+      Nom: Langue 
+      Prénom: Nouveau
+      Email: languenouveau@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: abbc9794-301a-4830-8fb7-7e3b5770d018
+  Jour: MARDI
+  Heure Début: 13:30
+  Heure Fin: 15:30
+  Salle: AR10
+  Type: TP
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Ingénierie DevOps
+    Type: null
+    ENCADRANT:
+      Nom: Pyhthon
+      Prénom: Pc Java
+      Email: pcjavapython@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: aecd6003-bfa3-402f-a502-f5da003c6188
+  Jour: LUNDI
+  Heure Début: 10:15
+  Heure Fin: 11:45
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Administration de Bases de Données
+    Type: null
+    ENCADRANT:
+      Nom: web
+      Prénom: Geo
+      Email: geow6505@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: b80de9cb-0647-4b98-b78d-64321dc6205f
+  Jour: MERCREDI
+  Heure Début: 15:45
+  Heure Fin: 17:45
+  Salle: AR10
+  Type: TP
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Apprentissage par Renforcement (Reinforcement Learning)
+    Type: null
+    ENCADRANT:
+      Nom: Arabe
+      Prénom: Lunix
+      Email: Arabelunix@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: c3f6461a-c88b-42d9-8cb6-f8931c8a4354
+  Jour: VENDREDI
+  Heure Début: 08:30
+  Heure Fin: 10:00
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Langues et Techniques de Communication 4
+    Type: null
+    ENCADRANT:
+      Nom: Langue 
+      Prénom: Nouveau
+      Email: languenouveau@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: dafefd62-0a9b-48b2-a4a0-4e1e7e6d0523
+  Jour: JEUDI
+  Heure Début: 15:45
+  Heure Fin: 17:15
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Développement Personnel
+    Type: null
+    ENCADRANT:
+      Nom: Marketing 
+      Prénom: Degital
+      Email: marketingdigital@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: e6193088-ffb1-4a22-8d5d-285780d5d23f
+  Jour: MARDI
+  Heure Début: 15:45
+  Heure Fin: 17:45
+  Salle: AR10
+  Type: TP
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Deep Learning (Apprentissage Profond)
+    Type: null
+    ENCADRANT:
+      Nom: Math
+      Prénom: Ia
+      Email: mathia9869@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: e71ef439-d4d1-4e33-9687-d6bec112d5d5
+  Jour: JEUDI
+  Heure Début: 10:15
+  Heure Fin: 12:15
+  Salle: AR10
+  Type: TP
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Business Intelligence et ERP (Informatique Décisionnelle et PGI)
+    Type: null
+    ENCADRANT:
+      Nom: Svt
+      Prénom: Network
+      Email: svtnetwork@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: ea9a8791-108c-4bee-bb1e-237da4a19c13
+  Jour: JEUDI
+  Heure Début: 08:30
+  Heure Fin: 10:00
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Business Intelligence et ERP (Informatique Décisionnelle et PGI)
+    Type: null
+    ENCADRANT:
+      Nom: Svt
+      Prénom: Network
+      Email: svtnetwork@gmail.com
+------------------------------------------------------
+
+SÉANCE ID: f872c8c7-7b7a-44e4-9ead-6ae12e7d23a1
+  Jour: MARDI
+  Heure Début: 08:30
+  Heure Fin: 10:00
+  Salle: AMPHI 5
+  Type: COURS
+  Statut: PLANIFIEE
+  EMPLOI DU TEMPS:
+    Nom: Cycle d'ingénieur ENIAD- S8
+    Type: NORMAL
+    Date Début: Sun Feb 15 00:00:00 UTC 2026
+    Date Fin: Sat Jun 13 00:00:00 UTC 2026
+  MODULE:
+    Code: null
+    Nom: Deep Learning (Apprentissage Profond)
+    Type: null
+    ENCADRANT:
+      Nom: Math
+      Prénom: Ia
+      Email: mathia9869@gmail.com
+------------------------------------------------------
+

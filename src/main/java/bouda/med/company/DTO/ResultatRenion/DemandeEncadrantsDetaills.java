@@ -20,23 +20,20 @@ import lombok.NoArgsConstructor;
 
 public class DemandeEncadrantsDetaills {
 
-    private RenionResDto renion ;
+    private RenionResDto renion;
     private ModulesRes module;
     private DemandeResDto demande;
     private List<ResultatRenionResDto> resultatAttebdus;
 
-
-
-    public DemandeEncadrantsDetaills(DemandeEn demandeEn){
+    public DemandeEncadrantsDetaills(DemandeEn demandeEn) {
         this.renion = RenionResDto.builder()
                 .id(demandeEn.getDemandeRenion().getId())
                 .titre(demandeEn.getDemandeRenion().getTitre())
-                
-                .date(demandeEn.getDemandeRenion().getDate())
-                .heure(demandeEn.getDemandeRenion().getDateHeure())
-            
-                .build();
 
+                .date(java.sql.Date.valueOf(demandeEn.getDemandeRenion().getDate()))
+                .heure(demandeEn.getDemandeRenion().getDateHeure())
+
+                .build();
 
         this.module = ModulesRes.builder()
                 .id(demandeEn.getDemandedModel().getId())
@@ -45,7 +42,8 @@ public class DemandeEncadrantsDetaills {
                 .start_date(demandeEn.getDemandedModel().getStart_date())
                 .end_date(demandeEn.getDemandedModel().getEnd_date())
                 .note_mo(demandeEn.getDemandedModel().getNote_mo())
-                .responsable(demandeEn.getDemandedModel().getEncadrant().getNom() + " " + demandeEn.getDemandedModel().getEncadrant().getPrenom())
+                .responsable(demandeEn.getDemandedModel().getEncadrant().getNom() + " "
+                        + demandeEn.getDemandedModel().getEncadrant().getPrenom())
                 .project_name(demandeEn.getDemandedModel().getProjet().getName())
                 .build();
 
@@ -53,37 +51,34 @@ public class DemandeEncadrantsDetaills {
                 .id(demandeEn.getId())
                 .titre(demandeEn.getTitre())
                 .description(demandeEn.getDescription())
-                .dateDemande(demandeEn.getDate_demande())
+                .dateDemande(demandeEn.getDateDemande())
                 .acceptation(demandeEn.getAcceptation())
-                .dateAcceptation(demandeEn.getDate_acceptation())
+                .dateAcceptation(demandeEn.getDateAcceptation())
                 .renionId(demandeEn.getDemandeRenion() != null ? demandeEn.getDemandeRenion().getId() : null)
                 .moduleId(demandeEn.getDemandedModel() != null ? demandeEn.getDemandedModel().getId() : null)
-                .build();   
-        
+                .build();
+
         this.resultatAttebdus = demandeEn.getResultatRenions().stream()
                 .map(el -> ResultatRenionResDto.builder()
-                        
-            .id(el.getId())
-            .title(el.getTitle())
-            .description(el.getDescription())
-            .dateStart(el.getDateStart())
-            .dateEnd(el.getDateEnd())
-            .build()
-        ).collect(Collectors.toList());
-                
-        
-        
-    }
-    
-}
 
+                        .id(el.getId())
+                        .title(el.getTitle())
+                        .description(el.getDescription())
+                        .dateStart(el.getDateStart())
+                        .dateEnd(el.getDateEnd())
+                        .build())
+                .collect(Collectors.toList());
+
+    }
+
+}
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 class ModulesRes {
-     private String id;
+    private String id;
     private String name;
     private String description;
     private Date start_date;
@@ -92,9 +87,8 @@ class ModulesRes {
     private String responsable;
     private String project_name;
 
-    private ProjectResDto project ;
-
+    private ProjectResDto project;
 
     private List<DemandeResDto> demandeEns;
-    
+
 }

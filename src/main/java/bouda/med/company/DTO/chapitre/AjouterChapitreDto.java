@@ -12,9 +12,11 @@ import lombok.NoArgsConstructor;
 
 public class AjouterChapitreDto {
 
-    private String name ;
-    private String description ;
-
+    private String name;
+    private String description;
+    private String chapitreContent;
+    private int order;
     private String sous_mo;
-    
+    private bouda.med.company.models.enums.StepType stepType;
+
 }

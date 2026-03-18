@@ -29,6 +29,7 @@ public class ChapitreDetailResDto {
         private String title;
         private String description;
         private Boolean completed;
+        private int order;
         private String duration;
         private String type;
     }

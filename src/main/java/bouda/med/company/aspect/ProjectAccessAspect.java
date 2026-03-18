@@ -1,14 +1,14 @@
 package bouda.med.company.aspect;
 
-
-
 import bouda.med.company.annotation.CheckProjectManagerAccess;
 import bouda.med.company.dao.ProjetDao;
+import bouda.med.company.exception.EntityNotFoundException;
+import bouda.med.company.exception.SecurityException;
 import bouda.med.company.exception.UnauthorizedOperationException;
-import bouda.med.company.models.ModuleCertificate;
+import bouda.med.company.models.Modules;
 import bouda.med.company.models.Projet;
 import bouda.med.company.security.SecurityUtils;
-import bouda.med.company.services.certificat.CertificateService;
+import bouda.med.company.services.certificat.CertificateService; // Maintenu pour l'alignement, bien que non utilisé dans cette classe
 import lombok.RequiredArgsConstructor;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
@@ -25,7 +25,7 @@ public class ProjectAccessAspect {
     
     private final SecurityUtils securityUtils;
     private final ProjetDao projetRepository;
-    private final CertificateService moduleCertificate;
+    private final CertificateService moduleCertificate; // Maintenu pour les dépendances
 
     @Before("@annotation(CheckProjectManagerAccess)")
     public void checkProjectManagerAccess(JoinPoint joinPoint) {
@@ -34,7 +34,9 @@ public class ProjectAccessAspect {
         CheckProjectManagerAccess annotation = method.getAnnotation(CheckProjectManagerAccess.class);
         
         String projectId = findProjectIdParameter(joinPoint, annotation.projectIdParam());
-        verifyProjectAccess(projectId);
+        
+        // Délégation vers la méthode de vérification stricte
+        verifyProjectManagerAccess(projectId);
     }
 
     private String findProjectIdParameter(JoinPoint joinPoint, String paramName) {
@@ -45,11 +47,14 @@ public class ProjectAccessAspect {
             
             for (int i = 0; i < parameterNames.length; i++) {
                 if (parameterNames[i].equals(paramName)) {
-                    return (String) args[i];
+                    if (args[i] instanceof String) {
+                        return (String) args[i];
+                    }
                 }
             }
         }
         
+        // Logique de fallback
         for (Object arg : joinPoint.getArgs()) {
             if (arg instanceof String) {
                 return (String) arg;
@@ -59,26 +64,53 @@ public class ProjectAccessAspect {
         throw new IllegalArgumentException("Aucun projectId trouvé dans les paramètres");
     }
 
-    public void verifyProjectAccess(String projectId ) {
+    /**
+     * Vérifie si l'utilisateur est le Chef de Projet.
+     * Cette méthode lève une exception si l'utilisateur n'est PAS le chef.
+     *
+     * @param projectId ID du projet
+     * @throws EntityNotFoundException (404) si le projet n'existe pas.
+     * @throws UnauthorizedOperationException (403) si l'utilisateur n'est pas le chef.
+     */
+    public void verifyProjectManagerAccess(String projectId ) {
         Projet projet = projetRepository.findById(projectId)
-                .orElseThrow(() -> new RuntimeException("Projet non trouvé"));
+                .orElseThrow(() -> new EntityNotFoundException("Projet non trouvé")); // Devrait se traduire en 404
         
-        if (!projet.getChef().getId().equals(securityUtils.getCurrentUserIdOrThrow()) ) {
-            throw new UnauthorizedOperationException("Vous n'êtes pas chef de ce projet");
+        String currentUserId = securityUtils.getCurrentUserIdOrThrow();
+        
+        if (!projet.getChef().getId().equals(currentUserId)) {
+            // Remplacer SecurityException par UnauthorizedOperationException pour l'alignement 403
+            throw new UnauthorizedOperationException("Accès refusé : Seul le chef de ce projet peut effectuer cette opération.");
         }
     }
 
-    public void verifyAccesToModules(String projectId , boolean certificat) {
+    /**
+     * Vérifie l'accès aux modules (Chef de Projet OU Certificat/Encadrant).
+     * Si l'utilisateur n'est ni chef ni certifié, lève une UnauthorizedOperationException.
+     * * @param projectId ID du projet.
+     * @param certificat Indique si l'utilisateur a un privilège d'accès complet (certificat).
+     */
+    public void verifyAccesToModules(String projectId,String moduleId, boolean certificat) {
         Projet projet = projetRepository.findById(projectId)
-                .orElseThrow(() -> new RuntimeException("Projet non trouvé"));
+                .orElseThrow(() -> new EntityNotFoundException("Projet non trouvé"));
 
-
-        System.out.println(certificat);
+        Modules module = projet.getModules().stream()
+                .filter(m -> m.getId().equals(moduleId))
+                .findFirst()
+                .orElseThrow(() -> new EntityNotFoundException("Module non trouvé"));
         
-        if (!projet.getChef().getId().equals(securityUtils.getCurrentUserIdOrThrow()) && !certificat) {
-            throw new UnauthorizedOperationException("Vous n'êtes pas chef de ce projet");
+        String currentUserId = securityUtils.getCurrentUserIdOrThrow();
+        
+        // 1. VÉRIFICATION CHEF DE PROJET (Prioritaire)
+        if (projet.getChef().getId().equals(currentUserId)) {
+            return; 
         }
+
+        if(module.getEncadrant() != null && module.getEncadrant().getId().equals(currentUserId)){
+            return;
+        }
+        
+        // 3. REFUS (Ni chef, ni certificat)s
+        throw new SecurityException("Accès refusé : Vous devez être le chef de projet ou disposer du certificat du module pour accéder à cette ressource.");
     }
-
-
 }

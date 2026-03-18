@@ -2,15 +2,12 @@ package bouda.med.company.services.ModulesService;
 
 import bouda.med.company.DTO.ModulesDTO.ModulesDto;
 import bouda.med.company.DTO.ModulesDTO.ModulesReDto;
-import bouda.med.company.DTO.SousModule.AjouterSousModuleDto;
-import bouda.med.company.DTO.SousModule.SousModulesResDto;
 import bouda.med.company.DTO.SousModules.SousModulesRequestDto;
 import bouda.med.company.DTO.SousModules.SousModulesResponseDto;
 import bouda.med.company.dao.ModulesDao;
 import bouda.med.company.dao.ProjetDao;
 import bouda.med.company.models.Modules;
 import bouda.med.company.models.Projet;
-import bouda.med.company.services.SousModule.SousModuleService;
 import bouda.med.company.services.SousModulesService.SousModulesService;
 import bouda.med.company.user.User;
 import bouda.med.company.user.UserDao;
@@ -18,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -96,6 +94,16 @@ public class ModulesServiceImpl implements ModulesService {
         }
         
         return modules;
+    }
+
+
+    @Override
+    public Map<String, String> getModuleIdAndNamesByProjectId(String projectId) {
+        return modulesDao.findByProjetProjectID(projectId).stream()
+                .collect(Collectors.toMap(
+                        Modules::getId,   // La clé sera l'ID
+                        Modules::getName  // La valeur sera le Nom
+                ));
     }
 
     public ModulesDto convertToDto(Modules modules) {

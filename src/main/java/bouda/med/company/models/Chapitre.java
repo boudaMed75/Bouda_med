@@ -11,20 +11,24 @@ import bouda.med.company.models.listeners.EncryptionEntityListener;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
-import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
 @Data
 @AllArgsConstructor
@@ -32,36 +36,55 @@ import lombok.NoArgsConstructor;
 @Builder
 @Entity
 @EntityListeners(EncryptionEntityListener.class)
-
+@EqualsAndHashCode(callSuper = true, exclude = { "sousModules", "taches", "travauxPratiquesList",
+        "travauxDirigesList" })
+@ToString(exclude = { "sousModules", "taches", "travauxPratiquesList", "travauxDirigesList" })
 public class Chapitre extends AuditableEntity {
 
-    
     @Id
     private String id;
-    
-    @EncryptedField
-    private String name ;
 
     @EncryptedField
+    private String name;
+
+    @Column(name = "chapitre_order")
+    private int order;
+    @EncryptedField
     @Column(columnDefinition = "LONGTEXT")
-    private String description ;
-    
+    private String description;
+
     @EncryptedField
     @Column(columnDefinition = "LONGTEXT")
     private String chapitreContent;
 
+    @Enumerated(EnumType.STRING)
+    private bouda.med.company.models.enums.StepType stepType;
+
     @JsonIgnore
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sous_module_id")
     private SousModules sousModules;
 
-
-    @OneToMany(mappedBy = "chapitre",fetch = FetchType.LAZY,cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "chapitre", fetch = FetchType.LAZY, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Taches> taches;
+
+    @JsonIgnore
+    @ManyToMany(mappedBy = "chapitresCouverts")
+    private List<TravauxPratiques> travauxPratiquesList;
+
+    @JsonIgnore
+    @ManyToMany(mappedBy = "chapitresCouverts")
+    private List<TravauxDiriges> travauxDirigesList;
+
+    @JsonIgnore
+    @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "directory_id")
+    private bouda.med.company.models.filemanagement.FileDirectory directory;
 
     @PrePersist
     public void generateId() {
-        this.id = UUID.randomUUID().toString();
+        if (this.id == null) {
+            this.id = UUID.randomUUID().toString();
+        }
     }
-    
 }

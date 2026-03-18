@@ -10,17 +10,23 @@ public enum TokenType {
      * Typically expires in 15-30 minutes
      */
     ACCESS,
-    
+
     /**
      * Refresh token - long-lived token for obtaining new access tokens
      * Typically expires in 7-30 days
      */
     REFRESH,
-    
+
     /**
      * Legacy bearer token type for backward compatibility
+     * 
      * @deprecated Use ACCESS or REFRESH instead
      */
     @Deprecated
-    BEARER
+    BEARER,
+
+    /**
+     * Password reset token - short-lived token for resetting password
+     */
+    PASSWORD_RESET
 }

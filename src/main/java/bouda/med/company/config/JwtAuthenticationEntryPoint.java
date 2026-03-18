@@ -27,32 +27,32 @@ import lombok.extern.slf4j.Slf4j;
  */
 // @Component - DISABLED: Replaced by EnterpriseSecurityConfig
 @Slf4j
+@Deprecated
 public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
 
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Override
-    public void commence(HttpServletRequest request, 
-                        HttpServletResponse response,
-                        AuthenticationException authException) throws IOException, ServletException {
-        
-        log.warn("Unauthorized access attempt to: {} from IP: {}", 
-                request.getRequestURI(), 
+    public void commence(HttpServletRequest request,
+            HttpServletResponse response,
+            AuthenticationException authException) throws IOException, ServletException {
+
+        log.warn("Unauthorized access attempt to: {} from IP: {}",
+                request.getRequestURI(),
                 getClientIpAddress(request));
-        
+
         response.setContentType("application/json");
         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-        
+
         ErrorResponse errorResponse = new ErrorResponse(
-            "Unauthorized",
-            "Access token is missing, invalid, or expired",
-            request.getRequestURI(),
-            System.currentTimeMillis()
-        );
-        
+                "Unauthorized",
+                "Access token is missing, invalid, or expired",
+                request.getRequestURI(),
+                System.currentTimeMillis());
+
         response.getWriter().write(objectMapper.writeValueAsString(errorResponse));
     }
-    
+
     /**
      * Get client IP address from request
      */
@@ -61,15 +61,15 @@ public class JwtAuthenticationEntryPoint implements AuthenticationEntryPoint {
         if (xForwardedFor != null && !xForwardedFor.isEmpty()) {
             return xForwardedFor.split(",")[0].trim();
         }
-        
+
         String xRealIp = request.getHeader("X-Real-IP");
         if (xRealIp != null && !xRealIp.isEmpty()) {
             return xRealIp;
         }
-        
+
         return request.getRemoteAddr();
     }
-    
+
     /**
      * Error response DTO for unauthorized access
      */

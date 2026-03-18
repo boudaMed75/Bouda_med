@@ -13,7 +13,10 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import lombok.EqualsAndHashCode;
+
 @Data
+@EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -22,17 +25,17 @@ import lombok.NoArgsConstructor;
 public class Participant extends AuditableEntity {
 
     public enum StatutInvitation {
-        INVITE,      // Invité
-        ACCEPTE,     // Accepté
-        DECLINE,     // Décliné
-        EN_ATTENTE   // En attente de réponse
+        INVITE, // Invité
+        ACCEPTE, // Accepté
+        DECLINE, // Décliné
+        EN_ATTENTE // En attente de réponse
     }
 
     public enum RoleParticipant {
-        ORGANISATEUR,   // Organisateur/Chef de projet
-        ENCADRANT,      // Encadrant/Superviseur
-        INVITE,         // Invité
-        OBSERVATEUR     // Observateur
+        ORGANISATEUR, // Organisateur/Chef de projet
+        ENCADRANT, // Encadrant/Superviseur
+        INVITE, // Invité
+        OBSERVATEUR // Observateur
     }
 
     @Id

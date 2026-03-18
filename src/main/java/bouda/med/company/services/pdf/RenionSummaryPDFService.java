@@ -63,13 +63,13 @@ public class RenionSummaryPDFService {
      */
     public byte[] generateRenionSummaryPDF(String renionId) throws DocumentException, IOException {
         // Get meeting summary data
-        Map<String, Object> summaryData = projectLaunchWorkflowService.getRnionSumary(renionId);
+        Map<String, Object> summaryData = projectLaunchWorkflowService.getMeetingSummary(renionId);
 
         // Professional A4 document with precise margins
-        float topMargin = 71f;    // 2.5cm
+        float topMargin = 71f; // 2.5cm
         float bottomMargin = 71f; // 2.5cm
-        float leftMargin = 85f;   // 3.0cm (for binding)
-        float rightMargin = 57f;  // 2.0cm
+        float leftMargin = 85f; // 3.0cm (for binding)
+        float rightMargin = 57f; // 2.0cm
 
         Document document = new Document(PageSize.A4, leftMargin, rightMargin, topMargin + 50, bottomMargin + 50);
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
@@ -97,18 +97,15 @@ public class RenionSummaryPDFService {
 
             // Add content sections
             addDocumentTitle(document, renionTitle, project);
-            //addProjectOverview(document, project);
-            addMeetingInfo(document,project);
+            // addProjectOverview(document, project);
+            addMeetingInfo(document, project);
             addParticipants(document, supervisors);
             addNewPage(document);
 
-
-            // new page 
+            // new page
             addIntroductionAndAgenda(document, project);
 
-            // projects infos 
-
-            
+            // projects infos
 
             addSupervisorsSection(document, supervisors);
             addNewPage(document);
@@ -129,27 +126,25 @@ public class RenionSummaryPDFService {
         return baos.toByteArray();
     }
 
-
-
-     private void addIntroductionAndAgenda(Document document, ProjectResDto project) throws DocumentException {
+    private void addIntroductionAndAgenda(Document document, ProjectResDto project) throws DocumentException {
         // Professional page title with proper spacing (6pt after paragraph)
         Paragraph pageTitle = new Paragraph("1. INTRODUCTION ET ORDRE DU JOUR", headerFont);
         pageTitle.setSpacingBefore(25);
         pageTitle.setSpacingAfter(15);
         document.add(pageTitle);
-        
+
         // Professional introduction with neutral, objective language
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd MMMM yyyy");
         String introText = String.format(
-            "La présente réunion s'est tenue le %s dans les locaux de %s. " +
-            "L'objectif de cette rencontre était de faire le point sur l'avancement des projets en cours, " +
-            "d'évaluer les progrès réalisés par rapport au planning prévisionnel, et de définir " +
-            "les actions nécessaires pour atteindre les objectifs fixés.\n\n" +
-            "La réunion s'est déroulée conformément à l'ordre du jour communiqué préalablement à l'ensemble des participants.",
-            "31-08-2025",
-            COMPANY_NAME
-        );
-        
+                "La présente réunion s'est tenue le %s dans les locaux de %s. " +
+                        "L'objectif de cette rencontre était de faire le point sur l'avancement des projets en cours, "
+                        +
+                        "d'évaluer les progrès réalisés par rapport au planning prévisionnel, et de définir " +
+                        "les actions nécessaires pour atteindre les objectifs fixés.\n\n" +
+                        "La réunion s'est déroulée conformément à l'ordre du jour communiqué préalablement à l'ensemble des participants.",
+                "31-08-2025",
+                COMPANY_NAME);
+
         Paragraph intro = new Paragraph(introText, normalFont);
         intro.setSpacingBefore(10);
         intro.setSpacingAfter(17f); // 6pt after paragraph (professional standard)
@@ -157,101 +152,98 @@ public class RenionSummaryPDFService {
         intro.setLeading(16f); // Professional line spacing (1.15 equivalent for 11pt)
         intro.setFirstLineIndent(35f); // 1.25cm first line indent
         document.add(intro);
-        
+
         // Professional agenda section
         Paragraph agendaTitle = new Paragraph("Ordre du jour :", subHeaderFont);
         agendaTitle.setSpacingBefore(15);
         agendaTitle.setSpacingAfter(10);
         document.add(agendaTitle);
-        
+
         // Professional ordered list with proper formatting and indentation
         com.itextpdf.text.List orderedList = new com.itextpdf.text.List(com.itextpdf.text.List.ORDERED);
         orderedList.setNumbered(true);
         orderedList.setLettered(false);
         orderedList.setSymbolIndent(20);
         orderedList.setIndentationLeft(25);
-        
-       List<String> objectifs = Arrays.asList(
-    "🎯 OBJECTIF PRINCIPAL: Dépasser l'année difficile depuis le 27-02-2024",
-    "🔥 DÉPASSER LES 3 ÉCHECS DE PROJETS ANTÉRIEURS",
-    "🛌 RÉGULATION SOMMEIL: Coucher 22h30 - Réveil 6h00 (7h30 de sommeil)",
-    "📵 ROUTINE SOIR: 1h sans écran avant coucher",
-    "🧘 MÉDITATION MATINALE: 15min chaque jour",
-    "📓 JOURNALING QUOTIDIEN: Suivi des progrès",
-    "⏰ ÉLIMINATION PROCRASTINATION: Technique Pomodoro",
-    "📊 ANALYSE DES 3 ÉCHECS: Lessons learned",
-    "🔄 SYSTÈME ANTI-RECHUTE: Checkpoints hebdomadaires",
-    "🎓 MOYENNE GÉNÉRALE: > 15/20",
-    "📖 RÉVISION ACTIVE: 3 chapitres/jour minimum",
-    "✍️ RÉSUMÉS SYNTHÉTIQUES: Chaque cours",
-    "👥 GROUPES D'ÉTUDE: 2 sessions/semaine",
-    "📝 EXERCICES PRATIQUES: Quotidiens",
-    "📅 PLANNING HEBDOMADAIRE: Détail chaque dimanche",
-    "✅ SYSTÈME TRACKING: Tâches accomplies",
-    "⏰ GESTION TEMPS: Règle 80/20",
-    "📊 BILAN PERFORMANCE: Hebdomadaire",
-    "🏋️ SPORT: 5 séances/semaine (cardio + musculation)",
-    "⏰ ACTIVITÉ PHYSIQUE: 30min quotidienne",
-    "🍎 MEAL PREP: Chaque dimanche",
-    "💧 HYDRATION: 2L d'eau/jour minimum",
-    "🚫 FAST-FOOD: Max 1x/semaine",
-    "🧠 MÉDITATION: 15min quotidienne",
-    "📵 DÉTOX DIGITALE: 1 jour/semaine",
-    "🌳 TEMPS NATURE: 2h/semaine minimum",
-    "😴 QUALITÉ SOMMEIL: Score > 85/100",
-    "🇬🇧 ANGLAIS: Niveau C1 visé - TOEFL > 100/120",
-    "📖 LECTURE ANGLAIS: 1 article technique/jour",
-    "🎧 ÉCOUTE ANGLAIS: 2h/semaine podcasts",
-    "🗣️ CONVERSATIONS ANGLAIS: 3/semaine avec natifs",
-    "✍️ JOURNAL ANGLAIS: Quotidien",
-    "🐍 PYTHON: Maîtrise avancée - 3 projets complets",
-    "☕ JAVA: Certification OCP",
-    "📊 SQL: Optimisation requêtes complexes",
-    "🔗 API/REST: 5 intégrations réussies",
-    "🤖 CHATGPT/CLAUDE: Prompt engineering avancé",
-    "🎨 MIDJOURNEY/DALL-E: Création contenu visuel",
-    "📊 DATA ANALYSIS: Pandas, NumPy, Matplotlib",
-    "☁️ CLOUD AWS: Certification Cloud Practitioner",
-    "⚛️ REACT/NODE.JS: 2 applications complètes",
-    "🐳 DOCKER: Containerisation applications",
-    "🔗 GIT AVANCÉ: Workflow professionnel",
-    "🚀 CI/CD: Automatisation déploiement",
-    "📋 TODO-LIST: Journalière",
-    "⏰ RESPECT PLANNING: À 90%",
-    "📊 TRACKING HABITUDES: Streaks",
-    "🔄 ADJUSTMENTS: En temps réel",
-    "🎯 OBJECTIFS ATTEINTS: Pourcentage réussite",
-    "📉 POINTS AMÉLIORATION: Correctifs",
-    "🚀 PROCHAINES ÉTAPES: Planning suivant",
-    "🏆 CÉLÉBRATION: Petites victoires"
-);
 
-// Affichage dans votre boucle
-if (objectifs != null) {
-    for (String objectif : objectifs) {
-        ListItem listItem = new ListItem(objectif, normalFont);
-        listItem.setSpacingBefore(3);
-        listItem.setLeading(16f);
-        orderedList.add(listItem);
-    }
-}
+        List<String> objectifs = Arrays.asList(
+                "🎯 OBJECTIF PRINCIPAL: Dépasser l'année difficile depuis le 27-02-2024",
+                "🔥 DÉPASSER LES 3 ÉCHECS DE PROJETS ANTÉRIEURS",
+                "🛌 RÉGULATION SOMMEIL: Coucher 22h30 - Réveil 6h00 (7h30 de sommeil)",
+                "📵 ROUTINE SOIR: 1h sans écran avant coucher",
+                "🧘 MÉDITATION MATINALE: 15min chaque jour",
+                "📓 JOURNALING QUOTIDIEN: Suivi des progrès",
+                "⏰ ÉLIMINATION PROCRASTINATION: Technique Pomodoro",
+                "📊 ANALYSE DES 3 ÉCHECS: Lessons learned",
+                "🔄 SYSTÈME ANTI-RECHUTE: Checkpoints hebdomadaires",
+                "🎓 MOYENNE GÉNÉRALE: > 15/20",
+                "📖 RÉVISION ACTIVE: 3 chapitres/jour minimum",
+                "✍️ RÉSUMÉS SYNTHÉTIQUES: Chaque cours",
+                "👥 GROUPES D'ÉTUDE: 2 sessions/semaine",
+                "📝 EXERCICES PRATIQUES: Quotidiens",
+                "📅 PLANNING HEBDOMADAIRE: Détail chaque dimanche",
+                "✅ SYSTÈME TRACKING: Tâches accomplies",
+                "⏰ GESTION TEMPS: Règle 80/20",
+                "📊 BILAN PERFORMANCE: Hebdomadaire",
+                "🏋️ SPORT: 5 séances/semaine (cardio + musculation)",
+                "⏰ ACTIVITÉ PHYSIQUE: 30min quotidienne",
+                "🍎 MEAL PREP: Chaque dimanche",
+                "💧 HYDRATION: 2L d'eau/jour minimum",
+                "🚫 FAST-FOOD: Max 1x/semaine",
+                "🧠 MÉDITATION: 15min quotidienne",
+                "📵 DÉTOX DIGITALE: 1 jour/semaine",
+                "🌳 TEMPS NATURE: 2h/semaine minimum",
+                "😴 QUALITÉ SOMMEIL: Score > 85/100",
+                "🇬🇧 ANGLAIS: Niveau C1 visé - TOEFL > 100/120",
+                "📖 LECTURE ANGLAIS: 1 article technique/jour",
+                "🎧 ÉCOUTE ANGLAIS: 2h/semaine podcasts",
+                "🗣️ CONVERSATIONS ANGLAIS: 3/semaine avec natifs",
+                "✍️ JOURNAL ANGLAIS: Quotidien",
+                "🐍 PYTHON: Maîtrise avancée - 3 projets complets",
+                "☕ JAVA: Certification OCP",
+                "📊 SQL: Optimisation requêtes complexes",
+                "🔗 API/REST: 5 intégrations réussies",
+                "🤖 CHATGPT/CLAUDE: Prompt engineering avancé",
+                "🎨 MIDJOURNEY/DALL-E: Création contenu visuel",
+                "📊 DATA ANALYSIS: Pandas, NumPy, Matplotlib",
+                "☁️ CLOUD AWS: Certification Cloud Practitioner",
+                "⚛️ REACT/NODE.JS: 2 applications complètes",
+                "🐳 DOCKER: Containerisation applications",
+                "🔗 GIT AVANCÉ: Workflow professionnel",
+                "🚀 CI/CD: Automatisation déploiement",
+                "📋 TODO-LIST: Journalière",
+                "⏰ RESPECT PLANNING: À 90%",
+                "📊 TRACKING HABITUDES: Streaks",
+                "🔄 ADJUSTMENTS: En temps réel",
+                "🎯 OBJECTIFS ATTEINTS: Pourcentage réussite",
+                "📉 POINTS AMÉLIORATION: Correctifs",
+                "🚀 PROCHAINES ÉTAPES: Planning suivant",
+                "🏆 CÉLÉBRATION: Petites victoires");
+
+        // Affichage dans votre boucle
+        if (objectifs != null) {
+            for (String objectif : objectifs) {
+                ListItem listItem = new ListItem(objectif, normalFont);
+                listItem.setSpacingBefore(3);
+                listItem.setLeading(16f);
+                orderedList.add(listItem);
+            }
+        }
         document.add(orderedList);
     }
-    
-   
-    private void projectLancedInfos(Document document , ProjectResDto project) throws DocumentException {
+
+    private void projectLancedInfos(Document document, ProjectResDto project) throws DocumentException {
         // Project launch information section
-        Paragraph pageTitle = new Paragraph("1. INTRODUCTION : " + project.getDescription().toLowerCase() , headerFont);
+        Paragraph pageTitle = new Paragraph("1. INTRODUCTION : " + project.getDescription().toLowerCase(), headerFont);
         pageTitle.setSpacingBefore(25);
         pageTitle.setSpacingAfter(15);
         document.add(pageTitle);
-        
+
         // Professional introduction with neutral, objective language
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd MMMM yyyy");
         String introText = String.format(
-           project.getDescription()
-        );
-        
+                project.getDescription());
+
         Paragraph intro = new Paragraph(introText, normalFont);
         intro.setSpacingBefore(10);
         intro.setSpacingAfter(17f); // 6pt after paragraph (professional standard)
@@ -263,21 +255,22 @@ if (objectifs != null) {
 
     private void addMeetingInfo(Document document, ProjectResDto projectResDto) throws DocumentException {
         // Meeting information section
-        PdfPTable infoTable = createStyledTable(2, new float[]{1, 2});
+        PdfPTable infoTable = createStyledTable(2, new float[] { 1, 2 });
         infoTable.setSpacingBefore(10);
-        
+
         DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         DateTimeFormatter timeFormatter = DateTimeFormatter.ofPattern("HH:mm");
-        
+
         addTableRow(infoTable, "Société :", COMPANY_NAME, boldFont, normalFont);
-        addTableRow(infoTable, "Objet :", "Renion de lancement de project " + projectResDto.getName(), boldFont, normalFont);
+        addTableRow(infoTable, "Objet :", "Renion de lancement de project " + projectResDto.getName(), boldFont,
+                normalFont);
         addTableRow(infoTable, "Date :", "31-08-2025", boldFont, normalFont);
-        addTableRow(infoTable, "Heure de début :","9:00", boldFont, normalFont);
+        addTableRow(infoTable, "Heure de début :", "9:00", boldFont, normalFont);
 
         addTableRow(infoTable, "Lieu :", "trabzoun caffe officiels", boldFont, normalFont);
         addTableRow(infoTable, "Animateur :", "Mohamed Bouda Le Ower de Bouda Med Company", boldFont, normalFont);
         addTableRow(infoTable, "Secrétaire :", "Python PcJava Le chef de ancienne projects ", boldFont, normalFont);
-        
+
         document.add(infoTable);
     }
 
@@ -303,11 +296,12 @@ if (objectifs != null) {
         smallFont = FontFactory.getFont(FontFactory.HELVETICA, 10, BaseColor.GRAY);
     }
 
-    private void addDocumentTitle(Document document, String renionTitle, ProjectResDto project) throws DocumentException {
+    private void addDocumentTitle(Document document, String renionTitle, ProjectResDto project)
+            throws DocumentException {
         // Professional document header
         PdfPTable headerTable = new PdfPTable(2);
         headerTable.setWidthPercentage(100);
-        headerTable.setWidths(new float[]{2, 3});
+        headerTable.setWidths(new float[] { 2, 3 });
         headerTable.setSpacingAfter(20);
 
         // Logo cell
@@ -351,25 +345,25 @@ if (objectifs != null) {
         sectionTitle.setSpacingAfter(15);
         document.add(sectionTitle);
 
-        PdfPTable projectTable = createStyledTable(2, new float[]{1, 2});
+        PdfPTable projectTable = createStyledTable(2, new float[] { 1, 2 });
         projectTable.setSpacingBefore(10);
 
         addTableRow(projectTable, "ID du Projet:", project.getId(), boldFont, normalFont);
         addTableRow(projectTable, "Nom du Projet:", project.getName(), boldFont, normalFont);
         addTableRow(projectTable, "Description:", project.getDescription(), boldFont, normalFont);
-        
+
         if (project.getStart_date() != null) {
-            addTableRow(projectTable, "Date de Début:", 
-                new java.text.SimpleDateFormat("dd/MM/yyyy").format(project.getStart_date()), 
-                boldFont, normalFont);
+            addTableRow(projectTable, "Date de Début:",
+                    new java.text.SimpleDateFormat("dd/MM/yyyy").format(project.getStart_date()),
+                    boldFont, normalFont);
         }
-        
+
         if (project.getEnd_date() != null) {
-            addTableRow(projectTable, "Date de Fin:", 
-                new java.text.SimpleDateFormat("dd/MM/yyyy").format(project.getEnd_date()), 
-                boldFont, normalFont);
+            addTableRow(projectTable, "Date de Fin:",
+                    new java.text.SimpleDateFormat("dd/MM/yyyy").format(project.getEnd_date()),
+                    boldFont, normalFont);
         }
-        
+
         addTableRow(projectTable, "Chef de Projet:", project.getChef(), boldFont, normalFont);
 
         document.add(projectTable);
@@ -377,57 +371,58 @@ if (objectifs != null) {
 
     private void addParticipants(Document document, List<SupervisorInfo> pvData) throws DocumentException {
         document.add(new Paragraph(" ", normalFont));
-        
+
         // Attendees section
         Paragraph attendeesTitle = new Paragraph("Liste des Présents :", headerFont);
         attendeesTitle.setSpacingBefore(15);
         document.add(attendeesTitle);
-        
+
         com.itextpdf.text.List bulletList = new com.itextpdf.text.List(com.itextpdf.text.List.UNORDERED);
         bulletList.setListSymbol(new Chunk("• ", normalFont));
-        
+
         for (SupervisorInfo ele : pvData) {
             ListItem item = new ListItem();
             Phrase namePhrase = new Phrase(ele.getNom() + " " + ele.getPrenom(), normalFont);
             if (ele.getModuleCount() != null) {
-                namePhrase.add(new Chunk(", avec " +ele.getModuleCount() + " modules encadres " , normalFont));
+                namePhrase.add(new Chunk(", avec " + ele.getModuleCount() + " modules encadres ", normalFont));
             }
             item.add(namePhrase);
             bulletList.add(item);
         }
         document.add(bulletList);
-        
-    //     // Excused absences with proper formatting
-    //     if (pvData.getExcusedAbsences() != null && !pvData.getExcusedAbsences().isEmpty()) {
-    //         Paragraph excusedTitle = new Paragraph("Excusés :", headerFont);
-    //         excusedTitle.setSpacingBefore(15);
-    //         excusedTitle.setSpacingAfter(5);
-    //         document.add(excusedTitle);
-            
-    //         com.itextpdf.text.List excusedList = new com.itextpdf.text.List(com.itextpdf.text.List.UNORDERED);
-    //         excusedList.setListSymbol(new Chunk("• ", normalFont));
-    //         excusedList.setIndentationLeft(20);
-            
-    //         for (ProcesVerbalDTO.ParticipantInfo excused : pvData.getExcusedAbsences()) {
-    //             ListItem item = new ListItem();
-    //             Phrase excusedPhrase = new Phrase(excused.getFullName(), normalFont);
-    //             if (excused.getTitle() != null) {
-    //                 excusedPhrase.add(new Chunk(", " + excused.getTitle(), normalFont));
-    //             }
-    //             if (excused.getExcuseReason() != null) {
-    //                 excusedPhrase.add(new Chunk(" (Raison : " + excused.getExcuseReason() + ")", smallFont));
-    //             }
-    //             item.add(excusedPhrase);
-    //             item.setSpacingBefore(2);
-    //             excusedList.add(item);
-    //         }
-    //         document.add(excusedList);
-    //     }
-    // 
-    
-}
-    
-    
+
+        // // Excused absences with proper formatting
+        // if (pvData.getExcusedAbsences() != null &&
+        // !pvData.getExcusedAbsences().isEmpty()) {
+        // Paragraph excusedTitle = new Paragraph("Excusés :", headerFont);
+        // excusedTitle.setSpacingBefore(15);
+        // excusedTitle.setSpacingAfter(5);
+        // document.add(excusedTitle);
+
+        // com.itextpdf.text.List excusedList = new
+        // com.itextpdf.text.List(com.itextpdf.text.List.UNORDERED);
+        // excusedList.setListSymbol(new Chunk("• ", normalFont));
+        // excusedList.setIndentationLeft(20);
+
+        // for (ProcesVerbalDTO.ParticipantInfo excused : pvData.getExcusedAbsences()) {
+        // ListItem item = new ListItem();
+        // Phrase excusedPhrase = new Phrase(excused.getFullName(), normalFont);
+        // if (excused.getTitle() != null) {
+        // excusedPhrase.add(new Chunk(", " + excused.getTitle(), normalFont));
+        // }
+        // if (excused.getExcuseReason() != null) {
+        // excusedPhrase.add(new Chunk(" (Raison : " + excused.getExcuseReason() + ")",
+        // smallFont));
+        // }
+        // item.add(excusedPhrase);
+        // item.setSpacingBefore(2);
+        // excusedList.add(item);
+        // }
+        // document.add(excusedList);
+        // }
+        //
+
+    }
 
     private void addSupervisorsSection(Document document, List<SupervisorInfo> supervisors) throws DocumentException {
         if (supervisors != null && !supervisors.isEmpty()) {
@@ -436,20 +431,20 @@ if (objectifs != null) {
             sectionTitle.setSpacingAfter(15);
             document.add(sectionTitle);
 
-            PdfPTable supervisorTable = createStyledTable(4, new float[]{2f, 2f, 2f, 1f});
+            PdfPTable supervisorTable = createStyledTable(4, new float[] { 2f, 2f, 2f, 1f });
             supervisorTable.setSpacingBefore(10);
 
-            addTableHeaderRow(supervisorTable, new String[]{
-                "Nom Complet", "Email", "Rôle", "Modules"
+            addTableHeaderRow(supervisorTable, new String[] {
+                    "Nom Complet", "Email", "Rôle", "Modules"
             });
 
             for (SupervisorInfo supervisor : supervisors) {
                 String fullName = supervisor.getNom() + " " + supervisor.getPrenom();
-                addTableRow(supervisorTable, new String[]{
-                    fullName,
-                    supervisor.getEmail(),
-                    supervisor.getRole(),
-                    String.valueOf(supervisor.getModuleCount())
+                addTableRow(supervisorTable, new String[] {
+                        fullName,
+                        supervisor.getEmail(),
+                        supervisor.getRole(),
+                        String.valueOf(supervisor.getModuleCount())
                 });
             }
 
@@ -464,43 +459,45 @@ if (objectifs != null) {
         document.add(sectionTitle);
 
         if (modules != null && !modules.isEmpty()) {
-            PdfPTable moduleTable = createStyledTable(5, new float[]{1.5f, 2f, 1.5f, 1.5f, 1.5f});
+            PdfPTable moduleTable = createStyledTable(5, new float[] { 1.5f, 2f, 1.5f, 1.5f, 1.5f });
             moduleTable.setSpacingBefore(10);
 
-            addTableHeaderRow(moduleTable, new String[]{
-                "ID", "Nom du Module", "Date Début", "Date Fin", "Responsable"
+            addTableHeaderRow(moduleTable, new String[] {
+                    "ID", "Nom du Module", "Date Début", "Date Fin", "Responsable"
             });
 
             for (ModulesReDto module : modules) {
-                String startDate = module.getStart_date() != null ? 
-                    new java.text.SimpleDateFormat("dd/MM/yyyy").format(module.getStart_date()) : "N/A";
-                String endDate = module.getEnd_date() != null ? 
-                    new java.text.SimpleDateFormat("dd/MM/yyyy").format(module.getEnd_date()) : "N/A";
+                String startDate = module.getStart_date() != null
+                        ? new java.text.SimpleDateFormat("dd/MM/yyyy").format(module.getStart_date())
+                        : "N/A";
+                String endDate = module.getEnd_date() != null
+                        ? new java.text.SimpleDateFormat("dd/MM/yyyy").format(module.getEnd_date())
+                        : "N/A";
 
-                addTableRow(moduleTable, new String[]{
-                    module.getId(),
-                    module.getName(),
-                    startDate,
-                    endDate,
-                    module.getResponsable()
+                addTableRow(moduleTable, new String[] {
+                        module.getId(),
+                        module.getName(),
+                        startDate,
+                        endDate,
+                        module.getResponsable()
                 });
             }
 
             document.add(moduleTable);
         } else {
-            Paragraph noModules = new Paragraph("Aucun module trouvé pour ce projet.", 
-                FontFactory.getFont(FontFactory.HELVETICA_OBLIQUE, 11, BaseColor.GRAY));
+            Paragraph noModules = new Paragraph("Aucun module trouvé pour ce projet.",
+                    FontFactory.getFont(FontFactory.HELVETICA_OBLIQUE, 11, BaseColor.GRAY));
             noModules.setAlignment(Element.ALIGN_CENTER);
             document.add(noModules);
         }
     }
 
-    private void addDetailedModuleSections(Document document, List<ModulesReDto> modules, 
-                                          List<SousModulesResDto> allSousModules) throws DocumentException {
+    private void addDetailedModuleSections(Document document, List<ModulesReDto> modules,
+            List<SousModulesResDto> allSousModules) throws DocumentException {
         if (modules != null && !modules.isEmpty()) {
             for (ModulesReDto module : modules) {
                 addNewPage(document);
-                
+
                 // Module header
                 Paragraph moduleTitle = new Paragraph("MODULE DÉTAILLÉ: " + module.getName(), moduleFont);
                 moduleTitle.setSpacingBefore(20);
@@ -508,12 +505,12 @@ if (objectifs != null) {
                 document.add(moduleTitle);
 
                 // Module details
-                PdfPTable moduleDetailTable = createStyledTable(2, new float[]{1, 2});
+                PdfPTable moduleDetailTable = createStyledTable(2, new float[] { 1, 2 });
                 addTableRow(moduleDetailTable, "ID Module:", module.getId(), boldFont, normalFont);
                 addTableRow(moduleDetailTable, "Nom:", module.getName(), boldFont, normalFont);
-                addTableRow(moduleDetailTable, "Description:", 
-                    module.getDescription() != null ? module.getDescription() : "Aucune description", 
-                    boldFont, normalFont);
+                addTableRow(moduleDetailTable, "Description:",
+                        module.getDescription() != null ? module.getDescription() : "Aucune description",
+                        boldFont, normalFont);
                 addTableRow(moduleDetailTable, "Responsable:", module.getResponsable(), boldFont, normalFont);
                 addTableRow(moduleDetailTable, "Projet:", module.getProject_name(), boldFont, normalFont);
 
@@ -525,45 +522,48 @@ if (objectifs != null) {
         }
     }
 
-    private void addSubModulesForModule(Document document, String moduleId, 
-                                       List<SousModulesResDto> allSousModules) throws DocumentException {
+    private void addSubModulesForModule(Document document, String moduleId,
+            List<SousModulesResDto> allSousModules) throws DocumentException {
         Paragraph subModuleTitle = new Paragraph("Sous-Modules:", subHeaderFont);
         subModuleTitle.setSpacingBefore(20);
         subModuleTitle.setSpacingAfter(10);
         document.add(subModuleTitle);
 
-        // Filter sub-modules for this module (assuming relationship through naming or other logic)
+        // Filter sub-modules for this module (assuming relationship through naming or
+        // other logic)
         if (allSousModules != null && !allSousModules.isEmpty()) {
-            PdfPTable subModuleTable = createStyledTable(5, new float[]{1f, 2f, 2f, 1.5f, 1f});
+            PdfPTable subModuleTable = createStyledTable(5, new float[] { 1f, 2f, 2f, 1.5f, 1f });
             subModuleTable.setSpacingBefore(10);
 
-            addTableHeaderRow(subModuleTable, new String[]{
-                "ID", "Nom", "Description", "Dates", "Actif"
+            addTableHeaderRow(subModuleTable, new String[] {
+                    "ID", "Nom", "Description", "Dates", "Actif"
             });
 
             for (SousModulesResDto sousModule : allSousModules) {
-                String startDate = sousModule.getStart_date() != null ? 
-                    new java.text.SimpleDateFormat("dd/MM/yyyy").format(sousModule.getStart_date()) : "N/A";
-                String endDate = sousModule.getEnd_date() != null ? 
-                    new java.text.SimpleDateFormat("dd/MM/yyyy").format(sousModule.getEnd_date()) : "N/A";
+                String startDate = sousModule.getStart_date() != null
+                        ? new java.text.SimpleDateFormat("dd/MM/yyyy").format(sousModule.getStart_date())
+                        : "N/A";
+                String endDate = sousModule.getEnd_date() != null
+                        ? new java.text.SimpleDateFormat("dd/MM/yyyy").format(sousModule.getEnd_date())
+                        : "N/A";
                 String dates = startDate + " - " + endDate;
 
-                BaseColor rowColor = Boolean.TRUE.equals(sousModule.getActive()) ? 
-                    new BaseColor(235, 255, 235) : new BaseColor(255, 235, 235);
+                BaseColor rowColor = Boolean.TRUE.equals(sousModule.getActive()) ? new BaseColor(235, 255, 235)
+                        : new BaseColor(255, 235, 235);
 
-                addTableRowWithColor(subModuleTable, new String[]{
-                    sousModule.getId(),
-                    sousModule.getName(),
-                    sousModule.getDescription() != null ? sousModule.getDescription() : "N/A",
-                    dates,
-                    Boolean.TRUE.equals(sousModule.getActive()) ? "Oui" : "Non"
+                addTableRowWithColor(subModuleTable, new String[] {
+                        sousModule.getId(),
+                        sousModule.getName(),
+                        sousModule.getDescription() != null ? sousModule.getDescription() : "N/A",
+                        dates,
+                        Boolean.TRUE.equals(sousModule.getActive()) ? "Oui" : "Non"
                 }, rowColor);
             }
 
             document.add(subModuleTable);
         } else {
-            Paragraph noSubModules = new Paragraph("Aucun sous-module trouvé pour ce module.", 
-                FontFactory.getFont(FontFactory.HELVETICA_OBLIQUE, 10, BaseColor.GRAY));
+            Paragraph noSubModules = new Paragraph("Aucun sous-module trouvé pour ce module.",
+                    FontFactory.getFont(FontFactory.HELVETICA_OBLIQUE, 10, BaseColor.GRAY));
             noSubModules.setAlignment(Element.ALIGN_CENTER);
             noSubModules.setSpacingBefore(10);
             document.add(noSubModules);
@@ -572,37 +572,38 @@ if (objectifs != null) {
 
     private void addMeetingsSection(Document document, List<RenionResDto> renions) throws DocumentException {
         addNewPage(document);
-        
+
         Paragraph meetingsTitle = new Paragraph("4. RÉUNIONS INCLUSES", headerFont);
         meetingsTitle.setSpacingBefore(20);
         meetingsTitle.setSpacingAfter(15);
         document.add(meetingsTitle);
 
         if (renions != null && !renions.isEmpty()) {
-            PdfPTable meetingTable = createStyledTable(4, new float[]{1f, 2.5f, 1.5f, 1f});
+            PdfPTable meetingTable = createStyledTable(4, new float[] { 1f, 2.5f, 1.5f, 1f });
             meetingTable.setSpacingBefore(10);
 
-            addTableHeaderRow(meetingTable, new String[]{
-                "ID", "Titre", "Date", "Type"
+            addTableHeaderRow(meetingTable, new String[] {
+                    "ID", "Titre", "Date", "Type"
             });
 
             for (RenionResDto renion : renions) {
-                String dateStr = renion.getDate() != null ? 
-                    new java.text.SimpleDateFormat("dd/MM/yyyy").format(renion.getDate()) : "N/A";
+                String dateStr = renion.getDate() != null
+                        ? new java.text.SimpleDateFormat("dd/MM/yyyy").format(renion.getDate())
+                        : "N/A";
                 String typeStr = renion.getType() != null ? renion.getType().toString() : "N/A";
 
-                addTableRow(meetingTable, new String[]{
-                    renion.getId(),
-                    renion.getTitre(),
-                    dateStr,
-                    typeStr
+                addTableRow(meetingTable, new String[] {
+                        renion.getId(),
+                        renion.getTitre(),
+                        dateStr,
+                        typeStr
                 });
             }
 
             document.add(meetingTable);
         } else {
-            Paragraph noMeetings = new Paragraph("Aucune réunion trouvée pour ce projet.", 
-                FontFactory.getFont(FontFactory.HELVETICA_OBLIQUE, 11, BaseColor.GRAY));
+            Paragraph noMeetings = new Paragraph("Aucune réunion trouvée pour ce projet.",
+                    FontFactory.getFont(FontFactory.HELVETICA_OBLIQUE, 11, BaseColor.GRAY));
             noMeetings.setAlignment(Element.ALIGN_CENTER);
             document.add(noMeetings);
         }
@@ -633,10 +634,10 @@ if (objectifs != null) {
         }
         table.setSpacingBefore(10);
         table.setSpacingAfter(10);
-        
+
         table.getDefaultCell().setBorderWidth(0.5f);
         table.getDefaultCell().setBorderColor(BaseColor.BLACK);
-        
+
         return table;
     }
 
@@ -645,7 +646,7 @@ if (objectifs != null) {
         labelCell.setBackgroundColor(LIGHT_GRAY);
         labelCell.setPadding(8);
         table.addCell(labelCell);
-        
+
         PdfPCell valueCell = new PdfPCell(new Phrase(value, valueFont));
         valueCell.setPadding(8);
         table.addCell(valueCell);
@@ -701,11 +702,11 @@ if (objectifs != null) {
         } catch (Exception e) {
             log.warn("Could not load company logo, using placeholder: {}", e.getMessage());
         }
-        
+
         // Fallback to styled placeholder
         PdfPTable logoTable = new PdfPTable(1);
         logoTable.setWidthPercentage(100);
-        
+
         PdfPCell logoPlaceholder = new PdfPCell();
         logoPlaceholder.setBorder(Rectangle.BOX);
         logoPlaceholder.setBorderColor(PRIMARY_COLOR);
@@ -714,12 +715,12 @@ if (objectifs != null) {
         logoPlaceholder.setFixedHeight(60f);
         logoPlaceholder.setVerticalAlignment(Element.ALIGN_MIDDLE);
         logoPlaceholder.setHorizontalAlignment(Element.ALIGN_CENTER);
-        
-        Paragraph logoText = new Paragraph("BOUDA MED\nCOMPANY", 
-            FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12, PRIMARY_COLOR));
+
+        Paragraph logoText = new Paragraph("BOUDA MED\nCOMPANY",
+                FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12, PRIMARY_COLOR));
         logoText.setAlignment(Element.ALIGN_CENTER);
         logoPlaceholder.addElement(logoText);
-        
+
         logoTable.addCell(logoPlaceholder);
         logoCell.addElement(logoTable);
     }
@@ -730,12 +731,12 @@ if (objectifs != null) {
     public String generateFilename(String renionId, ProjectResDto project) {
         java.text.SimpleDateFormat dateFormatter = new java.text.SimpleDateFormat("yyyyMMdd");
         String formattedDate = dateFormatter.format(new java.util.Date());
-        
+
         String cleanProjectName = project.getName()
-            .replaceAll("[^a-zA-Z0-9\s]", "")
-            .replaceAll("\s+", "_")
-            .substring(0, Math.min(20, project.getName().replaceAll("[^a-zA-Z0-9\s]", "").length()));
-        
+                .replaceAll("[^a-zA-Z0-9\s]", "")
+                .replaceAll("\s+", "_")
+                .substring(0, Math.min(20, project.getName().replaceAll("[^a-zA-Z0-9\s]", "").length()));
+
         return String.format("Rapport_Reunion_%s_%s_%s.pdf", cleanProjectName, renionId, formattedDate);
     }
 
@@ -744,89 +745,90 @@ if (objectifs != null) {
      */
     class HeaderFooterPageEvent extends PdfPageEventHelper {
         private Map<String, Object> summaryData;
-        
+
         public HeaderFooterPageEvent(Map<String, Object> data) {
             this.summaryData = data;
         }
-        
+
         @Override
         public void onEndPage(PdfWriter writer, Document document) {
             addConsistentHeader(writer, document);
             addConsistentFooter(writer, document);
         }
-        
+
         private void addConsistentHeader(PdfWriter writer, Document document) {
             PdfContentByte cb = writer.getDirectContent();
-            
+
             float headerY = PageSize.A4.getHeight() - 42.5f;
-            
+
             // Header background
             cb.setColorFill(new BaseColor(248, 249, 250));
             cb.rectangle(document.left() - 10, headerY - 25, document.right() - document.left() + 20, 35);
             cb.fill();
-            
+
             // Header line
             cb.setLineWidth(3f);
             cb.setColorStroke(PRIMARY_COLOR);
             cb.moveTo(document.left(), headerY - 5);
             cb.lineTo(document.right(), headerY - 5);
             cb.stroke();
-            
+
             // Company name
-            ColumnText.showTextAligned(cb, Element.ALIGN_LEFT, 
-                new Phrase(COMPANY_NAME, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12, PRIMARY_COLOR)),
-                document.left(), headerY + 10, 0);
-                
-            ColumnText.showTextAligned(cb, Element.ALIGN_LEFT, 
-                new Phrase("Rapport de Réunion - Gestion de Projets", FontFactory.getFont(FontFactory.HELVETICA, 8, SECONDARY_COLOR)),
-                document.left(), headerY - 2, 0);
-                
+            ColumnText.showTextAligned(cb, Element.ALIGN_LEFT,
+                    new Phrase(COMPANY_NAME, FontFactory.getFont(FontFactory.HELVETICA_BOLD, 12, PRIMARY_COLOR)),
+                    document.left(), headerY + 10, 0);
+
+            ColumnText.showTextAligned(cb, Element.ALIGN_LEFT,
+                    new Phrase("Rapport de Réunion - Gestion de Projets",
+                            FontFactory.getFont(FontFactory.HELVETICA, 8, SECONDARY_COLOR)),
+                    document.left(), headerY - 2, 0);
+
             // Confidentiality notice
-            ColumnText.showTextAligned(cb, Element.ALIGN_RIGHT, 
-                new Phrase("CONFIDENTIEL", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8, ACCENT_COLOR)),
-                document.right(), headerY + 5, 0);
+            ColumnText.showTextAligned(cb, Element.ALIGN_RIGHT,
+                    new Phrase("CONFIDENTIEL", FontFactory.getFont(FontFactory.HELVETICA_BOLD, 8, ACCENT_COLOR)),
+                    document.right(), headerY + 5, 0);
         }
-        
+
         private void addConsistentFooter(PdfWriter writer, Document document) {
             PdfContentByte cb = writer.getDirectContent();
-            
+
             float footerY = 42.5f;
-            
+
             // Footer background
             cb.setColorFill(new BaseColor(248, 249, 250));
             cb.rectangle(document.left() - 10, footerY - 5, document.right() - document.left() + 20, 50);
             cb.fill();
-            
+
             // Footer line
             cb.setLineWidth(2f);
             cb.setColorStroke(PRIMARY_COLOR);
             cb.moveTo(document.left(), footerY + 40);
             cb.lineTo(document.right(), footerY + 40);
             cb.stroke();
-            
+
             // Company information
             ColumnText.showTextAligned(cb, Element.ALIGN_LEFT,
-                new Phrase(COMPANY_NAME + " - " + COMPANY_ADDRESS, 
-                    FontFactory.getFont(FontFactory.HELVETICA, 8, SECONDARY_COLOR)),
-                document.left(), footerY + 25, 0);
-                
+                    new Phrase(COMPANY_NAME + " - " + COMPANY_ADDRESS,
+                            FontFactory.getFont(FontFactory.HELVETICA, 8, SECONDARY_COLOR)),
+                    document.left(), footerY + 25, 0);
+
             ColumnText.showTextAligned(cb, Element.ALIGN_LEFT,
-                new Phrase("Tél: " + COMPANY_PHONE + " | Email: " + COMPANY_EMAIL + " | Web: " + COMPANY_WEBSITE, 
-                    FontFactory.getFont(FontFactory.HELVETICA, 8, SECONDARY_COLOR)),
-                document.left(), footerY + 15, 0);
-            
+                    new Phrase("Tél: " + COMPANY_PHONE + " | Email: " + COMPANY_EMAIL + " | Web: " + COMPANY_WEBSITE,
+                            FontFactory.getFont(FontFactory.HELVETICA, 8, SECONDARY_COLOR)),
+                    document.left(), footerY + 15, 0);
+
             // Page numbering
             ColumnText.showTextAligned(cb, Element.ALIGN_RIGHT,
-                new Phrase("Page " + writer.getPageNumber(), 
-                    FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, PRIMARY_COLOR)),
-                document.right(), footerY + 25, 0);
-                
+                    new Phrase("Page " + writer.getPageNumber(),
+                            FontFactory.getFont(FontFactory.HELVETICA_BOLD, 9, PRIMARY_COLOR)),
+                    document.right(), footerY + 25, 0);
+
             // Document date
             java.text.SimpleDateFormat dtFormatter = new java.text.SimpleDateFormat("dd/MM/yyyy");
             ColumnText.showTextAligned(cb, Element.ALIGN_RIGHT,
-                new Phrase("Généré le: " + dtFormatter.format(new java.util.Date()), 
-                    FontFactory.getFont(FontFactory.HELVETICA, 7, BaseColor.GRAY)),
-                document.right(), footerY + 15, 0);
+                    new Phrase("Généré le: " + dtFormatter.format(new java.util.Date()),
+                            FontFactory.getFont(FontFactory.HELVETICA, 7, BaseColor.GRAY)),
+                    document.right(), footerY + 15, 0);
         }
     }
 }

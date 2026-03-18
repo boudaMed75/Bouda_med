@@ -5,5 +5,6 @@ public enum CertificateStatus {
     PENDING,
     APPROVED,
     REJECTED,
-    EXPIRED
+    EXPIRED,
+    REVOKED
 }

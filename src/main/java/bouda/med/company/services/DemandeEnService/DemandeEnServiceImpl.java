@@ -11,7 +11,7 @@ import bouda.med.company.dao.RenionDao;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -34,7 +34,7 @@ public class DemandeEnServiceImpl implements DemandeEnService {
         DemandeEn demande = DemandeEn.builder()
                 .titre(demandeDto.getTitre())
                 .description(demandeDto.getDescription())
-                .date_demande(new Date())
+                .dateDemande(LocalDate.now())
                 .acceptation(false)
                 .demandedModel(module)
                 .build();
@@ -52,7 +52,7 @@ public class DemandeEnServiceImpl implements DemandeEnService {
                 .orElseThrow(() -> new RuntimeException("Renion not found"));
         
         demande.setAcceptation(traitementDto.isAcceptation());
-        demande.setDate_acceptation(new Date());
+        demande.setDateAcceptation(LocalDate.now());
         demande.setDemandeRenion(renion);
         
         DemandeEn updatedDemande = Dao.save(demande);
@@ -92,9 +92,9 @@ public class DemandeEnServiceImpl implements DemandeEnService {
                 .id(demande.getId())
                 .titre(demande.getTitre())
                 .description(demande.getDescription())
-                .dateDemande(demande.getDate_demande())
+                .dateDemande(demande.getDateDemande())
                 .acceptation(demande.getAcceptation())
-                .dateAcceptation(demande.getDate_acceptation())
+                .dateAcceptation(demande.getDateAcceptation())
                 .renionId(demande.getDemandeRenion() != null ? demande.getDemandeRenion().getId() : null)
                 .moduleId(demande.getDemandedModel() != null ? demande.getDemandedModel().getId() : null)
                 .resultatIds(demande.getResultatRenions() != null ?

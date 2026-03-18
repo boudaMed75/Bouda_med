@@ -10,15 +10,20 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import bouda.med.company.annotation.encryption.EncryptedField;
 import bouda.med.company.models.audit.AuditableEntity;
 import bouda.med.company.models.listeners.EncryptionEntityListener;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
+
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -32,8 +37,8 @@ import lombok.ToString;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-@EqualsAndHashCode(callSuper = true, exclude = {"emploiDuTemps", "module"})
-@ToString(exclude = {"emploiDuTemps", "module"})
+@EqualsAndHashCode(callSuper = true, exclude = {"emploiDuTemps", "module", "suivis"})
+@ToString(exclude = {"emploiDuTemps", "module", "suivis"})
 public class Seance extends AuditableEntity {
     
     public enum JourSemaine {
@@ -48,30 +53,58 @@ public class Seance extends AuditableEntity {
         REPORTEE       // Séance reportée
     }
     
+    public enum TypeSeance {
+        COURS,         // Séance de cours théorique
+        TP             // Travaux pratiques
+    }
+    
     @Id
     private String id;
     
     @Column(name = "heure_debut", nullable = false)
     @EncryptedField
     private LocalTime heureDebut;
+
+    @Column(name = "heure_debut_encrypted")
+    private String heureDebut_encrypted;
     
     @Column(name = "heure_fin", nullable = false)
     @EncryptedField
     private LocalTime heureFin;
+
+    @Column(name = "heure_fin_encrypted")
+    private String heureFin_encrypted;
     
     @Enumerated(EnumType.STRING)
     @Column(name = "jour_semaine", nullable = false)
     @EncryptedField
     private JourSemaine jourSemaine;
+
+    @Column(name = "jour_semaine_encrypted")
+    private String jourSemaine_encrypted;
     
     @Column(name = "date_seance")
     @EncryptedField
     private Date dateSeance;
+
+    @Column(name = "date_seance_encrypted")
+    private String dateSeance_encrypted;
     
     @Enumerated(EnumType.STRING)
     @Column(name = "status_seance", nullable = false)
     @EncryptedField
     private StatusSeance statusSeance = StatusSeance.PLANIFIEE;
+
+    @Column(name = "status_seance_encrypted")
+    private String statusSeance_encrypted;
+    
+    @Enumerated(EnumType.STRING)
+    @Column(name = "type_seance")
+    @EncryptedField
+    private TypeSeance typeSeance;
+
+    @Column(name = "type_seance_encrypted")
+    private String typeSeance_encrypted;
     
     @Column(name = "salle", length = 100)
     @EncryptedField
@@ -84,6 +117,9 @@ public class Seance extends AuditableEntity {
     @Column(name = "duree_minutes")
     @EncryptedField
     private Integer dureeMinutes;
+
+    @Column(name = "duree_minutes_encrypted")
+    private String dureeMinutes_encrypted;
     
     // Relation avec l'emploi du temps
     @JsonIgnore
@@ -95,6 +131,11 @@ public class Seance extends AuditableEntity {
     @ManyToOne
     @JoinColumn(name = "module_id")
     private Modules module;
+    
+    // Relation avec les suivis de cette séance
+    @JsonIgnore
+    @OneToMany(mappedBy = "seancePlanifiee", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<SuiviSeance> suivis;
     
     @PrePersist
     public void generateId() {

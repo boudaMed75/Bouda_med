@@ -294,7 +294,7 @@ public class ProjectFile extends AuditableEntity {
      */
     public String getProjetId() {
         if (directory != null && directory.getProjetFileStructure() != null) {
-            return directory.getProjetFileStructure().getProjetId();
+            return directory.getProjetFileStructure().getProjet().getProjectID();
         }
         return null;
     }
@@ -312,7 +312,7 @@ public class ProjectFile extends AuditableEntity {
      */
     public boolean isModuleFile() {
         return directory != null && 
-               (FileDirectory.DirectoryType.MODULES.equals(directory.getType()) ||
-                FileDirectory.DirectoryType.MODULE_SUBDIR.equals(directory.getType()));
+               (FileDirectory.DirectoryType.MODULES_ROOT.equals(directory.getType()) ||
+                FileDirectory.DirectoryType.SUB_MODULE.equals(directory.getType()));
     }
 }

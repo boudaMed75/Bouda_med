@@ -13,12 +13,20 @@ import bouda.med.company.models.Chapitre;
 import bouda.med.company.models.SousModules;
 
 @Repository
-public interface ChapitreDao extends JpaRepository<Chapitre,String>{
+public interface ChapitreDao extends JpaRepository<Chapitre, String> {
+
+    List<Chapitre> findByStepType(bouda.med.company.models.enums.StepType stepType);
 
     Optional<Chapitre> findTopByOrderByIdDesc();
+
     List<Chapitre> findBySousModules(SousModules sousModules);
+
     List<Chapitre> findBySousModulesId(String sousModuleId);
-    
+
+    List<Chapitre> findBySousModules_Module_Projet_ProjectID(String projectId);
+
+    List<Chapitre> findBySousModules_Module_Id(String moduleId);
+
     /**
      * Delete all chapters by sub-module ID
      */

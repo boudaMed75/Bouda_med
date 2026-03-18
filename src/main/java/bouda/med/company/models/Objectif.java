@@ -23,14 +23,15 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import lombok.EqualsAndHashCode;
 
 @Data
+@EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 @Entity
 @EntityListeners(EncryptionEntityListener.class)
-
 
 public class Objectif extends AuditableEntity {
 
@@ -38,21 +39,17 @@ public class Objectif extends AuditableEntity {
     private String id;
 
     @EncryptedField
-    private String titre ;
+    private String titre;
 
     @EncryptedField
-    private String description ;
-
-    
-
+    private String description;
 
     @ManyToOne
     @JoinColumn(name = "renion_id")
-    private Renion objRenion ;
-
+    private Renion objRenion;
 
     // RESOLUTION
-    @OneToMany(mappedBy = "objectif",cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "objectif", cascade = CascadeType.ALL)
     private List<Resolution> resolutions;
 
     @PrePersist
@@ -60,7 +57,4 @@ public class Objectif extends AuditableEntity {
         this.id = UUID.randomUUID().toString();
     }
 
-    
-
-    
 }

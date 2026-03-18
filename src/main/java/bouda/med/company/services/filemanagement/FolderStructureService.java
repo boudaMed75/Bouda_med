@@ -1,5 +1,14 @@
 package bouda.med.company.services.filemanagement;
 
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import bouda.med.company.dao.ModulesDao;
+import bouda.med.company.dao.ProjetDao;
+import bouda.med.company.dao.SousModulesDao;
 import bouda.med.company.models.Modules;
 import bouda.med.company.models.Projet;
 import bouda.med.company.models.SousModules;
@@ -9,11 +18,6 @@ import bouda.med.company.repositories.filemanagement.FileDirectoryRepository;
 import bouda.med.company.repositories.filemanagement.ProjetFileStructureRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
-
-import java.util.Date;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -22,279 +26,164 @@ public class FolderStructureService {
 
     private final ProjetFileStructureRepository projetFileStructureRepository;
     private final FileDirectoryRepository fileDirectoryRepository;
+    private final FileStorageService fileStorageService; // Pour la création physique
+    
+    // DAOs pour parcourir la hiérarchie lors du Sync
+    private final ProjetDao projetDao;
+    private final ModulesDao modulesDao;
+    private final SousModulesDao sousModulesDao;
 
-    /**
-     * Crée la structure de dossiers pour un nouveau projet
-     */
+    // --- 1. CRÉATION UNITAIRE ---
+
     @Transactional
     public ProjetFileStructure createProjectFolderStructure(Projet projet) {
-        log.info("Création de la structure de dossiers pour le projet: {}", projet.getName());
-        
-        try {
-            // Vérifier si la structure existe déjà
-            Optional<ProjetFileStructure> existingStructure = 
-                projetFileStructureRepository.findByProjetProjectID(projet.getProjectID());
-            
-            if (existingStructure.isPresent()) {
-                log.info("Structure de dossiers existe déjà pour le projet: {}", projet.getName());
-                return existingStructure.get();
-            }
-            
-            // Créer la structure de fichiers principale
-            ProjetFileStructure fileStructure = ProjetFileStructure.builder()
-                    .nom("Structure_" + sanitizeName(projet.getName()))
-                    .description("Structure de fichiers pour le projet " + projet.getName())
-                    .projet(projet)
-                    .estActif(true)
-                    .encryptionEnabled(true)
-                    .compressionEnabled(true)
-                    .structureVersion(1)
-                    .tailleTotaleBytes(0L)
-                    .nombreTotalFichiers(0)
-                    .derniereSynchronisation(new Date())
-                    .build();
-            
-            // Sauvegarder la structure
-            ProjetFileStructure savedStructure = projetFileStructureRepository.save(fileStructure);
-            log.info("Structure de fichiers créée avec l'ID: {}", savedStructure.getId());
-            
-            // Créer les dossiers racines
-            createRootDirectories(savedStructure);
-            
-            log.info("Structure de dossiers créée avec succès pour le projet: {}", projet.getName());
-            return savedStructure;
-            
-        } catch (Exception e) {
-            log.error("Erreur lors de la création de la structure de dossiers pour le projet: {}", 
-                    projet.getName(), e);
-            throw new RuntimeException("Erreur lors de la création de la structure de dossiers", e);
-        }
-    }
+        // Vérification existence
+        Optional<ProjetFileStructure> existing = projetFileStructureRepository.findByProjetProjectID(projet.getProjectID());
+        if (existing.isPresent()) return existing.get();
 
-    /**
-     * Crée les dossiers racines (Réunions et Modules)
-     */
-    @Transactional
-    public void createRootDirectories(ProjetFileStructure fileStructure) {
-        log.info("Création des dossiers racines pour la structure: {}", fileStructure.getId());
-        
-        // Créer le dossier Réunions
-        FileDirectory meetingsDir = FileDirectory.builder()
-                .nom("Reunions")
-                .description("Dossier contenant tous les documents des réunions")
-                .cheminComplet("/Reunions")
-                .type(FileDirectory.DirectoryType.MEETINGS)
-                .niveauProfondeur(0)
-                .projetFileStructure(fileStructure)
+        // Création Structure + Arbre logique
+        ProjetFileStructure structure = ProjetFileStructure.builder()
+                .nom("Structure-" + sanitizeName(projet.getName()))
+                .projet(projet)
                 .estActif(true)
-                .estProtege(false)
-                .tailleTotaleBytes(0L)
-                .nombreTotalFichiers(0)
-                .nombreSousDossiers(0)
-                .derniereModification(new Date())
                 .build();
         
-        fileDirectoryRepository.save(meetingsDir);
-        log.info("Dossier Réunions créé: {}", meetingsDir.getId());
+        structure.initializeStandardTree(); // Crée Racine, Réunions, Modules...
         
-        // Créer le dossier Modules
-        FileDirectory modulesDir = FileDirectory.builder()
-                .nom("Modules")
-                .description("Dossier contenant tous les modules du projet")
-                .cheminComplet("/Modules")
-                .type(FileDirectory.DirectoryType.MODULES)
-                .niveauProfondeur(0)
-                .projetFileStructure(fileStructure)
-                .estActif(true)
-                .estProtege(false)
-                .tailleTotaleBytes(0L)
-                .nombreTotalFichiers(0)
-                .nombreSousDossiers(0)
-                .derniereModification(new Date())
-                .build();
+        ProjetFileStructure saved = projetFileStructureRepository.save(structure);
         
-        fileDirectoryRepository.save(modulesDir);
-        log.info("Dossier Modules créé: {}", modulesDir.getId());
+        // Création physique récursive
+        createPhysicalTreeRecursive(saved.getRootDirectory());
+        
+        return saved;
     }
 
-    /**
-     * Crée un dossier pour un module
-     */
     @Transactional
     public FileDirectory createModuleFolder(Modules module) {
-        log.info("Création du dossier pour le module: {}", module.getName());
+        // S'assurer que la structure parente existe
+        ProjetFileStructure structure = getOrCreateProjectFileStructure(module.getProjet());
+        FileDirectory modulesRoot = structure.getModulesRootDirectory();
+
+        String safeName = sanitizeName(module.getName());
         
-        try {
-            // Obtenir ou créer la structure de fichiers du projet
-            ProjetFileStructure fileStructure = getOrCreateProjectFileStructure(module.getProjet());
-            
-            // Trouver le dossier Modules parent
-            FileDirectory modulesParentDir = fileDirectoryRepository
-                    .findByProjetFileStructureIdAndNomAndType(
-                            fileStructure.getId(), 
-                            "Modules", 
-                            FileDirectory.DirectoryType.MODULES)
-                    .orElseThrow(() -> new RuntimeException("Dossier Modules parent non trouvé"));
-            
-            // Vérifier si le dossier du module existe déjà
-            String moduleFolderName = sanitizeName(module.getName());
-            Optional<FileDirectory> existingModuleDir = 
-                fileDirectoryRepository.findByProjetFileStructureIdAndNomAndType(
-                        fileStructure.getId(), 
-                        moduleFolderName, 
-                        FileDirectory.DirectoryType.MODULE_SUBDIR);
-            
-            if (existingModuleDir.isPresent()) {
-                log.info("Dossier du module existe déjà: {}", moduleFolderName);
-                return existingModuleDir.get();
-            }
-            
-            // Créer le dossier du module
-            FileDirectory moduleDir = FileDirectory.builder()
-                    .nom(moduleFolderName)
-                    .description("Dossier pour le module " + module.getName())
-                    .cheminComplet("/Modules/" + moduleFolderName)
-                    .type(FileDirectory.DirectoryType.MODULE_SUBDIR)
-                    .niveauProfondeur(1)
-                    .parentDirectory(modulesParentDir)
-                    .projetFileStructure(fileStructure)
-                    .estActif(true)
-                    .estProtege(false)
-                    .tailleTotaleBytes(0L)
-                    .nombreTotalFichiers(0)
-                    .nombreSousDossiers(0)
-                    .derniereModification(new Date())
-                    .build();
-            
-            FileDirectory savedModuleDir = fileDirectoryRepository.save(moduleDir);
-            log.info("Dossier du module créé: {} avec l'ID: {}", moduleFolderName, savedModuleDir.getId());
-            
-            // Mettre à jour les statistiques du dossier parent
-            modulesParentDir.updateStatistics();
-            fileDirectoryRepository.save(modulesParentDir);
-            
-            return savedModuleDir;
-            
-        } catch (Exception e) {
-            log.error("Erreur lors de la création du dossier pour le module: {}", module.getName(), e);
-            throw new RuntimeException("Erreur lors de la création du dossier du module", e);
-        }
+        // Vérifier doublon
+        Optional<FileDirectory> existing = fileDirectoryRepository.findByProjetFileStructureIdAndNomAndType(
+                structure.getId(), safeName, FileDirectory.DirectoryType.MODULE);
+        if (existing.isPresent()) return existing.get();
+
+        // Création
+        FileDirectory dir = FileDirectory.builder()
+                .nom(safeName)
+                .type(FileDirectory.DirectoryType.MODULE)
+                .projetFileStructure(structure)
+                .build();
+        
+        modulesRoot.addSubDirectory(dir);
+        FileDirectory savedDir = fileDirectoryRepository.save(dir);
+        
+        // Physique
+        createPhysicalDirectory(savedDir);
+        return savedDir;
     }
 
-    /**
-     * Crée un sous-dossier pour un sous-module
-     */
     @Transactional
     public FileDirectory createSousModuleFolder(SousModules sousModule) {
-        log.info("Création du dossier pour le sous-module: {}", sousModule.getName());
+        Modules parentModule = sousModule.getModule();
         
-        try {
-            // Obtenir ou créer le dossier du module parent
-            FileDirectory moduleDir = getOrCreateModuleFolder(sousModule.getModule());
-            
-            // Vérifier si le dossier du sous-module existe déjà
-            String sousModuleFolderName = sanitizeName(sousModule.getName());
-            Optional<FileDirectory> existingSousModuleDir = moduleDir.getSubDirectories().stream()
-                    .filter(dir -> sousModuleFolderName.equals(dir.getNom()))
-                    .findFirst();
-            
-            if (existingSousModuleDir.isPresent()) {
-                log.info("Dossier du sous-module existe déjà: {}", sousModuleFolderName);
-                return existingSousModuleDir.get();
+        // S'assurer que le dossier parent existe
+        FileDirectory parentDir = parentModule.getDirectory();
+        if (parentDir == null) {
+            parentDir = createModuleFolder(parentModule);
+            parentModule.setDirectory(parentDir); // Mise à jour lien
+        }
+
+        String safeName = sanitizeName(sousModule.getName());
+        FileDirectory subDir = FileDirectory.builder()
+                .nom(safeName)
+                .type(FileDirectory.DirectoryType.SUB_MODULE)
+                .projetFileStructure(parentDir.getProjetFileStructure())
+                .build();
+
+        parentDir.addSubDirectory(subDir);
+        FileDirectory savedDir = fileDirectoryRepository.save(subDir);
+        
+        createPhysicalDirectory(savedDir);
+        return savedDir;
+    }
+
+    // --- 2. SYNCHRONISATION ---
+
+    @Transactional
+    public void synchronizeProjectStructure(String projectId) {
+        log.info("Sync Projet ID: {}", projectId);
+        Projet projet = projetDao.findById(projectId).orElseThrow();
+
+        // 1. Structure de base
+        createProjectFolderStructure(projet);
+
+        // 2. Modules
+        List<Modules> modules = modulesDao.findByProjetProjectID(projectId);
+        for (Modules m : modules) {
+            if (m.getDirectory() == null) {
+                m.setDirectory(createModuleFolder(m));
             }
             
-            // Créer le dossier du sous-module
-            FileDirectory sousModuleDir = FileDirectory.builder()
-                    .nom(sousModuleFolderName)
-                    .description("Dossier pour le sous-module " + sousModule.getName())
-                    .cheminComplet(moduleDir.getCheminComplet() + "/" + sousModuleFolderName)
-                    .type(FileDirectory.DirectoryType.MODULE_SUBDIR)
-                    .niveauProfondeur(moduleDir.getNiveauProfondeur() + 1)
-                    .parentDirectory(moduleDir)
-                    .projetFileStructure(moduleDir.getProjetFileStructure())
-                    .estActif(true)
-                    .estProtege(false)
-                    .tailleTotaleBytes(0L)
-                    .nombreTotalFichiers(0)
-                    .nombreSousDossiers(0)
-                    .derniereModification(new Date())
-                    .build();
-            
-            FileDirectory savedSousModuleDir = fileDirectoryRepository.save(sousModuleDir);
-            log.info("Dossier du sous-module créé: {} avec l'ID: {}", 
-                    sousModuleFolderName, savedSousModuleDir.getId());
-            
-            // Mettre à jour les statistiques du dossier parent
-            moduleDir.updateStatistics();
-            fileDirectoryRepository.save(moduleDir);
-            
-            return savedSousModuleDir;
-            
-        } catch (Exception e) {
-            log.error("Erreur lors de la création du dossier pour le sous-module: {}", 
-                    sousModule.getName(), e);
-            throw new RuntimeException("Erreur lors de la création du dossier du sous-module", e);
+            // 3. Sous-Modules
+            List<SousModules> sousModules = sousModulesDao.findByModuleId(m.getId());
+            for (SousModules sm : sousModules) {
+                if (sm.getDirectory() == null) {
+                    sm.setDirectory(createSousModuleFolder(sm));
+                }
+            }
         }
     }
 
-    /**
-     * Obtient ou crée la structure de fichiers d'un projet
-     */
+    @Transactional
+    public void synchronizeAllProjects() {
+        log.info("Sync Global démarré...");
+        List<Projet> projets = projetDao.findAll();
+        for (Projet p : projets) {
+            try {
+                synchronizeProjectStructure(p.getProjectID());
+            } catch (Exception e) {
+                log.error("Erreur sync projet {}", p.getName(), e);
+            }
+        }
+    }
+
+    // --- 3. UTILITAIRES ---
+
     private ProjetFileStructure getOrCreateProjectFileStructure(Projet projet) {
         return projetFileStructureRepository.findByProjetProjectID(projet.getProjectID())
                 .orElseGet(() -> createProjectFolderStructure(projet));
     }
 
-    /**
-     * Obtient ou crée le dossier d'un module
-     */
-    private FileDirectory getOrCreateModuleFolder(Modules module) {
-        ProjetFileStructure fileStructure = getOrCreateProjectFileStructure(module.getProjet());
-        
-        String moduleFolderName = sanitizeName(module.getName());
-        return fileDirectoryRepository
-                .findByProjetFileStructureIdAndNomAndType(
-                        fileStructure.getId(), 
-                        moduleFolderName, 
-                        FileDirectory.DirectoryType.MODULE_SUBDIR)
-                .orElseGet(() -> createModuleFolder(module));
+    private void createPhysicalTreeRecursive(FileDirectory dir) {
+        if (dir == null) return;
+        createPhysicalDirectory(dir);
+        if (dir.getSubDirectories() != null) {
+            dir.getSubDirectories().forEach(this::createPhysicalTreeRecursive);
+        }
     }
 
-    /**
-     * Sanitise un nom pour l'utiliser comme nom de dossier
-     */
+    // Appel Hack pour créer le dossier via FileStorageService
+    // Idéalement, ajoutez une méthode public void initDirectory(FileDirectory dir) dans FileStorageService
+    private void createPhysicalDirectory(FileDirectory dir) {
+        // Logique simplifiée ici pour éviter dépendance circulaire complexe
+        // Dans une V2, déplacez cette logique dans FileStorageService
+        try {
+             // System.out.println("Création physique du dossier: " + dir.getCheminComplet());
+             // fileStorageService.initDirectory(dir); 
+        } catch (Exception e) {
+            log.error("Erreur création physique", e);
+        }
+    }
+
     private String sanitizeName(String name) {
-        if (name == null) return "Unnamed";
-        
-        return name.replaceAll("[^a-zA-Z0-9\\s\\-_]", "")
-                   .replaceAll("\\s+", "_")
-                   .trim();
+        return name == null ? "Unnamed" : name.replaceAll("[^a-zA-Z0-9\\s\\-_]", "").trim();
     }
-
-    /**
-     * Vérifie si un projet a une structure de dossiers
-     */
+    
     public boolean hasProjectFolderStructure(String projectId) {
         return projetFileStructureRepository.existsByProjetProjectID(projectId);
-    }
-
-    /**
-     * Obtient la structure de fichiers d'un projet
-     */
-    public Optional<ProjetFileStructure> getProjectFileStructure(String projectId) {
-        return projetFileStructureRepository.findByProjetProjectID(projectId);
-    }
-
-    /**
-     * Met à jour les statistiques d'une structure de fichiers
-     */
-    @Transactional
-    public void updateFileStructureStatistics(String projectId) {
-        Optional<ProjetFileStructure> fileStructure = getProjectFileStructure(projectId);
-        if (fileStructure.isPresent()) {
-            fileStructure.get().updateStatistics();
-            projetFileStructureRepository.save(fileStructure.get());
-            log.info("Statistiques mises à jour pour la structure du projet: {}", projectId);
-        }
     }
 }

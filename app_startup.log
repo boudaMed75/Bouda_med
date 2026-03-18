@@ -1,0 +1,378 @@
+[[1;34mINFO[m] Scanning for projects...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-------------------------< [0;36mbouda.med:company[0;1m >--------------------------[m
+[[1;34mINFO[m] [1mBuilding company 0.0.1-SNAPSHOT[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m>>> [0;32mspring-boot-maven-plugin:3.3.0:run[m [1m(default-cli)[0;1m > [0;1mtest-compile[m @ [36mcompany[0;1m >>>[m
+[[1;33mWARNING[m] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mgit-commit-id-maven-plugin:5.0.0:revision[m [1m(default)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] dotGitDirectory /root/nvm/.git
+[[1;34mINFO[m] Collected git.build.user.name with value boudaMed75
+[[1;34mINFO[m] Collected git.build.user.email with value boudamohamed060@gmail.com
+[[1;34mINFO[m] Collected git.branch with value result-s7
+[[1;34mINFO[m] --always = true
+[[1;34mINFO[m] --dirty = -dirty
+[[1;34mINFO[m] --abbrev = 7
+[[1;34mINFO[m] Tag refs [[]]
+[[1;34mINFO[m] Created map: [{}]
+[[1;34mINFO[m] evalCommit is [0e202a2eb5c360b27e902e0deb3bd83655751af4]
+[[1;34mINFO[m] Collected git.commit.id.describe with value 0e202a2-dirty
+[[1;34mINFO[m] Collected git.commit.id.describe-short with value 0e202a2-dirty
+[[1;34mINFO[m] Collected git.commit.id with value 0e202a2eb5c360b27e902e0deb3bd83655751af4
+[[1;34mINFO[m] Collected git.commit.id.abbrev with value 0e202a2
+[[1;34mINFO[m] Collected git.dirty with value true
+[[1;34mINFO[m] Collected git.commit.user.name with value boudaMed75
+[[1;34mINFO[m] Collected git.commit.user.email with value boudamohamed060@gmail.com
+[[1;34mINFO[m] Collected git.commit.message.full with value result s7
+[[1;34mINFO[m] Collected git.commit.message.short with value result s7
+[[1;34mINFO[m] Collected git.commit.time with value 2026-02-16T16:27:42+0000
+[[1;34mINFO[m] Collected git.commit.author.time with value 2026-02-16T16:24:13+0000
+[[1;34mINFO[m] Collected git.commit.committer.time with value 2026-02-16T16:24:13+0000
+[[1;34mINFO[m] Collected git.remote.origin.url with value https://github.com/zoulikhaelfarissi03-eng/Bouda_med.git
+[[1;34mINFO[m] Collected git.tags with value 
+[[1;34mINFO[m] evalCommit is [0e202a2eb5c360b27e902e0deb3bd83655751af4]
+[[1;34mINFO[m] Tag refs [[]]
+[[1;34mINFO[m] Created map: [{}]
+[[1;34mINFO[m] Collected git.closest.tag.name with value 
+[[1;34mINFO[m] evalCommit is [0e202a2eb5c360b27e902e0deb3bd83655751af4]
+[[1;34mINFO[m] Tag refs [[]]
+[[1;34mINFO[m] Created map: [{}]
+[[1;34mINFO[m] Collected git.closest.tag.commit.count with value 
+[[1;34mINFO[m] Collected git.total.commit.count with value 9
+[[1;34mINFO[m] Collected git.local.branch.ahead with value NO_REMOTE
+[[1;34mINFO[m] Collected git.local.branch.behind with value NO_REMOTE
+[[1;34mINFO[m] Collected git.build.time with value 2026-02-17T15:37:58+0000
+[[1;34mINFO[m] Collected git.build.version with value 0.0.1-SNAPSHOT
+[[1;34mINFO[m] Collected git.build.host with value lkns-care
+[[1;34mINFO[m] including property git.tags in results
+[[1;34mINFO[m] including property git.build.version in results
+[[1;34mINFO[m] including property git.branch in results
+[[1;34mINFO[m] including property git.build.host in results
+[[1;34mINFO[m] including property git.commit.id in results
+[[1;34mINFO[m] including property git.commit.user.email in results
+[[1;34mINFO[m] including property git.local.branch.behind in results
+[[1;34mINFO[m] including property git.commit.author.time in results
+[[1;34mINFO[m] including property git.build.user.name in results
+[[1;34mINFO[m] including property git.dirty in results
+[[1;34mINFO[m] including property git.closest.tag.commit.count in results
+[[1;34mINFO[m] including property git.commit.user.name in results
+[[1;34mINFO[m] including property git.commit.id.abbrev in results
+[[1;34mINFO[m] including property git.commit.id.describe-short in results
+[[1;34mINFO[m] including property git.total.commit.count in results
+[[1;34mINFO[m] including property git.commit.id.describe in results
+[[1;34mINFO[m] including property git.build.user.email in results
+[[1;34mINFO[m] including property git.commit.message.short in results
+[[1;34mINFO[m] including property git.commit.committer.time in results
+[[1;34mINFO[m] including property git.closest.tag.name in results
+[[1;34mINFO[m] including property git.local.branch.ahead in results
+[[1;34mINFO[m] including property git.commit.time in results
+[[1;34mINFO[m] including property git.build.time in results
+[[1;34mINFO[m] including property git.commit.message.full in results
+[[1;34mINFO[m] including property git.remote.origin.url in results
+[[1;34mINFO[m] Reading existing properties file [/root/nvm/target/classes/git.properties] (for module company)...
+[[1;34mINFO[m] Properties file [/root/nvm/target/classes/git.properties] is up-to-date (for module company)...
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mproperties-maven-plugin:1.1.0:read-project-properties[m [1m(default)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;34mINFO[m] Copying 8 resources from src/main/resources to target/classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:compile[m [1m(default-compile)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged source code[m.
+[[1;34mINFO[m] Compiling 546 source files with javac [debug parameters release 17] to target/classes
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Seance.java:[74,26] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/DTO/Renion/AssignSupervisorsRequestDto.java:[20,20] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/DTO/Renion/AssignSupervisorsRequestDto.java:[23,21] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/DTO/Renion/AssignSupervisorsRequestDto.java:[26,21] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Renion.java:[102,21] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/EmploiDuTemps.java:[61,21] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/EmploiDuTemps.java:[75,26] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Participant.java:[55,30] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Participant.java:[59,29] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Participant.java:[62,21] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Participant.java:[71,21] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Projet.java:[101,33] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Projet.java:[104,33] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Projet.java:[107,38] @Builder will ignore the initializing expression entirely. If you want the initializing expression to serve as default, add @Builder.Default. If it is not supposed to be settable during building, make the field final.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/user/User.java:[48,1] Not generating equals and hashCode: A method with one of those names already exists. (Either both or none of these methods will be generated).
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Taches.java:[15,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/examples/EncryptedUserExample.java:[35,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Seance.java:[35,1] Not generating equals and hashCode: A method with one of those names already exists. (Either both or none of these methods will be generated).
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Objectif.java:[27,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/ModuleCertificate.java:[16,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Renion.java:[30,1] Not generating equals and hashCode: A method with one of those names already exists. (Either both or none of these methods will be generated).
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Resolution.java:[20,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/examples/SmartEncryptedUserExample.java:[32,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/CertificateRequest.java:[16,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/DemandeRenion.java:[17,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Participant.java:[16,1] Generating equals/hashCode implementation but without a call to superclass, even though this class does not extend java.lang.Object. If this is intentional, add '@EqualsAndHashCode(callSuper=false)' to your type.
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/models/Projet.java:[23,1] Not generating equals and hashCode: A method with one of those names already exists. (Either both or none of these methods will be generated).
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/config/JwtAuthenticationEntryPoint.java:[30,8] deprecated item is not annotated with @Deprecated
+[[1;33mWARNING[m] /root/nvm/src/main/java/bouda/med/company/config/JwtService.java:[42,8] deprecated item is not annotated with @Deprecated
+[[1;34mINFO[m] /root/nvm/src/main/java/bouda/med/company/config/security/EnterpriseSecurityConfig.java: Some input files use or override a deprecated API.
+[[1;34mINFO[m] /root/nvm/src/main/java/bouda/med/company/config/security/EnterpriseSecurityConfig.java: Recompile with -Xlint:deprecation for details.
+[[1;34mINFO[m] /root/nvm/src/main/java/bouda/med/company/services/workflow/ProjectLaunchWorkflowService.java: Some input files use unchecked or unsafe operations.
+[[1;34mINFO[m] /root/nvm/src/main/java/bouda/med/company/services/workflow/ProjectLaunchWorkflowService.java: Recompile with -Xlint:unchecked for details.
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] skip non existing resourceDirectory /root/nvm/src/test/resources
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.13.0:testCompile[m [1m(default-testCompile)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] Recompiling the module because of [1mchanged dependency[m.
+[[1;34mINFO[m] Compiling 3 source files with javac [debug parameters release 17] to target/test-classes
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m<<< [0;32mspring-boot-maven-plugin:3.3.0:run[m [1m(default-cli)[0;1m < [0;1mtest-compile[m @ [36mcompany[0;1m <<<[m
+[[1;34mINFO[m] 
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mspring-boot-maven-plugin:3.3.0:run[m [1m(default-cli)[m @ [36mcompany[0;1m ---[m
+[[1;34mINFO[m] Attaching agents: []
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.0)
+
+2026-02-17T15:38:21.444Z  INFO 2328269 --- [company] [  restartedMain] bouda.med.company.CompanyApplication     : Starting CompanyApplication using Java 21.0.10 with PID 2328269 (/root/nvm/target/classes started by root in /root/nvm)
+2026-02-17T15:38:21.447Z  INFO 2328269 --- [company] [  restartedMain] bouda.med.company.CompanyApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-02-17T15:38:21.527Z  INFO 2328269 --- [company] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-02-17T15:38:21.528Z  INFO 2328269 --- [company] [  restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-02-17T15:38:23.030Z  INFO 2328269 --- [company] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-17T15:38:23.031Z  INFO 2328269 --- [company] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-02-17T15:38:23.325Z  INFO 2328269 --- [company] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 283 ms. Found 43 JPA repository interfaces.
+2026-02-17T15:38:23.721Z  INFO 2328269 --- [company] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-02-17T15:38:23.723Z  INFO 2328269 --- [company] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-02-17T15:38:23.767Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ChapitreDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.767Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.DemandeEnDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.768Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.DemnadeEnDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.768Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ExerciceDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.768Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.MecanismeSuivreDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.768Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ModuleDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.768Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ModulesDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.769Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ObjectifRenionDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.770Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ParticipantDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.770Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.PeriodeExamenRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.770Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.PeriodePreparationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.771Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ProjetDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.771Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ProposalSectionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.771Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.RenionDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.771Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ResolutionDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.771Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ResultRenionDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.772Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.ResultatRenionDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.772Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.SousModuleDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.772Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.SousModulesDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.772Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.TachesDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.772Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.TaskSubmissionDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.773Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.TravauxDirigesDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.773Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.TravauxPratiquesDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.773Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.habiit_tracker.CategorieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.774Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.habiit_tracker.HabitudeRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.774Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.habiit_tracker.JalonEtSerieRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.774Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.habiit_tracker.MetriqueDetailleeRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.774Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.habiit_tracker.PlanificationRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.775Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.dao.habiit_tracker.SuiviQuotidienRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.776Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.AuditLogRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.776Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.CertificateRequestRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.777Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.EmploiDuTempsRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.777Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.MecanismSuivreRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.777Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.ModuleCertificateRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.777Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.SeanceRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.778Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.audit.EntityAuditTrailRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.778Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.audit.ProjetAuditTrailRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.778Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.examples.EncryptedUserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.778Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.filemanagement.FileDirectoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.778Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.filemanagement.ProjectFileRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.779Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.repositories.filemanagement.ProjetFileStructureRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.779Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.user.TokenDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.779Z  INFO 2328269 --- [company] [  restartedMain] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface bouda.med.company.user.UserDao; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-02-17T15:38:23.779Z  INFO 2328269 --- [company] [  restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 0 Redis repository interfaces.
+2026-02-17T15:38:24.623Z  WARN 2328269 --- [company] [  restartedMain] c.h.i.impl.HazelcastInstanceFactory      : Hazelcast is starting in a Java modular environment (Java 9 and newer) but without proper access to required Java packages. Use additional Java arguments to provide Hazelcast access to Java internal API. The internal API access is used to get the best performance results. Arguments to be used:
+ --add-modules java.se --add-exports java.base/jdk.internal.ref=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.management/sun.management=ALL-UNNAMED --add-opens jdk.management/com.sun.management.internal=ALL-UNNAMED
+2026-02-17T15:38:24.690Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.system.logo                : [46.202.170.231]:5701 [dev] [5.3.6] 
+	+       +  o    o     o     o---o o----o o      o---o     o     o----o o--o--o
+	+ +   + +  |    |    / \       /  |      |     /         / \    |         |   
+	+ + + + +  o----o   o   o     o   o----o |    o         o   o   o----o    |   
+	+ +   + +  |    |  /     \   /    |      |     \       /     \       |    |   
+	+       +  o    o o       o o---o o----o o----o o---o o       o o----o    o   
+2026-02-17T15:38:24.691Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.system                     : [46.202.170.231]:5701 [dev] [5.3.6] Copyright (c) 2008-2023, Hazelcast, Inc. All Rights Reserved.
+2026-02-17T15:38:24.691Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.system                     : [46.202.170.231]:5701 [dev] [5.3.6] Hazelcast Platform 5.3.6 (20231109 - 9903dc9) starting at [46.202.170.231]:5701
+2026-02-17T15:38:24.691Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.system                     : [46.202.170.231]:5701 [dev] [5.3.6] Cluster name: dev
+2026-02-17T15:38:24.691Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.system                     : [46.202.170.231]:5701 [dev] [5.3.6] Integrity Checker is disabled. Fail-fast on corrupted executables will not be performed. For more information, see the documentation for Integrity Checker.
+2026-02-17T15:38:24.693Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.system                     : [46.202.170.231]:5701 [dev] [5.3.6] The Jet engine is disabled.
+To enable the Jet engine on the members, do one of the following:
+  - Change member config using Java API: config.getJetConfig().setEnabled(true)
+  - Change XML/YAML configuration property: Set hazelcast.jet.enabled to true
+  - Add system property: -Dhz.jet.enabled=true (for Hazelcast embedded, works only when loading config via Config.load)
+  - Add environment variable: HZ_JET_ENABLED=true (recommended when running container image. For Hazelcast embedded, works only when loading config via Config.load)
+2026-02-17T15:38:24.833Z  INFO 2328269 --- [company] [  restartedMain] c.h.internal.tpc.TpcServerBootstrap      : [46.202.170.231]:5701 [dev] [5.3.6] TPC: disabled
+2026-02-17T15:38:25.000Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.system.security            : [46.202.170.231]:5701 [dev] [5.3.6] Enable DEBUG/FINE log level for log category com.hazelcast.system.security  or use -Dhazelcast.security.recommendations system property to see 🔒 security recommendations and the status of current config.
+2026-02-17T15:38:25.059Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.instance.impl.Node         : [46.202.170.231]:5701 [dev] [5.3.6] Using Multicast discovery
+2026-02-17T15:38:25.062Z  WARN 2328269 --- [company] [  restartedMain] com.hazelcast.cp.CPSubsystem             : [46.202.170.231]:5701 [dev] [5.3.6] CP Subsystem is not enabled. CP data structures will operate in UNSAFE mode! Please note that UNSAFE mode will not provide strong consistency guarantees.
+2026-02-17T15:38:25.328Z  INFO 2328269 --- [company] [  restartedMain] c.h.internal.diagnostics.Diagnostics     : [46.202.170.231]:5701 [dev] [5.3.6] Diagnostics disabled. To enable add -Dhazelcast.diagnostics.enabled=true to the JVM arguments.
+2026-02-17T15:38:25.333Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.core.LifecycleService      : [46.202.170.231]:5701 [dev] [5.3.6] [46.202.170.231]:5701 is STARTING
+2026-02-17T15:38:27.078Z  INFO 2328269 --- [company] [  restartedMain] c.h.internal.cluster.ClusterService      : [46.202.170.231]:5701 [dev] [5.3.6] 
+
+Members {size:1, ver:1} [
+	Member [46.202.170.231]:5701 - 4279abe6-5903-481d-a48d-874bd9cfd687 this
+]
+
+2026-02-17T15:38:27.101Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.core.LifecycleService      : [46.202.170.231]:5701 [dev] [5.3.6] [46.202.170.231]:5701 is STARTED
+2026-02-17T15:38:27.292Z  INFO 2328269 --- [company] [  restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-02-17T15:38:27.343Z  INFO 2328269 --- [company] [  restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.5.2.Final
+2026-02-17T15:38:27.410Z  INFO 2328269 --- [company] [  restartedMain] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-02-17T15:38:27.667Z  INFO 2328269 --- [company] [  restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-02-17T15:38:27.710Z  INFO 2328269 --- [company] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-02-17T15:38:27.866Z  INFO 2328269 --- [company] [  restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@50cf0997
+2026-02-17T15:38:27.867Z  INFO 2328269 --- [company] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-02-17T15:38:27.908Z  WARN 2328269 --- [company] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000025: MySQL8Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-02-17T15:38:27.909Z  WARN 2328269 --- [company] [  restartedMain] org.hibernate.orm.deprecation            : HHH90000026: MySQL8Dialect has been deprecated; use org.hibernate.dialect.MySQLDialect instead
+2026-02-17T15:38:29.103Z  INFO 2328269 --- [company] [  restartedMain] o.h.m.i.EntityInstantiatorPojoStandard   : HHH000182: No default (no-argument) constructor for class: bouda.med.company.models.audit.EntityAuditTrail (class must be instantiated by Interceptor)
+2026-02-17T15:38:29.387Z  INFO 2328269 --- [company] [  restartedMain] o.h.m.i.EntityInstantiatorPojoStandard   : HHH000182: No default (no-argument) constructor for class: bouda.med.company.models.audit.ProjetAuditTrail (class must be instantiated by Interceptor)
+2026-02-17T15:38:29.789Z  INFO 2328269 --- [company] [  restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-02-17T15:38:31.393Z  INFO 2328269 --- [company] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-02-17T15:38:31.995Z  INFO 2328269 --- [company] [  restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-02-17T15:38:32.328Z  INFO 2328269 --- [company] [  restartedMain] b.m.c.c.encryption.EncryptionConfig      : Encryption system is ENABLED
+2026-02-17T15:38:32.329Z  INFO 2328269 --- [company] [  restartedMain] b.m.c.c.encryption.EncryptionConfig      : Encryption configuration validated successfully:
+2026-02-17T15:38:32.329Z  INFO 2328269 --- [company] [  restartedMain] b.m.c.c.encryption.EncryptionConfig      :   - Algorithm: AES/CBC/PKCS5Padding
+2026-02-17T15:38:32.329Z  INFO 2328269 --- [company] [  restartedMain] b.m.c.c.encryption.EncryptionConfig      :   - Key Size: 256 bits
+2026-02-17T15:38:32.329Z  INFO 2328269 --- [company] [  restartedMain] b.m.c.c.encryption.EncryptionConfig      :   - Charset: UTF-8
+2026-02-17T15:38:32.329Z  INFO 2328269 --- [company] [  restartedMain] b.m.c.c.encryption.EncryptionConfig      :   - Random IV: true
+2026-02-17T15:38:32.329Z  INFO 2328269 --- [company] [  restartedMain] b.m.c.c.encryption.EncryptionConfig      :   - Debug Logging: false
+2026-02-17T15:38:32.464Z  INFO 2328269 --- [company] [  restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-02-17T15:38:32.478Z  INFO 2328269 --- [company] [  restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-02-17T15:38:32.478Z  INFO 2328269 --- [company] [  restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.24]
+2026-02-17T15:38:32.524Z  INFO 2328269 --- [company] [  restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-02-17T15:38:32.526Z  INFO 2328269 --- [company] [  restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 10996 ms
+2026-02-17T15:38:35.474Z  INFO 2328269 --- [company] [  restartedMain] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-02-17T15:38:35.475Z  WARN 2328269 --- [company] [  restartedMain] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used for username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider.
+2026-02-17T15:38:35.902Z ERROR 2328269 --- [company] [  restartedMain] b.m.c.s.f.GoogleDriveService             : Failed to initialize Google Drive Service
+
+java.io.IOException: Error reading service account credential from stream, expecting  'client_id', 'client_email', 'private_key' and 'private_key_id'.
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.fromStreamServiceAccount(GoogleCredential.java:826) ~[google-api-client-2.2.0.jar:2.2.0]
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.fromStream(GoogleCredential.java:240) ~[google-api-client-2.2.0.jar:2.2.0]
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.fromStream(GoogleCredential.java:208) ~[google-api-client-2.2.0.jar:2.2.0]
+	at bouda.med.company.services.filemanagement.GoogleDriveService.init(GoogleDriveService.java:50) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1780) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1357) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962) ~[spring-context-6.1.8.jar:6.1.8]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624) ~[spring-context-6.1.8.jar:6.1.8]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352) ~[spring-boot-3.3.0.jar:3.3.0]
+	at bouda.med.company.CompanyApplication.main(CompanyApplication.java:16) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-3.3.0.jar:3.3.0]
+
+2026-02-17T15:38:35.906Z  WARN 2328269 --- [company] [  restartedMain] ConfigServletWebServerApplicationContext : Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'fileUploadController' defined in file [/root/nvm/target/classes/bouda/med/company/controller/filemanagement/FileUploadController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'googleDriveService': Invocation of init method failed
+2026-02-17T15:38:35.912Z  INFO 2328269 --- [company] [  restartedMain] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-02-17T15:38:35.914Z  INFO 2328269 --- [company] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-02-17T15:38:35.923Z  INFO 2328269 --- [company] [  restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-02-17T15:38:35.924Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.core.LifecycleService      : [46.202.170.231]:5701 [dev] [5.3.6] [46.202.170.231]:5701 is SHUTTING_DOWN
+2026-02-17T15:38:35.929Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.instance.impl.Node         : [46.202.170.231]:5701 [dev] [5.3.6] Shutting down multicast service...
+2026-02-17T15:38:35.931Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.instance.impl.Node         : [46.202.170.231]:5701 [dev] [5.3.6] Shutting down connection manager...
+2026-02-17T15:38:35.933Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.instance.impl.Node         : [46.202.170.231]:5701 [dev] [5.3.6] Shutting down node engine...
+2026-02-17T15:38:35.947Z  INFO 2328269 --- [company] [  restartedMain] c.hazelcast.instance.impl.NodeExtension  : [46.202.170.231]:5701 [dev] [5.3.6] Destroying node NodeExtension.
+2026-02-17T15:38:35.947Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.instance.impl.Node         : [46.202.170.231]:5701 [dev] [5.3.6] Hazelcast Shutdown is completed in 20 ms.
+2026-02-17T15:38:35.947Z  INFO 2328269 --- [company] [  restartedMain] com.hazelcast.core.LifecycleService      : [46.202.170.231]:5701 [dev] [5.3.6] [46.202.170.231]:5701 is SHUTDOWN
+2026-02-17T15:38:35.951Z  INFO 2328269 --- [company] [  restartedMain] o.apache.catalina.core.StandardService   : Stopping service [Tomcat]
+2026-02-17T15:38:35.967Z  INFO 2328269 --- [company] [  restartedMain] .s.b.a.l.ConditionEvaluationReportLogger : 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-02-17T15:38:35.985Z ERROR 2328269 --- [company] [  restartedMain] o.s.boot.SpringApplication               : Application run failed
+
+org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'fileUploadController' defined in file [/root/nvm/target/classes/bouda/med/company/controller/filemanagement/FileUploadController.class]: Unsatisfied dependency expressed through constructor parameter 0: Error creating bean with name 'googleDriveService': Invocation of init method failed
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:795) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:237) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1357) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1194) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:562) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.preInstantiateSingletons(DefaultListableBeanFactory.java:975) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:962) ~[spring-context-6.1.8.jar:6.1.8]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624) ~[spring-context-6.1.8.jar:6.1.8]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:335) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1363) ~[spring-boot-3.3.0.jar:3.3.0]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1352) ~[spring-boot-3.3.0.jar:3.3.0]
+	at bouda.med.company.CompanyApplication.main(CompanyApplication.java:16) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50) ~[spring-boot-devtools-3.3.0.jar:3.3.0]
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'googleDriveService': Invocation of init method failed
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:222) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyBeanPostProcessorsBeforeInitialization(AbstractAutowireCapableBeanFactory.java:422) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1780) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:522) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:337) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:200) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.config.DependencyDescriptor.resolveCandidate(DependencyDescriptor.java:254) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1443) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1353) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:904) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:782) ~[spring-beans-6.1.8.jar:6.1.8]
+	... 22 common frames omitted
+Caused by: java.lang.RuntimeException: Failed to initialize Google Drive Service
+	at bouda.med.company.services.filemanagement.GoogleDriveService.init(GoogleDriveService.java:61) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMethod.invoke(InitDestroyAnnotationBeanPostProcessor.java:457) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor$LifecycleMetadata.invokeInitMethods(InitDestroyAnnotationBeanPostProcessor.java:401) ~[spring-beans-6.1.8.jar:6.1.8]
+	at org.springframework.beans.factory.annotation.InitDestroyAnnotationBeanPostProcessor.postProcessBeforeInitialization(InitDestroyAnnotationBeanPostProcessor.java:219) ~[spring-beans-6.1.8.jar:6.1.8]
+	... 35 common frames omitted
+Caused by: java.io.IOException: Error reading service account credential from stream, expecting  'client_id', 'client_email', 'private_key' and 'private_key_id'.
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.fromStreamServiceAccount(GoogleCredential.java:826) ~[google-api-client-2.2.0.jar:2.2.0]
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.fromStream(GoogleCredential.java:240) ~[google-api-client-2.2.0.jar:2.2.0]
+	at com.google.api.client.googleapis.auth.oauth2.GoogleCredential.fromStream(GoogleCredential.java:208) ~[google-api-client-2.2.0.jar:2.2.0]
+	at bouda.med.company.services.filemanagement.GoogleDriveService.init(GoogleDriveService.java:50) ~[classes/:na]
+	... 40 common frames omitted
+
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;32mBUILD SUCCESS[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  39.730 s
+[[1;34mINFO[m] Finished at: 2026-02-17T15:38:36Z
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m

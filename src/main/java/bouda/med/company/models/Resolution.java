@@ -17,14 +17,15 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import lombok.EqualsAndHashCode;
+
 @Data
+@EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
 @Entity
 @EntityListeners(EncryptionEntityListener.class)
-
-
 
 public class Resolution extends AuditableEntity {
 
@@ -32,23 +33,20 @@ public class Resolution extends AuditableEntity {
     private String id;
 
     @EncryptedField
-    private String title ; 
+    private String title;
 
     @EncryptedField
-    private String description ;
+    private String description;
 
     // RENION
 
     @ManyToOne
-    @JoinColumn(name =  "objectif_id")
-    private Objectif objectif ;
-
+    @JoinColumn(name = "objectif_id")
+    private Objectif objectif;
 
     @PrePersist
     public void generateId() {
         this.id = UUID.randomUUID().toString();
     }
-    
 
-    
 }

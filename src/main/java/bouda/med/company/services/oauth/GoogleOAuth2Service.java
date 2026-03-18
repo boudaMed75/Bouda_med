@@ -171,6 +171,34 @@ public class GoogleOAuth2Service {
     }
 
     /**
+     * Process Google OAuth2 user information and return just the User object
+     */
+    public User processGoogleUserOnly(Map<String, Object> googleUserInfo) {
+        // Extract user information from Google
+        String googleId = (String) googleUserInfo.get("sub");
+        String email = (String) googleUserInfo.get("email");
+        String firstName = (String) googleUserInfo.get("given_name");
+        String lastName = (String) googleUserInfo.get("family_name");
+        String picture = (String) googleUserInfo.get("picture");
+        Boolean emailVerified = (Boolean) googleUserInfo.get("email_verified");
+        
+        // Fallback for name if given_name/family_name are not available
+        if (firstName == null && googleUserInfo.get("name") != null) {
+            String fullName = (String) googleUserInfo.get("name");
+            String[] nameParts = fullName.split(" ", 2);
+            firstName = nameParts[0];
+            if (nameParts.length > 1) {
+                lastName = nameParts[1];
+            }
+        }
+
+        log.info("Processing Google OAuth2 user: {} ({})", email, googleId);
+
+        // Find existing user or create new one
+        return findOrCreateGoogleUser(googleId, email, firstName, lastName, picture, emailVerified);
+    }
+
+    /**
      * Response DTO for Google authentication
      */
     public static class GoogleAuthResponse {

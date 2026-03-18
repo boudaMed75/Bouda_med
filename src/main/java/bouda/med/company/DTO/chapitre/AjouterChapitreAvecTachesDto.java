@@ -15,6 +15,9 @@ import lombok.NoArgsConstructor;
 public class AjouterChapitreAvecTachesDto {
     private String name;
     private String description;
-    private String sousModuleId;
+    private String chapitreContent;
+    private int order;
+    private String sous_mo;
+    private bouda.med.company.models.enums.StepType stepType;
     private List<AjouterTacheDto> taches;
 }

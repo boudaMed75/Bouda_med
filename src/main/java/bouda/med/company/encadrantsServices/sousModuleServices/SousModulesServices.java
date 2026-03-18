@@ -32,24 +32,20 @@ public class SousModulesServices {
     private final SecurityUtils securityUtils;
     private final ProjectAccessChecker accessChecker;
 
-   public List<SousModuleEncadrantsResDto> getSousModuleByModuleId(String moduleId) { // Correction du nom de méthode
+    public List<SousModuleEncadrantsResDto> getSousModuleByModuleId(String moduleId) { // Correction du nom de méthode
         Modules module = moduleDao.findById(moduleId)
                 .orElseThrow(() -> new EntityNotFoundException("Aucun module trouvé avec cet id: " + moduleId));
 
-
-        if(!module.getEncadrant().getId().equals(securityUtils.getCurrentUserId().get())) {
+        if (!module.getEncadrant().getId().equals(securityUtils.getCurrentUserId().get())) {
             throw new UnauthorizedOperationException("Vous n'avez pas accès à cette ressource");
         }
 
         List<SousModules> sousModules = sousModuleDao.findByModuleId(moduleId);
-        
+
         return sousModules.stream()
                 .map(this::convertToEncadrantDto)
                 .collect(Collectors.toList());
     }
-
-
-    
 
     // Méthodes ajoutées avec vérification d'accès
     public SousModulesResponseDto createSousModule(SousModulesRequestDto request) {
@@ -111,30 +107,28 @@ public class SousModulesServices {
     public void deleteSousModule(String id) {
         // Vérifier l'accès avant suppression
         accessChecker.verifyAccessToEntity(id, SousModules.class);
-        
+
         SousModules sousModule = sousModuleDao.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
-        
+
         sousModuleDao.delete(sousModule);
     }
 
     public SousModulesResponseDto getSousModuleById(String id) {
         // Vérifier l'accès avant récupération
-        accessChecker.verifyAccessToEntity(id, SousModules.class);
-        
+        // accessChecker.verifyAccessToEntity(id, SousModules.class);
+
         SousModules sousModule = sousModuleDao.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
-        
+
         return convertToResponseDto(sousModule);
     }
 
-
     public List<SousModulesResponseDto> getSousModuleByIdGestion(String id) {
         // Vérifier l'accès avant récupération
-        accessChecker.verifyAccessToEntity(id, Modules.class);
-        
-        List<SousModules> sousModules = sousModuleDao.findByModuleId(id);
+        // accessChecker.verifyAccessToEntity(id, Modules.class);
 
+        List<SousModules> sousModules = sousModuleDao.findByModuleId(id);
 
         return sousModules.stream().map(this::convertToResponseDto).collect(Collectors.toList());
     }
@@ -168,20 +162,18 @@ public class SousModulesServices {
     }
 
     private ChapitreResDto mapToDto(Chapitre chapitre) {
-        List<TachesResDto> tachesDtos = chapitre.getTaches() != null ? 
-                chapitre.getTaches().stream()
-                        .sorted(Comparator.comparingInt(Taches::getTacheOrder))
-                        .map(this::mapTacheToDto)
-                        .collect(Collectors.toList()) : 
-                List.of();
+        List<TachesResDto> tachesDtos = chapitre.getTaches() != null ? chapitre.getTaches().stream()
+                .sorted(Comparator.comparingInt(Taches::getTacheOrder))
+                .map(this::mapTacheToDto)
+                .collect(Collectors.toList()) : List.of();
 
         return ChapitreResDto.builder()
                 .id(chapitre.getId())
                 .name(chapitre.getName())
                 .description(chapitre.getDescription())
                 .taches(tachesDtos)
-                .sousModuleId(chapitre.getSousModules() != null ? 
-                        chapitre.getSousModules().getId() : null)
+                .order(chapitre.getOrder())
+                .sousModuleId(chapitre.getSousModules() != null ? chapitre.getSousModules().getId() : null)
                 .build();
     }
 

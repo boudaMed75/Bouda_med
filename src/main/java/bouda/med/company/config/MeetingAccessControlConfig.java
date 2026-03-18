@@ -27,10 +27,11 @@ public class MeetingAccessControlConfig {
     /**
      * Nombre d'heures avant une réunion pendant lesquelles l'accès est restreint
      */
-    private int restrictionHours = 100;
+    private int restrictionHours = 48;
 
     /**
-     * Nombre d'heures après une réunion pendant lesquelles les routes de réunion restent accessibles
+     * Nombre d'heures après une réunion pendant lesquelles les routes de réunion
+     * restent accessibles
      */
     private int postMeetingAccessHours = 1;
 
@@ -38,41 +39,38 @@ public class MeetingAccessControlConfig {
      * Routes autorisées pendant les périodes de réunion
      */
     private List<String> allowedMeetingRoutes = Arrays.asList(
-        "/api/v1/user/renion-platform",
-        "/api/v1/user/meeting-platform",
-        "/api/v1/auth",
-        "/api/v1/logout",
-        "/api/v1/refresh-token",
-        "/api/v1/user/profile",
-        "/api/v1/websocket",
-        "/ws"
-    );
+            "/api/v1/user/renion-platform",
+            "/api/v1/user/meeting-platform",
+            "/api/v1/auth",
+            "/api/v1/logout",
+            "/api/v1/refresh-token",
+            "/api/v1/user/profile",
+            "/api/v1/websocket",
+            "/ws");
 
     /**
      * Routes exclues du contrôle d'accès (toujours accessibles)
      */
     private List<String> excludedRoutes = Arrays.asList(
-        "/api/v1/auth",
-        "/api/v1/admin",
-        "/api/v1/public",
-        "/api/v1/debug",  // Debug endpoints for testing
-        "/actuator",
-        "/swagger-ui",
-        "/v3/api-docs",
-        "/error"
-    );
+            "/api/v1/auth",
+            "/api/v1/admin",
+            "/api/v1/public",
+            "/api/v1/debug", // Debug endpoints for testing
+            "/actuator",
+            "/swagger-ui",
+            "/v3/api-docs",
+            "/error");
 
     /**
      * Routes autorisées pendant l'approche d'une réunion (48h avant)
      */
     private List<String> approachingMeetingAllowedRoutes = Arrays.asList(
-        "/api/v1/auth",
-        "/api/v1/user/profile",
-        "/api/v1/logout",
-        "/api/v1/user/renion-platform",
-        "/api/v1/user/meeting-platform",
-        "/api/v1/user/renion-platform/restrictions-info"
-    );
+            "/api/v1/auth",
+            "/api/v1/user/profile",
+            "/api/v1/logout",
+            "/api/v1/user/renion-platform",
+            "/api/v1/user/meeting-platform",
+            "/api/v1/user/renion-platform/restrictions-info");
 
     /**
      * Messages personnalisés pour différentes situations

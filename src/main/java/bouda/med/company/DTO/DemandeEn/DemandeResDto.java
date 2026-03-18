@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 
 import bouda.med.company.DTO.ResultatRenion.ResultatRenionResDto;
@@ -19,9 +19,9 @@ public class DemandeResDto {
     private String id;
     private String titre;
     private String description;
-    private Date dateDemande;
+    private LocalDate dateDemande;
     private Boolean acceptation;
-    private Date dateAcceptation;
+    private LocalDate dateAcceptation;
     private String renionId;
     private String moduleId;
     private List<String> resultatIds;

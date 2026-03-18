@@ -13,7 +13,10 @@ import bouda.med.company.models.audit.AuditableEntity;
 import bouda.med.company.models.listeners.EncryptionEntityListener;
 import bouda.med.company.user.User;
 
+import lombok.EqualsAndHashCode;
+
 @Data
+@EqualsAndHashCode(callSuper = false)
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
@@ -21,48 +24,48 @@ import bouda.med.company.user.User;
 @EntityListeners(EncryptionEntityListener.class)
 @Table(name = "certificate_requests")
 public class CertificateRequest extends AuditableEntity {
-    
+
     @Id
     private String id;
-    
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "module_id")
     private Modules module;
-    
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "encadrant_id")
     private User encadrant;
-    
+
     @EncryptedField
     private Date requestedAt;
-    
+
     @EncryptedField
     private String reason;
-    
+
     @EncryptedField
     private Date desiredExpiration;
-    
+
     @Enumerated(EnumType.STRING)
     @EncryptedField
     private CertificatePermission requestedPermission;
-    
+
     @Enumerated(EnumType.STRING)
     @EncryptedField
     private RequestStatus status;
-    
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "reviewed_by")
     private User reviewedBy;
-    
+
     @EncryptedField
     private Date reviewedAt;
-    
+
     @EncryptedField
     private String reviewComments;
-    
+
     @OneToOne(mappedBy = "certificateRequest", cascade = CascadeType.ALL)
     private ModuleCertificate certificate;
-    
+
     @PrePersist
     public void prePersist() {
         this.id = UUID.randomUUID().toString();

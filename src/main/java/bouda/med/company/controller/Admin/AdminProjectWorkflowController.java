@@ -1,21 +1,23 @@
 package bouda.med.company.controller.Admin;
 
+import bouda.med.company.DTO.workflow.request.*;
+import bouda.med.company.DTO.workflow.response.*;
 import bouda.med.company.services.workflow.ProjectLaunchWorkflowService;
 import bouda.med.company.services.workflow.InMemoryWorkflowService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-
 
 /**
- * Admin Controller for Real Project Workflow Management
- * Handles the complete project launch workflow with in-memory storage and final persistence
+ * Admin Controller for Project Workflow Management
+ * Handles the complete project launch workflow with in-memory storage and final
+ * persistence
  */
 @RestController
 @RequestMapping("/api/v1/admin/project-workflow")
@@ -27,37 +29,37 @@ public class AdminProjectWorkflowController {
     private final ProjectLaunchWorkflowService workflowService;
     private final InMemoryWorkflowService inMemoryWorkflowService;
 
-
+    /**
+     * Get meeting summary information (final)
+     * GET /api/v1/admin/project-workflow/infos/{id}
+     */
     @GetMapping("/infos/{id}")
-    public ResponseEntity<Map<String, Object>>  getRenionsInfosFinal(@PathVariable String id) {
-       Map<String, Object> renionInfos = workflowService.getRnionSumary(id);
-
-       return ResponseEntity.ok(renionInfos);
+    public ResponseEntity<Map<String, Object>> getMeetingSummary(@PathVariable String id) {
+        log.info("Admin requesting meeting summary for: {}", id);
+        Map<String, Object> meetingInfo = workflowService.getMeetingSummary(id);
+        return ResponseEntity.ok(meetingInfo);
     }
 
+    /**
+     * Get meeting information
+     * GET /api/v1/admin/project-workflow/{id}
+     */
     @GetMapping("/{id}")
-    public ResponseEntity<Map<String, Object>>  getRenionsInfos(@PathVariable String id) {
-       Map<String, Object> renionInfos = workflowService.getRenionInformation(id);
-
-       return ResponseEntity.ok(renionInfos);
+    public ResponseEntity<Map<String, Object>> getMeetingInformation(@PathVariable String id) {
+        log.info("Admin requesting meeting information for: {}", id);
+        Map<String, Object> meetingInfo = workflowService.getMeetingInformation(id);
+        return ResponseEntity.ok(meetingInfo);
     }
-    
 
     /**
      * Step 1: Initialize workflow session and store project data in memory
      * POST /api/v1/admin/project-workflow/initialize
      */
     @PostMapping("/initialize")
-    public ResponseEntity<Map<String, Object>> initializeWorkflow(@RequestBody Map<String, Object> projectData) {
-        log.info("Admin initializing new workflow session: {}", projectData.get("name"));
-        
-        Map<String, Object> result = inMemoryWorkflowService.initializeProjectWorkflow(projectData);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+    public ResponseEntity<WorkflowResponse> initializeWorkflow(@Valid @RequestBody ProjectDataRequest request) {
+        log.info("Admin initializing new workflow session: {}", request.getName());
+        WorkflowResponse response = inMemoryWorkflowService.initializeProjectWorkflow(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     /**
@@ -65,19 +67,12 @@ public class AdminProjectWorkflowController {
      * POST /api/v1/admin/project-workflow/{sessionId}/add-modules
      */
     @PostMapping("/{sessionId}/add-modules")
-    public ResponseEntity<Map<String, Object>> addModulesToWorkflow(
+    public ResponseEntity<WorkflowResponse> addModulesToWorkflow(
             @PathVariable String sessionId,
-            @RequestBody Map<String, Object> moduleData) {
-        
+            @Valid @RequestBody ModuleDataRequest request) {
         log.info("Admin adding modules to workflow session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.addModulesToSession(sessionId, moduleData);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        WorkflowResponse response = inMemoryWorkflowService.addModulesToSession(sessionId, request);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -85,19 +80,12 @@ public class AdminProjectWorkflowController {
      * POST /api/v1/admin/project-workflow/{sessionId}/assign-supervisors
      */
     @PostMapping("/{sessionId}/assign-supervisors")
-    public ResponseEntity<Map<String, Object>> addSupervisorAssignments(
+    public ResponseEntity<WorkflowResponse> addSupervisorAssignments(
             @PathVariable String sessionId,
-            @RequestBody Map<String, Object> assignmentData) {
-        
+            @Valid @RequestBody SupervisorAssignmentRequest request) {
         log.info("Admin adding supervisor assignments to workflow session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.addSupervisorAssignments(sessionId, assignmentData);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        WorkflowResponse response = inMemoryWorkflowService.addSupervisorAssignments(sessionId, request);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -105,19 +93,12 @@ public class AdminProjectWorkflowController {
      * POST /api/v1/admin/project-workflow/{sessionId}/configure-meetings
      */
     @PostMapping("/{sessionId}/configure-meetings")
-    public ResponseEntity<Map<String, Object>> addMeetingConfiguration(
+    public ResponseEntity<WorkflowResponse> addMeetingConfiguration(
             @PathVariable String sessionId,
-            @RequestBody Map<String, Object> meetingData) {
-        
+            @Valid @RequestBody MeetingConfigurationRequest request) {
         log.info("Admin adding meeting configuration to workflow session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.addMeetingConfiguration(sessionId, meetingData);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        WorkflowResponse response = inMemoryWorkflowService.addMeetingConfiguration(sessionId, request);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -125,19 +106,12 @@ public class AdminProjectWorkflowController {
      * POST /api/v1/admin/project-workflow/{sessionId}/designate-manager
      */
     @PostMapping("/{sessionId}/designate-manager")
-    public ResponseEntity<Map<String, Object>> addManagerDesignation(
+    public ResponseEntity<WorkflowResponse> addManagerDesignation(
             @PathVariable String sessionId,
-            @RequestBody Map<String, Object> managerData) {
-        
+            @Valid @RequestBody ManagerDesignationRequest request) {
         log.info("Admin adding manager designation to workflow session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.addManagerDesignation(sessionId, managerData);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        WorkflowResponse response = inMemoryWorkflowService.addManagerDesignation(sessionId, request);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -145,16 +119,10 @@ public class AdminProjectWorkflowController {
      * POST /api/v1/admin/project-workflow/{sessionId}/finalize
      */
     @PostMapping("/{sessionId}/finalize")
-    public ResponseEntity<Map<String, Object>> finalizeWorkflow(@PathVariable String sessionId) {
+    public ResponseEntity<FinalizationResponse> finalizeWorkflow(@PathVariable String sessionId) {
         log.info("Admin finalizing workflow session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.finalizeWorkflow(sessionId);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        FinalizationResponse response = inMemoryWorkflowService.finalizeWorkflow(sessionId);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -164,14 +132,8 @@ public class AdminProjectWorkflowController {
     @GetMapping("/available-supervisors")
     public ResponseEntity<Map<String, Object>> getAvailableSupervisors() {
         log.info("Admin requesting available supervisors");
-        
         Map<String, Object> result = workflowService.getAvailableSupervisors();
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.ok(result);
     }
 
     /**
@@ -181,14 +143,8 @@ public class AdminProjectWorkflowController {
     @GetMapping("/{projectId}/modules")
     public ResponseEntity<Map<String, Object>> getProjectModules(@PathVariable String projectId) {
         log.info("Admin requesting modules for project: {}", projectId);
-        
         Map<String, Object> result = workflowService.getProjectModules(projectId);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.ok(result);
     }
 
     /**
@@ -196,16 +152,10 @@ public class AdminProjectWorkflowController {
      * GET /api/v1/admin/project-workflow/{sessionId}/status
      */
     @GetMapping("/{sessionId}/status")
-    public ResponseEntity<Map<String, Object>> getSessionStatus(@PathVariable String sessionId) {
+    public ResponseEntity<SessionStatusResponse> getSessionStatus(@PathVariable String sessionId) {
         log.info("Admin requesting status for session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.getSessionStatus(sessionId);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        SessionStatusResponse response = inMemoryWorkflowService.getSessionStatus(sessionId);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -213,16 +163,10 @@ public class AdminProjectWorkflowController {
      * GET /api/v1/admin/project-workflow/{sessionId}/preview
      */
     @GetMapping("/{sessionId}/preview")
-    public ResponseEntity<Map<String, Object>> getSessionPreview(@PathVariable String sessionId) {
+    public ResponseEntity<SessionPreviewResponse> getSessionPreview(@PathVariable String sessionId) {
         log.info("Admin requesting preview for session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.getSessionPreview(sessionId);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        SessionPreviewResponse response = inMemoryWorkflowService.getSessionPreview(sessionId);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -230,16 +174,10 @@ public class AdminProjectWorkflowController {
      * DELETE /api/v1/admin/project-workflow/{sessionId}
      */
     @DeleteMapping("/{sessionId}")
-    public ResponseEntity<Map<String, Object>> deleteSession(@PathVariable String sessionId) {
+    public ResponseEntity<WorkflowResponse> deleteSession(@PathVariable String sessionId) {
         log.info("Admin deleting session: {}", sessionId);
-        
-        Map<String, Object> result = inMemoryWorkflowService.deleteSession(sessionId);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        WorkflowResponse response = inMemoryWorkflowService.deleteSession(sessionId);
+        return ResponseEntity.ok(response);
     }
 
     /**
@@ -247,16 +185,10 @@ public class AdminProjectWorkflowController {
      * GET /api/v1/admin/project-workflow/sessions
      */
     @GetMapping("/sessions")
-    public ResponseEntity<Map<String, Object>> getAllActiveSessions() {
+    public ResponseEntity<ActiveSessionsResponse> getAllActiveSessions() {
         log.info("Admin requesting all active workflow sessions");
-        
-        Map<String, Object> result = inMemoryWorkflowService.getAllActiveSessions();
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        ActiveSessionsResponse response = inMemoryWorkflowService.getAllActiveSessions();
+        return ResponseEntity.ok(response);
     }
 
     // === LEGACY ENDPOINTS (for backward compatibility) ===
@@ -268,13 +200,20 @@ public class AdminProjectWorkflowController {
     @PostMapping("/create-project")
     public ResponseEntity<Map<String, Object>> createProjectDirect(@RequestBody Map<String, Object> projectData) {
         log.info("Admin creating project directly (legacy): {}", projectData.get("name"));
-        
         Map<String, Object> result = workflowService.createProject(projectData);
-        
-        if ((Boolean) result.get("success")) {
-            return ResponseEntity.ok(result);
-        } else {
-            return ResponseEntity.badRequest().body(result);
-        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
+    }
+
+    /**
+     * Check if there is an active or upcoming *unassigned* launch meeting
+     * GET /api/v1/admin/project-workflow/launch-meeting/status
+     * Returns status of any orphan launch meeting that needs a project
+     */
+    @GetMapping("/launch-meeting/status")
+    public ResponseEntity<bouda.med.company.DTO.workflow.response.LaunchMeetingStatusResponse> getLaunchMeetingStatus() {
+        log.info("Admin checking for unassigned launch meeting status");
+        bouda.med.company.DTO.workflow.response.LaunchMeetingStatusResponse response = workflowService
+                .checkLaunchMeetingStatus();
+        return ResponseEntity.ok(response);
     }
 }
