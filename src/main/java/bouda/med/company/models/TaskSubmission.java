@@ -1,6 +1,7 @@
 package bouda.med.company.models;
 
 import bouda.med.company.models.audit.AuditableEntity;
+import bouda.med.company.models.enums.SubmissionType;
 import bouda.med.company.user.User;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
@@ -32,7 +33,7 @@ public class TaskSubmission extends AuditableEntity {
     private String content;
 
     @Enumerated(EnumType.STRING)
-    private bouda.med.company.models.enums.SubmissionType type;
+    private SubmissionType type;
 
     private LocalDateTime submissionDate;
 
