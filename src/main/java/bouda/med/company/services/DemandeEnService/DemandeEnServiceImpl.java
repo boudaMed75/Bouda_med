@@ -1,75 +1,106 @@
 package bouda.med.company.services.DemandeEnService;
 
+import bouda.med.company.DTO.DemandeEn.AjouterDemandeReqDto;
+import bouda.med.company.DTO.DemandeEn.DemandeResDto;
+import bouda.med.company.DTO.DemandeEn.TraiterDemandeReqDto;
+import bouda.med.company.dao.DemandeEnDao;
+import bouda.med.company.dao.ModuleDao;
+import bouda.med.company.models.*;
+import lombok.RequiredArgsConstructor;
+import bouda.med.company.dao.RenionDao;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.util.Date;
 import java.util.List;
-import java.util.Optional;
-
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
-import bouda.med.company.DTO.DemandeEn.AjouterDemandeEnReqDto;
-import bouda.med.company.dao.DemnadeEnDao;
-import bouda.med.company.models.DemandeEn;
-import bouda.med.company.models.Modules;
-import bouda.med.company.models.Renion;
-import lombok.RequiredArgsConstructor;
+import java.util.stream.Collectors;
 
 @Service
+@Transactional
 @RequiredArgsConstructor
-public class DemandeEnServiceImpl implements DemandeEnService{
+public class DemandeEnServiceImpl implements DemandeEnService {
 
-    @Autowired
-    private DemnadeEnDao demnadeEnDao;
+    private final DemandeEnDao Dao;
+    private final ModuleDao modulesDao;
+    private final RenionDao renionDao;
 
-    @Autowired
-    private ModelMapper modelMapper;
+    
 
     @Override
-    public void ajouter(AjouterDemandeEnReqDto req, Modules module) {
-        DemandeEn demandeEn = modelMapper.map(req,DemandeEn.class);
-
-        demandeEn.setId(generateId());
-        demandeEn.setAcceptation(false);
-        demandeEn.setDate_demande(new Date());
-        demandeEn.setDate_acceptation(null);
-        demandeEn.setDemandedModel(module);
-
-        demnadeEnDao.save(demandeEn);
-
-
+    public DemandeResDto createDemande(AjouterDemandeReqDto demandeDto) {
+        Modules module = modulesDao.findById(demandeDto.getModuleId())
+                .orElseThrow(() -> new RuntimeException("Module not found"));
         
+        DemandeEn demande = DemandeEn.builder()
+                .titre(demandeDto.getTitre())
+                .description(demandeDto.getDescription())
+                .date_demande(new Date())
+                .acceptation(false)
+                .demandedModel(module)
+                .build();
+        
+        DemandeEn savedDemande = Dao.save(demande);
+        return mapToDto(savedDemande);
     }
 
     @Override
-    public List<DemandeEn> findByRenion(Renion renion) {
-        return demnadeEnDao.findByDemandeRenion(renion);
+    public DemandeResDto traiterDemande(String id, TraiterDemandeReqDto traitementDto) {
+        DemandeEn demande = Dao.findById(id)
+                .orElseThrow(() -> new RuntimeException("Demande not found"));
+        
+        Renion renion = renionDao.findById(traitementDto.getRenionId())
+                .orElseThrow(() -> new RuntimeException("Renion not found"));
+        
+        demande.setAcceptation(traitementDto.isAcceptation());
+        demande.setDate_acceptation(new Date());
+        demande.setDemandeRenion(renion);
+        
+        DemandeEn updatedDemande = Dao.save(demande);
+        return mapToDto(updatedDemande);
     }
 
     @Override
-    public List<DemandeEn> findByModule(Modules module) {
-        return demnadeEnDao.findByDemandedModel(module);
+    public List<DemandeResDto> getAllDemandes() {
+        return Dao.findAll().stream()
+                .map(this::mapToDto)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public List<DemandeEn> findByStatus(Boolean status) {
-        return demnadeEnDao.findByAcceptation(false);
+    public List<DemandeResDto> getDemandesEnAttente() {
+        return Dao.findByAcceptationIsFalse().stream()
+                .map(this::mapToDto)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public String generateId() {
-        Optional<DemandeEn> lastIteams = demnadeEnDao.findTopByOrderByIdDesc();
-        int newIdNumber = 1; 
-
-        if (lastIteams.isPresent()) {
-            String lastId = lastIteams.get().getId();
-            String numberPart = lastId.substring(2); 
-            newIdNumber = Integer.parseInt(numberPart) + 1; // Incrémente
-        }
-
-        return String.format("DM%03d", newIdNumber); // Formate en "EN00"
+    public List<DemandeResDto> getDemandesByRenion(String renionId) {
+        return Dao.findByDemandeRenionId(renionId).stream()
+                .map(this::mapToDto)
+                .collect(Collectors.toList());
     }
 
-    
-    
+    @Override
+    public DemandeResDto getDemandeById(String id) {
+        return Dao.findById(id)
+                .map(this::mapToDto)
+                .orElseThrow(() -> new RuntimeException("Demande not found"));
+    }
+
+    private DemandeResDto mapToDto(DemandeEn demande) {
+        return DemandeResDto.builder()
+                .id(demande.getId())
+                .titre(demande.getTitre())
+                .description(demande.getDescription())
+                .dateDemande(demande.getDate_demande())
+                .acceptation(demande.getAcceptation())
+                .dateAcceptation(demande.getDate_acceptation())
+                .renionId(demande.getDemandeRenion() != null ? demande.getDemandeRenion().getId() : null)
+                .moduleId(demande.getDemandedModel() != null ? demande.getDemandedModel().getId() : null)
+                .resultatIds(demande.getResultatRenions() != null ?
+                    demande.getResultatRenions().stream()
+                        .map(ResultatRenion::getId)
+                        .collect(Collectors.toList()) : null)
+                .build();
+    }
 }

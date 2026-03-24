@@ -12,5 +12,6 @@ import java.util.Optional;
 @Repository
 public interface SousModuleDao extends JpaRepository<SousModules,String>{
     List<SousModules> findByModule(Modules module);
+    List<SousModules> findByModuleId(String id);
     Optional<SousModules> findTopByOrderByIdDesc();
 }

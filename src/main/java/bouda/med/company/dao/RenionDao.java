@@ -15,5 +15,8 @@ public interface RenionDao extends JpaRepository<Renion,String>{
     Optional<Renion> findTopByOrderByIdDesc();
 
     List<Renion> findByProjetRenion(Projet projetRenion);
+
+    List<Renion> findByProjetRenionProjectID(String projectID);
+    
     
 }

@@ -1,5 +1,7 @@
 package bouda.med.company.token;
 
+import java.util.Date;
+
 import bouda.med.company.user.User;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -40,4 +42,7 @@ public class Token {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id")
     public User user;
+
+
+    private Date expirationDate;
 }

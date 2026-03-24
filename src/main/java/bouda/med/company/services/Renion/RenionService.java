@@ -1,16 +1,14 @@
 package bouda.med.company.services.Renion;
 
+import bouda.med.company.DTO.Renion.AjouterRenionReqDto;
+import bouda.med.company.DTO.Renion.RenionResDto;
 import java.util.List;
 
-import bouda.med.company.DTO.Renion.AjouterRenionReqDto;
-import bouda.med.company.models.Projet;
-import bouda.med.company.models.Renion;
-
 public interface RenionService {
-    void ajouter(AjouterRenionReqDto req,Projet projet);
-    Renion findById(String id);
-    List<Renion> findByProjet(Projet projet);
-    
-
-    String generateId();
+    RenionResDto createRenion(AjouterRenionReqDto renionDto);
+    List<RenionResDto> getAllRenions();
+    RenionResDto getRenionById(String id);
+    RenionResDto updateRenion(String id, AjouterRenionReqDto renionDto);
+    void deleteRenion(String id);
+    List<RenionResDto> getRenionsByProjet(String projetId);
 }

@@ -1,24 +1,16 @@
 package bouda.med.company.controller.Admin;
 
-import java.util.List;
+import bouda.med.company.DTO.Renion.AjouterRenionReqDto;
+import bouda.med.company.DTO.Renion.RenionResDto;
+import bouda.med.company.services.Renion.RenionService;
+import lombok.RequiredArgsConstructor;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import bouda.med.company.DTO.Renion.AjouterRenionReqDto;
-import bouda.med.company.models.Renion;
-import bouda.med.company.user.adminService.RenionAdminService;
-import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-
-
-
+import java.util.List;
 @RestController
 @RequestMapping("/api/v1/admin/renion")
 @PreAuthorize("hasRole('ADMIN')")
@@ -27,21 +19,43 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 public class RenionController {
 
-    @Autowired
-    private RenionAdminService renionAdminService;
+    private final RenionService renionService;
 
-
-    @PostMapping("/ajouter")
-    public ResponseEntity<Void> ajouterRenion(@RequestBody AjouterRenionReqDto req) {
-        renionAdminService.ajouterRenion(req);
-        return ResponseEntity.ok().build();
+   
+    @PostMapping
+    public ResponseEntity<RenionResDto> createRenion(@RequestBody AjouterRenionReqDto renionDto) {
+        RenionResDto createdRenion = renionService.createRenion(renionDto);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdRenion);
     }
 
-    @GetMapping("/get-by-project")
-    public List<Renion> getByProject(@RequestParam String id) {
-       return renionAdminService.findRenionByProjet(id);
+    @GetMapping
+    public ResponseEntity<List<RenionResDto>> getAllRenions() {
+        List<RenionResDto> renions = renionService.getAllRenions();
+        return ResponseEntity.ok(renions);
     }
-    
-    
-    
+
+    @GetMapping("/{id}")
+    public ResponseEntity<RenionResDto> getRenionById(@PathVariable String id) {
+        return ResponseEntity.ok(renionService.getRenionById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<RenionResDto> updateRenion(
+            @PathVariable String id,
+            @RequestBody AjouterRenionReqDto renionDto) {
+        RenionResDto updatedRenion = renionService.updateRenion(id, renionDto);
+        return ResponseEntity.ok(updatedRenion);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteRenion(@PathVariable String id) {
+        renionService.deleteRenion(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/by-projet/{projetId}")
+    public ResponseEntity<List<RenionResDto>> getRenionsByProjetId(@PathVariable String projetId) {
+        List<RenionResDto> renions = renionService.getRenionsByProjet(projetId);
+        return ResponseEntity.ok(renions);
+    }
 }

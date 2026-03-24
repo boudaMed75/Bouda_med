@@ -15,5 +15,8 @@ public interface ResolutionDao extends JpaRepository<Resolution,String>{
     Optional<Resolution> findTopByOrderByIdDesc();
 
     List<Resolution> findByObjectif(Objectif objectif);
+
+
+    List<Resolution> findByObjectifId(String objectifId);
     
 }

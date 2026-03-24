@@ -2,14 +2,18 @@ package bouda.med.company.models;
 
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 
+import bouda.med.company.exception.InvalidDataException;
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,42 +24,63 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 @Entity
-
 public class DemandeEn {
 
     @Id
     private String id;
 
-    private String titre ;
+    private String titre;
 
-    private String description ; 
+    private String description; 
 
-    private Date date_demande ; 
+    private Date date_demande; 
 
-    private boolean acceptation ;
+    @Column(name = "acceptation", nullable = true)
+    private Boolean acceptation;
 
-    private Date date_acceptation ;
+    private Date date_acceptation;
+    
+    // Ajout du type de demande
+    private TypeDemande typeDemande;
 
-    // Renion
-
+    // Réunion
     @ManyToOne
     @JoinColumn(name = "renion_id")
-    private Renion demandeRenion ;
+    private Renion demandeRenion;
 
     // MODULE
     @ManyToOne
     @JoinColumn(name = "module_id")
     private Modules demandedModel;
 
-
     // RESULT
+    @OneToMany(mappedBy = "resDemande", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<ResultatRenion> resultatRenions;
 
-    @OneToMany(mappedBy = "resDemande",fetch = FetchType.LAZY,cascade = CascadeType.ALL)
-    private List<ResultatRenion> resultatRenions ;
+   public void generateId() {
+        
+        
+        if (demandeRenion != null && demandeRenion.getDate() != null) {
+            Date dateReunion = demandeRenion.getDate();
+            Date maintenant = new Date();
+            
+            
+            long differenceMs = dateReunion.getTime() - maintenant.getTime();
+            long differenceJours = differenceMs / (1000 * 60 * 60 * 24);
+            
+            if (differenceJours < 2) {
+                throw new InvalidDataException("La demande doit être ajoutée au moins 2 jours avant la réunion. "
+                    + "Date de réunion: " + dateReunion + ", Date actuelle: " + maintenant);
+            }
+        }
 
-    
+        this.id = UUID.randomUUID().toString();
+    }
 
-    
 
-    
+    // Enum pour les types de demande
+    public enum TypeDemande {
+        URGENT,
+        NORMAL
+    }
 }

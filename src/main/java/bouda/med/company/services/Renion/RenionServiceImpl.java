@@ -1,68 +1,103 @@
 package bouda.med.company.services.Renion;
 
-import java.util.List;
-import java.util.Optional;
-
-import org.modelmapper.ModelMapper;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Service;
-
 import bouda.med.company.DTO.Renion.AjouterRenionReqDto;
+import bouda.med.company.DTO.Renion.RenionResDto;
+import bouda.med.company.dao.ProjetDao;
 import bouda.med.company.dao.RenionDao;
-import bouda.med.company.exception.EntityNotFoundException;
-import bouda.med.company.models.Modules;
 import bouda.med.company.models.Projet;
 import bouda.med.company.models.Renion;
 import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
+import org.springframework.data.domain.Sort;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
-
+@Transactional
+@AllArgsConstructor
 public class RenionServiceImpl implements RenionService {
 
-    @Autowired
-    private RenionDao renionDao ;
+    private final RenionDao renionRepository;
+    private final ProjetDao projetRepository;
 
-    @Autowired
-    private ModelMapper modelMapper;
-
+    
     @Override
-    public void ajouter(AjouterRenionReqDto req, Projet projet) {
-
-        Renion renion = modelMapper.map(req,Renion.class);
-
-        renion.setId(generateId());
-        renion.setProjetRenion(projet);
-
-        renionDao.save(renion);
+    public RenionResDto createRenion(AjouterRenionReqDto renionDto) {
+        Projet projet = projetRepository.findById(renionDto.getProjet())
+                .orElseThrow(() -> new RuntimeException("Projet not found"));
         
+        Renion renion = Renion.builder()
+                .date(renionDto.getDate())
+                .titre(renionDto.getTitre())
+                .type(renionDto.getType())
+                .dateHeure(renionDto.getHeure())
+                .lieu(renionDto.getLieu())
+                .projetRenion(projet)
+                .build();
+        
+        Renion savedRenion = renionRepository.save(renion);
+        return mapToDto(savedRenion);
     }
 
     @Override
-    public Renion findById(String id) {
-        return renionDao.findById(id).orElseThrow(()->new EntityNotFoundException("Renion non yrouver"));
+    public List<RenionResDto> getAllRenions() {
+        return renionRepository.findAll(Sort.by(Sort.Direction.ASC, "date")).stream()
+                .map(this::mapToDto)
+                .collect(Collectors.toList());
     }
 
     @Override
-    public List<Renion> findByProjet(Projet projet) {
-        return renionDao.findByProjetRenion(projet);
+    public RenionResDto getRenionById(String id) {
+        return renionRepository.findById(id)
+                .map(this::mapToDto)
+                .orElseThrow(() -> new RuntimeException("Renion not found"));
     }
 
     @Override
-    public String generateId() {
-        Optional<Renion> lastIteams = renionDao.findTopByOrderByIdDesc();
-        int newIdNumber = 1; 
-
-        if (lastIteams.isPresent()) {
-            String lastId = lastIteams.get().getId();
-            String numberPart = lastId.substring(2); 
-            newIdNumber = Integer.parseInt(numberPart) + 1; // Incrémente
-        }
-
-        return String.format("RE%02d", newIdNumber); // Formate en "EN00"
+    public RenionResDto updateRenion(String id, AjouterRenionReqDto renionDto) {
+        Renion renion = renionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Renion not found"));
+        
+        Projet projet = projetRepository.findById(renionDto.getProjet())
+                .orElseThrow(() -> new RuntimeException("Projet not found"));
+        
+        renion.setDate(renionDto.getDate());
+        renion.setTitre(renionDto.getTitre());
+        renion.setType(renionDto.getType());
+        renion.setDateHeure(renionDto.getHeure());
+        renion.setLieu(renionDto.getLieu());
+        renion.setProjetRenion(projet);
+        
+        Renion updatedRenion = renionRepository.save(renion);
+        return mapToDto(updatedRenion);
     }
-    
-    
+
+    @Override
+    public void deleteRenion(String id) {
+        Renion renion = renionRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Renion not found"));
+        renionRepository.delete(renion);
+    }
+
+    @Override
+    public List<RenionResDto> getRenionsByProjet(String projetId) {
+        return renionRepository.findByProjetRenionProjectID(projetId).stream()
+                .map(this::mapToDto)
+                .collect(Collectors.toList());
+    }
+
+    private RenionResDto mapToDto(Renion renion) {
+        return RenionResDto.builder()
+                .id(renion.getId())
+                .date(renion.getDate())
+                .titre(renion.getTitre())
+                .type(renion.getType())
+                .heure(renion.getDateHeure())
+                .lieu(renion.getLieu())
+                .projetId(renion.getProjetRenion() != null ? renion.getProjetRenion().getProjectID() : null)
+                .build();
+    }
 }

@@ -25,5 +25,6 @@ public interface ModuleAdmin {
 
     public String generateModuleId();
 
+    List<ModuleResSimple> getAllModules();
     
 }

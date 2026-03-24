@@ -1,7 +1,10 @@
 package bouda.med.company.DTO.auth;
 
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import bouda.med.company.DTO.chefProjet.ChefProjetResDto;
 import bouda.med.company.user.Role;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -14,6 +17,7 @@ import lombok.NoArgsConstructor;
 @Builder
 
 public class AuthRes {
+
     private String nom ;
     private String prenom ;
     private String email ;
@@ -22,4 +26,10 @@ public class AuthRes {
     private String accessToken;
     @JsonProperty("refresh_token")
     private String refreshToken;
+
+
+    private List<ChefProjetResDto> projectsAssocies;
+
+
+
 }

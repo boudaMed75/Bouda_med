@@ -153,5 +153,9 @@ public class JwtService {
     return Keys.hmacShaKeyFor(keyBytes);
   }
 
+   public long getRefreshExpirationInSeconds() {
+        return refreshExpiration / 1000;
+    }
+
     
 }

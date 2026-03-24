@@ -7,43 +7,55 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import bouda.med.company.exception.EntityAlreadyExistsException;
-import bouda.med.company.exception.EntityNotFoundException;
-import bouda.med.company.exception.InternalServerError;
+import bouda.med.company.exception.*;
+import bouda.med.company.exception.SecurityException;
 import bouda.med.company.shared.ErrorMessage;
 
 @RestControllerAdvice
 public class AppExceptionHandler {
 
     @ExceptionHandler(value = {EntityNotFoundException.class})
-
-    public ResponseEntity<Object> entityNotFoundException(EntityNotFoundException exception){
-        ErrorMessage errorMessage = ErrorMessage.builder()
-                .message(exception.getMessage())
-                .timestamp(new Date())
-                .code(404)
-                .build();
-        return new ResponseEntity<>(errorMessage, HttpStatus.NOT_FOUND);
+    public ResponseEntity<ErrorMessage> entityNotFoundException(EntityNotFoundException exception) {
+        return buildErrorResponse(exception.getMessage(), HttpStatus.NOT_FOUND, 404);
     }
+
+     @ExceptionHandler(value = {UnauthorizedOperationException.class})
+    public ResponseEntity<ErrorMessage> unauthorizedOperationException(UnauthorizedOperationException exception) {
+        return buildErrorResponse(exception.getMessage(), HttpStatus.UNAVAILABLE_FOR_LEGAL_REASONS, 401);
+    }
+
 
     @ExceptionHandler(value = {EntityAlreadyExistsException.class})
-    public ResponseEntity<Object> entityAlreadyExistsException(EntityAlreadyExistsException ex) {
-        ErrorMessage errorMessage = ErrorMessage.builder()
-                .message(ex.getMessage())
-                .timestamp(new Date())
-                .code(409)
-                .build();
-        return new ResponseEntity<>(errorMessage, HttpStatus.CONFLICT);
+    public ResponseEntity<ErrorMessage> entityAlreadyExistsException(EntityAlreadyExistsException ex) {
+        return buildErrorResponse(ex.getMessage(), HttpStatus.CONFLICT, 409);
     }
 
-    @ExceptionHandler(value = {InternalServerError.class})
-    public ResponseEntity<Object> internalServerError(InternalServerError ex){
-        ErrorMessage errorMessage = ErrorMessage.builder()
-                    .message(ex.getMessage())
-                    .timestamp(new Date())
-                    .code(500)
-                    .build();
-        return new ResponseEntity<>(errorMessage,HttpStatus.INTERNAL_SERVER_ERROR);
+    @ExceptionHandler(value = {TechnicalException.class, InternalServerError.class})
+    public ResponseEntity<ErrorMessage> technicalException(RuntimeException ex) {
+        return buildErrorResponse(ex.getMessage(), HttpStatus.INTERNAL_SERVER_ERROR, 500);
     }
-    
+
+    @ExceptionHandler(value = {ValidationException.class})
+    public ResponseEntity<ErrorMessage> validationException(ValidationException ex) {
+        return buildErrorResponse(ex.getMessage(), HttpStatus.BAD_REQUEST, 400);
+    }
+
+    @ExceptionHandler(value = {SecurityException.class, AccessDeniedException.class})
+    public ResponseEntity<ErrorMessage> securityException(SecurityException ex) {
+        return buildErrorResponse(ex.getMessage(), HttpStatus.FORBIDDEN, 403);
+    }
+
+    @ExceptionHandler(value = {AuthenticationFailedException.class})
+    public ResponseEntity<ErrorMessage> authenticationFailedException(AuthenticationFailedException ex) {
+        return buildErrorResponse(ex.getMessage(), HttpStatus.UNAUTHORIZED, 401);
+    }
+
+    private ResponseEntity<ErrorMessage> buildErrorResponse(String message, HttpStatus status, int code) {
+        ErrorMessage errorMessage = ErrorMessage.builder()
+                .message(message)
+                .timestamp(new Date())
+                .code(code)
+                .build();
+        return new ResponseEntity<>(errorMessage, status);
+    }
 }

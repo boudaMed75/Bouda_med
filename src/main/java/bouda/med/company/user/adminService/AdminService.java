@@ -54,10 +54,10 @@ public interface AdminService {
     public List<SousModules> getSousModuleByModule(String id);
     
 
-    // CHAPITRE
-    public void ajouter_chapitre(AjouterChapitreDto req);
-    public ChapitreResSimpleDto getChapitreById(String id);
-    public List<Chapitre> getChapitreBySousModule(String id);
+    // // CHAPITRE
+    // public void ajouter_chapitre(AjouterChapitreDto req);
+    // public ChapitreResSimpleDto getChapitreById(String id);
+    // public List<Chapitre> getChapitreBySousModule(String id);
 
     // Tache
     public void ajouter_tache(AjouterTacheDto req);
@@ -67,6 +67,6 @@ public interface AdminService {
 
     // PROJET
     public List<ProjectResDto> getAllProject();
-    public Projet getProjetById(String id);
+    public ProjectResDto getProjetById(String id);
     public List<ProjectResDto> getProjectByYears(int years);
 }

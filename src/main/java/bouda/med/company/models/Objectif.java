@@ -1,6 +1,7 @@
 package bouda.med.company.models;
 
 import java.util.List;
+import java.util.UUID;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -11,6 +12,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.PrePersist;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,6 +35,8 @@ public class Objectif {
 
     private String description ;
 
+    
+
 
     @ManyToOne
     @JoinColumn(name = "renion_id")
@@ -42,6 +46,11 @@ public class Objectif {
     // RESOLUTION
     @OneToMany(mappedBy = "objectif",cascade = CascadeType.ALL)
     private List<Resolution> resolutions;
+
+    @PrePersist
+    public void generateId() {
+        this.id = UUID.randomUUID().toString();
+    }
 
     
 
