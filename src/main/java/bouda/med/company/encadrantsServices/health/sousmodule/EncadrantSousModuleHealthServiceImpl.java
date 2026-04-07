@@ -12,11 +12,11 @@ import org.springframework.transaction.annotation.Transactional;
 import bouda.med.company.exception.AccessDeniedException;
 import bouda.med.company.exceptions.ResourceNotFoundException;
 import bouda.med.company.dao.ChapitreDao;
-import bouda.med.company.dao.SousModulesDao;
+import bouda.med.company.dao.ModulesDao;
 import bouda.med.company.encadrantsServices.health.sousmodule.dto.PeriodHealthDto;
 import bouda.med.company.encadrantsServices.health.sousmodule.dto.SousModuleHealthDto;
 import bouda.med.company.models.Chapitre;
-import bouda.med.company.models.SousModules;
+import bouda.med.company.models.Modules;
 import bouda.med.company.security.SecurityUtils;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
@@ -27,9 +27,8 @@ import org.slf4j.LoggerFactory;
 public class EncadrantSousModuleHealthServiceImpl implements EncadrantSousModuleHealthService {
 
     private static final Logger log = LoggerFactory.getLogger(EncadrantSousModuleHealthServiceImpl.class);
-    private final SousModulesDao sousModulesDao;
+    private final ModulesDao modulesDao;
     private final ChapitreDao chapitreDao;
-
     private final SecurityUtils securityUtils;
 
     @Override
@@ -37,14 +36,20 @@ public class EncadrantSousModuleHealthServiceImpl implements EncadrantSousModule
     public List<SousModuleHealthDto> getSousModuleHealthByProject(String projectId) {
         String currentUserId = securityUtils.getCurrentUserIdOrThrow();
 
-        // 1. Fetch SousModules belonging to the project and filter by the current
-        // encadrant
-        List<SousModules> projectSousModules = sousModulesDao.findByProjectIdWithModule(projectId);
+        // Fetch sub-modules (child modules) belonging to the project
+        List<Modules> projectSousModules = modulesDao.findByProjetProjectID(projectId)
+                .stream()
+                .filter(m -> Boolean.TRUE.equals(m.getIs_sub_module()))
+                .collect(Collectors.toList());
 
-        List<SousModules> encadrantSousModules = projectSousModules.stream()
+        List<Modules> encadrantSousModules = projectSousModules.stream()
                 .filter(sm -> {
-                    if (sm.getModule() != null && sm.getModule().getEncadrant() != null) {
-                        return sm.getModule().getEncadrant().getId().equals(currentUserId);
+                    if (sm.getParentModule() != null && sm.getParentModule().getEncadrant() != null) {
+                        return sm.getParentModule().getEncadrant().getId().equals(currentUserId);
+                    }
+                    // Also check encadrant directly on the sub-module
+                    if (sm.getEncadrant() != null) {
+                        return sm.getEncadrant().getId().equals(currentUserId);
                     }
                     return false;
                 })
@@ -52,7 +57,7 @@ public class EncadrantSousModuleHealthServiceImpl implements EncadrantSousModule
 
         List<SousModuleHealthDto> healthReport = new ArrayList<>();
 
-        for (SousModules sm : encadrantSousModules) {
+        for (Modules sm : encadrantSousModules) {
             if (sm.getStart_date() == null) {
                 log.warn("SousModule {} ({}) a une date de début nulle. Ignoré.", sm.getName(), sm.getId());
                 continue;
@@ -65,7 +70,7 @@ public class EncadrantSousModuleHealthServiceImpl implements EncadrantSousModule
                     : LocalDateTime.now().plusYears(1); // Fallback si pas de date de fin
 
             // List of Chapters for this Sous-Module
-            List<Chapitre> chapitres = chapitreDao.findBySousModulesId(sm.getId());
+            List<Chapitre> chapitres = chapitreDao.findByModuleId(sm.getId());
 
             List<PeriodHealthDto> periods = generatePeriods(startDateTime, endDateTime, chapitres);
 
@@ -110,13 +115,18 @@ public class EncadrantSousModuleHealthServiceImpl implements EncadrantSousModule
     public SousModuleHealthDto getSousModuleHealthById(String sousModuleId) {
         String currentUserId = securityUtils.getCurrentUserIdOrThrow();
 
-        SousModules sm = sousModulesDao.findById(sousModuleId)
-                .orElseThrow(() -> new ResourceNotFoundException("Sous-module", sousModuleId,
-                        "Sous-module non trouvé avec l'id: " + sousModuleId));
+        Modules sm = modulesDao.findById(sousModuleId)
+                .orElseThrow(() -> new ResourceNotFoundException("Module", sousModuleId,
+                        "Module non trouvé avec l'id: " + sousModuleId));
 
-        if (sm.getModule() == null || sm.getModule().getEncadrant() == null ||
-                !sm.getModule().getEncadrant().getId().equals(currentUserId)) {
-            throw new AccessDeniedException("Vous n'avez pas l'autorisation d'accéder à ce sous-module.");
+        if (sm.getEncadrant() == null || !sm.getEncadrant().getId().equals(currentUserId)) {
+            // Also check via parent
+            boolean hasAccess = sm.getParentModule() != null &&
+                    sm.getParentModule().getEncadrant() != null &&
+                    sm.getParentModule().getEncadrant().getId().equals(currentUserId);
+            if (!hasAccess) {
+                throw new AccessDeniedException("Vous n'avez pas l'autorisation d'accéder à ce module.");
+            }
         }
 
         if (sm.getStart_date() == null) {
@@ -132,7 +142,7 @@ public class EncadrantSousModuleHealthServiceImpl implements EncadrantSousModule
                 : LocalDateTime.now().plusYears(1); // Fallback si pas de date de fin
 
         // List of Chapters for this Sous-Module
-        List<Chapitre> chapitres = chapitreDao.findBySousModulesId(sm.getId());
+        List<Chapitre> chapitres = chapitreDao.findByModuleId(sm.getId());
 
         List<PeriodHealthDto> periods = generatePeriods(startDateTime, endDateTime, chapitres);
 

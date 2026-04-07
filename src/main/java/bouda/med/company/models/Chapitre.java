@@ -36,9 +36,9 @@ import lombok.ToString;
 @Builder
 @Entity
 @EntityListeners(EncryptionEntityListener.class)
-@EqualsAndHashCode(callSuper = true, exclude = { "sousModules", "taches", "travauxPratiquesList",
+@EqualsAndHashCode(callSuper = true, exclude = { "module", "sousModules", "taches", "travauxPratiquesList",
         "travauxDirigesList" })
-@ToString(exclude = { "sousModules", "taches", "travauxPratiquesList", "travauxDirigesList" })
+@ToString(exclude = { "module", "sousModules", "taches", "travauxPratiquesList", "travauxDirigesList" })
 public class Chapitre extends AuditableEntity {
 
     @Id
@@ -59,6 +59,11 @@ public class Chapitre extends AuditableEntity {
 
     @Enumerated(EnumType.STRING)
     private bouda.med.company.models.enums.StepType stepType;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "module_id")
+    private Modules module;
 
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)

@@ -17,9 +17,13 @@ public interface ModulesDao extends JpaRepository<Modules, String> {
     List<Modules> findByProjetProjectID(String projectId);
     List<Modules> findByEncadrantId(String userId);
     Optional<Modules> findByIdAndEncadrantId(String moduleId, String encadrantId);
-
-
     List<Modules> findByEncadrantIdAndProjetProjectID(String encadrantId, String projetId);
+
+    /** Récupère les sous-modules d'un module parent (relation réflexive) */
+    List<Modules> findByParentModuleId(String parentModuleId);
+
+    /** Récupère tous les modules racines (sans parent) */
+    List<Modules> findByParentModuleIsNull();
 
 
     // boolean existsByProjetProjectIDAndEncadrantId(String projectId, String encadrantId);

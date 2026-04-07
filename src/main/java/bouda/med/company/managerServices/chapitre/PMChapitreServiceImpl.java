@@ -6,11 +6,11 @@ import bouda.med.company.DTO.chapitre.ChapitreResDto;
 import bouda.med.company.DTO.tache.AjouterTacheDto;
 import bouda.med.company.DTO.tache.TachesResDto;
 import bouda.med.company.dao.ChapitreDao;
-import bouda.med.company.dao.SousModuleDao;
+import bouda.med.company.dao.ModulesDao;
 import bouda.med.company.dao.TachesDao;
 import bouda.med.company.exception.EntityNotFoundException;
 import bouda.med.company.models.Chapitre;
-import bouda.med.company.models.SousModules;
+import bouda.med.company.models.Modules;
 import bouda.med.company.models.Taches;
 import bouda.med.company.models.access.ProjectAccessChecker;
 import lombok.RequiredArgsConstructor;
@@ -27,22 +27,22 @@ import java.util.stream.Collectors;
 public class PMChapitreServiceImpl implements PMChapitreService {
 
     private final ChapitreDao chapitreRepository;
-    private final SousModuleDao sousModulesRepository;
+    private final ModulesDao modulesRepository;
     private final TachesDao tachesRepository;
     private final ProjectAccessChecker projectAccessChecker;
 
     @Override
     public ChapitreResDto create(AjouterChapitreDto dto) {
         // Vérifier l'accès au sous-module
-        projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), SousModules.class);
+        projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), Modules.class);
 
-        SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
-                .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
+        Modules module = modulesRepository.findById(dto.getSous_mo())
+                .orElseThrow(() -> new EntityNotFoundException("Module non trouvé"));
 
         Chapitre chapitre = Chapitre.builder()
                 .name(dto.getName())
                 .description(dto.getDescription())
-                .sousModules(sousModule)
+                .module(module)
                 .chapitreContent(dto.getChapitreContent())
                 .stepType(dto.getStepType())
                 .order(dto.getOrder())
@@ -63,17 +63,17 @@ public class PMChapitreServiceImpl implements PMChapitreService {
         for (AjouterChapitreAvecTachesDto dto : dtos) {
             try {
                 // Vérifier l'accès au sous-module
-                projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), SousModules.class);
+                projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), Modules.class);
 
-                SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
+                Modules module = modulesRepository.findById(dto.getSous_mo())
                         .orElseThrow(() -> new EntityNotFoundException(
-                                "Sous-module avec ID " + dto.getSous_mo() + " non trouvé"));
+                                "Module avec ID " + dto.getSous_mo() + " non trouvé"));
 
                 Chapitre chapitre = Chapitre.builder()
                         .name(dto.getName())
                         .description(dto.getDescription())
                         .chapitreContent(dto.getChapitreContent())
-                        .sousModules(sousModule)
+                        .module(module)
                         .stepType(dto.getStepType())
                         .order(dto.getOrder())
                         .build();
@@ -128,17 +128,17 @@ public class PMChapitreServiceImpl implements PMChapitreService {
                 }
 
                 // Vérifier l'accès au sous-module
-                projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), SousModules.class);
+                projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), Modules.class);
 
-                SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
+                Modules module = modulesRepository.findById(dto.getSous_mo())
                         .orElseThrow(() -> new EntityNotFoundException(
-                                "Sous-module non trouvé avec ID : " + dto.getSous_mo()));
+                                "Module non trouvé avec ID : " + dto.getSous_mo()));
 
                 Chapitre chapitre = Chapitre.builder()
                         .name(dto.getName())
                         .description(dto.getDescription())
                         .chapitreContent(dto.getChapitreContent())
-                        .sousModules(sousModule)
+                        .module(module)
                         .stepType(dto.getStepType())
                         .order(dto.getOrder())
                         .build();
@@ -170,11 +170,10 @@ public class PMChapitreServiceImpl implements PMChapitreService {
     }
 
     @Override
-    public List<ChapitreResDto> getBySousModule(String sousModuleId) {
-        // Vérifier l'accès au sous-module
-        projectAccessChecker.verifyAccessToEntity(sousModuleId, SousModules.class);
+    public List<ChapitreResDto> getBySousModule(String moduleId) {
+        projectAccessChecker.verifyAccessToEntity(moduleId, Modules.class);
 
-        return chapitreRepository.findBySousModulesId(sousModuleId).stream()
+        return chapitreRepository.findByModuleId(moduleId).stream()
                 .map(this::mapToDto)
                 .collect(Collectors.toList());
     }
@@ -192,11 +191,10 @@ public class PMChapitreServiceImpl implements PMChapitreService {
         if (dto.getDescription() != null)
             chapitre.setDescription(dto.getDescription());
         if (dto.getSous_mo() != null) {
-            // Vérifier l'accès au nouveau sous-module
-            projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), SousModules.class);
-            SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
-                    .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
-            chapitre.setSousModules(sousModule);
+            projectAccessChecker.verifyAccessToEntity(dto.getSous_mo(), Modules.class);
+            Modules module = modulesRepository.findById(dto.getSous_mo())
+                    .orElseThrow(() -> new EntityNotFoundException("Module non trouvé"));
+            chapitre.setModule(module);
         }
         if (dto.getStepType() != null) {
             chapitre.setStepType(dto.getStepType());
@@ -247,7 +245,7 @@ public class PMChapitreServiceImpl implements PMChapitreService {
                 .description(chapitre.getDescription())
                 .chapitreContent(chapitre.getChapitreContent())
                 .taches(tachesDtos)
-                .sousModuleId(chapitre.getSousModules() != null ? chapitre.getSousModules().getId() : null)
+                .sousModuleId(chapitre.getModule() != null ? chapitre.getModule().getId() : null)
                 .stepType(chapitre.getStepType())
                 .build();
     }

@@ -4,10 +4,10 @@ import bouda.med.company.DTO.chapitre.AjouterChapitreDto;
 import bouda.med.company.DTO.chapitre.ChapitreResDto;
 import bouda.med.company.DTO.tache.TachesResDto;
 import bouda.med.company.dao.ChapitreDao;
-import bouda.med.company.dao.SousModuleDao;
+import bouda.med.company.dao.ModulesDao;
 import bouda.med.company.exception.EntityNotFoundException;
 import bouda.med.company.models.Chapitre;
-import bouda.med.company.models.SousModules;
+import bouda.med.company.models.Modules;
 import bouda.med.company.models.access.ProjectAccessChecker;
 import bouda.med.company.models.Taches;
 import bouda.med.company.DTO.chapitre.AjouterChapitreAvecTachesDto;
@@ -27,20 +27,20 @@ import java.util.stream.Collectors;
 public class ChapitreUserService {
 
     private final ChapitreDao chapitreRepository;
-    private final SousModuleDao sousModulesRepository;
+    private final ModulesDao modulesRepository;
     private final ProjectAccessChecker accessChecker;
     private final TachesDao tachesRepository;
 
     public ChapitreResDto createChapitre(AjouterChapitreDto dto) {
-        accessChecker.verifyAccessToEntity(dto.getSous_mo(), SousModules.class);
+        accessChecker.verifyAccessToEntity(dto.getSous_mo(), Modules.class);
 
-        SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
-                .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
+        Modules module = modulesRepository.findById(dto.getSous_mo())
+                .orElseThrow(() -> new EntityNotFoundException("Module non trouvé"));
 
         Chapitre chapitre = Chapitre.builder()
                 .name(dto.getName())
                 .description(dto.getDescription())
-                .sousModules(sousModule)
+                .module(module)
                 .order(dto.getOrder())
                 .build();
 
@@ -51,14 +51,14 @@ public class ChapitreUserService {
     public ChapitreAvecTachesResDto createChapitreAvecTaches(AjouterChapitreAvecTachesDto dto) {
         //accessChecker.verifyAccessToEntity(dto.getSousModuleId(), SousModules.class);
 
-        SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
-                .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
+        Modules module = modulesRepository.findById(dto.getSous_mo())
+                .orElseThrow(() -> new EntityNotFoundException("Module non trouvé"));
 
         // Create the chapter
         Chapitre chapitre = Chapitre.builder()
                 .name(dto.getName())
                 .description(dto.getDescription())
-                .sousModules(sousModule)
+                .module(module)
                 .order(dto.getOrder())
                 .build();
 
@@ -100,10 +100,10 @@ public class ChapitreUserService {
         return mapToDto(chapitre);
     }
 
-    public List<ChapitreResDto> getChapitresBySousModule(String sousModuleId) {
-        accessChecker.verifyAccessToEntity(sousModuleId, SousModules.class);
+    public List<ChapitreResDto> getChapitresBySousModule(String moduleId) {
+        accessChecker.verifyAccessToEntity(moduleId, Modules.class);
 
-        return chapitreRepository.findBySousModulesId(sousModuleId).stream()
+        return chapitreRepository.findByModuleId(moduleId).stream()
                 .map(this::mapToDto)
                 .collect(Collectors.toList());
     }
@@ -117,10 +117,10 @@ public class ChapitreUserService {
         if (dto.getName() != null) chapitre.setName(dto.getName());
         if (dto.getDescription() != null) chapitre.setDescription(dto.getDescription());
         if (dto.getSous_mo() != null) {
-            accessChecker.verifyAccessToEntity(dto.getSous_mo(), SousModules.class);
-            SousModules sousModule = sousModulesRepository.findById(dto.getSous_mo())
-                    .orElseThrow(() -> new EntityNotFoundException("Sous-module non trouvé"));
-            chapitre.setSousModules(sousModule);
+            accessChecker.verifyAccessToEntity(dto.getSous_mo(), Modules.class);
+            Modules module = modulesRepository.findById(dto.getSous_mo())
+                    .orElseThrow(() -> new EntityNotFoundException("Module non trouvé"));
+            chapitre.setModule(module);
         }
 
         Chapitre updated = chapitreRepository.save(chapitre);
@@ -156,8 +156,8 @@ public class ChapitreUserService {
                 .name(chapitre.getName())
                 .description(chapitre.getDescription())
                 .taches(tachesDtos)
-                .sousModuleId(chapitre.getSousModules() != null ? 
-                        chapitre.getSousModules().getId() : null)
+                .sousModuleId(chapitre.getModule() != null ? 
+                        chapitre.getModule().getId() : null)
                 .build();
     }
 
@@ -181,8 +181,8 @@ public class ChapitreUserService {
                 .name(chapitre.getName())
                 .description(chapitre.getDescription())
                 .taches(tachesDtos)
-                .sousModuleId(chapitre.getSousModules() != null ? 
-                        chapitre.getSousModules().getId() : null)
+                .sousModuleId(chapitre.getModule() != null ? 
+                        chapitre.getModule().getId() : null)
                 .build();
     }
 }

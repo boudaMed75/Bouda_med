@@ -1,8 +1,8 @@
 package bouda.med.company.managerServices.health.tp;
 
-import bouda.med.company.dao.SousModulesDao;
+import bouda.med.company.dao.ModulesDao;
 import bouda.med.company.dao.TravauxPratiquesDao;
-import bouda.med.company.models.SousModules;
+import bouda.med.company.models.Modules;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,7 +26,7 @@ import java.util.stream.Collectors;
 @Transactional(readOnly = true)
 public class TpHealthServiceImpl implements TpHealthService {
 
-    private final SousModulesDao sousModulesDao;
+    private final ModulesDao modulesDao;
     private final TravauxPratiquesDao travauxPratiquesDao;
 
     // -------------------------------------------------------------------------
@@ -34,17 +34,17 @@ public class TpHealthServiceImpl implements TpHealthService {
     // -------------------------------------------------------------------------
 
     @Override
-    public TpHealthAlert checkSousModule(String sousModuleId) {
-        SousModules sousModule = sousModulesDao.findById(sousModuleId)
+    public TpHealthAlert checkSousModule(String moduleId) {
+        Modules module = modulesDao.findById(moduleId)
                 .orElseThrow(() -> new NoSuchElementException(
-                        "Sous-module introuvable avec l'id : " + sousModuleId));
+                        "Module introuvable avec l'id : " + moduleId));
 
-        return evaluate(sousModule);
+        return evaluate(module);
     }
 
     @Override
     public List<TpHealthAlert> checkModule(String moduleId) {
-        return sousModulesDao.findByModuleId(moduleId)
+        return modulesDao.findByParentModuleId(moduleId)
                 .stream()
                 .map(this::evaluate)
                 .filter(alert -> alert != null)
@@ -53,8 +53,9 @@ public class TpHealthServiceImpl implements TpHealthService {
 
     @Override
     public List<TpHealthAlert> checkProject(String projectId) {
-        return sousModulesDao.findByProjectId(projectId)
+        return modulesDao.findByProjetProjectID(projectId)
                 .stream()
+                .filter(m -> m.getIs_sub_module() != null && m.getIs_sub_module())
                 .map(this::evaluate)
                 .filter(alert -> alert != null)
                 .collect(Collectors.toList());
@@ -71,23 +72,20 @@ public class TpHealthServiceImpl implements TpHealthService {
      * @param sousModule le sous-module à évaluer
      * @return une {@link TpHealthAlert} si un déficit est détecté, sinon null
      */
-    private TpHealthAlert evaluate(SousModules sousModule) {
-        // Impossible de calculer si la date de début n'est pas définie
-        if (sousModule.getStart_date() == null) {
+    private TpHealthAlert evaluate(Modules module) {
+        if (module.getStart_date() == null) {
             return null;
         }
 
-        int weeksElapsed = calculateWeeksElapsed(sousModule.getStart_date(), sousModule.getEnd_date());
+        int weeksElapsed = calculateWeeksElapsed(module.getStart_date(), module.getEnd_date());
 
-        // Avant la première semaine complète, aucun TP n'est obligatoirement attendu
         if (weeksElapsed <= 0) {
             return null;
         }
 
         int tpsAttendus = weeksElapsed;
-        int tpsCrees = travauxPratiquesDao.findBySousModulesId(sousModule.getId()).size();
+        int tpsCrees = travauxPratiquesDao.findByModuleId(module.getId()).size();
 
-        // Tout est en ordre
         if (tpsCrees >= tpsAttendus) {
             return null;
         }
@@ -95,22 +93,22 @@ public class TpHealthServiceImpl implements TpHealthService {
         int manquants = tpsAttendus - tpsCrees;
 
         String message = String.format(
-                "ALERTE : Le sous-module \"%s\" devrait avoir au moins %d TP(s) " +
+                "ALERTE : Le module \"%s\" devrait avoir au moins %d TP(s) " +
                 "(%d semaine(s) écoulée(s) depuis le %s), mais seulement %d " +
                 "TP(s) ont été créés. Il manque %d TP(s).",
-                sousModule.getName(),
+                module.getName(),
                 tpsAttendus,
                 weeksElapsed,
-                sousModule.getStart_date(),
+                module.getStart_date(),
                 tpsCrees,
                 manquants
         );
 
         return TpHealthAlert.builder()
-                .sousModuleId(sousModule.getId())
-                .sousModuleName(sousModule.getName())
-                .startDate(sousModule.getStart_date())
-                .endDate(sousModule.getEnd_date())
+                .sousModuleId(module.getId())
+                .sousModuleName(module.getName())
+                .startDate(module.getStart_date())
+                .endDate(module.getEnd_date())
                 .weeksElapsed(weeksElapsed)
                 .tpsAttendus(tpsAttendus)
                 .tpsCrees(tpsCrees)

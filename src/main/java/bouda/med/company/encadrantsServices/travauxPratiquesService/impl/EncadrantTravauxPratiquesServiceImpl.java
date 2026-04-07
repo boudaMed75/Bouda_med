@@ -8,12 +8,12 @@ import bouda.med.company.DTO.exercice.ExerciceResDto;
 import bouda.med.company.DTO.travauxPratiques.AjouterTravauxPratiquesDto;
 import bouda.med.company.DTO.travauxPratiques.TravauxPratiquesResDto;
 import bouda.med.company.dao.ChapitreDao;
-import bouda.med.company.dao.SousModuleDao;
+import bouda.med.company.dao.ModulesDao;
 import bouda.med.company.dao.TravauxPratiquesDao;
 import bouda.med.company.encadrantsServices.travauxPratiquesService.EncadrantTravauxPratiquesService;
 import bouda.med.company.models.Chapitre;
 import bouda.med.company.models.Exercice;
-import bouda.med.company.models.SousModules;
+import bouda.med.company.models.Modules;
 import bouda.med.company.models.TravauxPratiques;
 import bouda.med.company.models.access.ProjectAccessChecker;
 import bouda.med.company.services.filemanagement.FileStorageService;
@@ -31,18 +31,18 @@ import java.util.stream.Collectors;
 public class EncadrantTravauxPratiquesServiceImpl implements EncadrantTravauxPratiquesService {
 
     private final TravauxPratiquesDao travauxPratiquesDao;
-    private final SousModuleDao sousModuleDao;
+    private final ModulesDao modulesDao;
     private final FileStorageService fileStorageService;
     private final ChapitreDao chapitreDao;
     private final ProjectAccessChecker projectAccessChecker;
 
     @Override
     public TravauxPratiquesResDto create(AjouterTravauxPratiquesDto dto) {
-        projectAccessChecker.verifyAccessToEntity(dto.getSousModuleId(), SousModules.class);
+        projectAccessChecker.verifyAccessToEntity(dto.getSousModuleId(), Modules.class);
 
-        SousModules sousModule = sousModuleDao.findById(dto.getSousModuleId())
+        Modules module = modulesDao.findById(dto.getSousModuleId())
                 .orElseThrow(() -> new EntityNotFoundException(
-                        "SousModule not found with id: " + dto.getSousModuleId()));
+                        "Module not found with id: " + dto.getSousModuleId()));
 
         TravauxPratiques tp = TravauxPratiques.builder()
                 .titre(dto.getTitre())
@@ -51,7 +51,7 @@ public class EncadrantTravauxPratiquesServiceImpl implements EncadrantTravauxPra
                 .preRequis(dto.getPreRequis())
                 .indications(dto.getIndications())
                 .pointsAbordes(dto.getPointsAbordes())
-                .sousModules(sousModule)
+                .module(module)
                 .build();
 
         if (dto.getExercices() != null) {
@@ -75,10 +75,10 @@ public class EncadrantTravauxPratiquesServiceImpl implements EncadrantTravauxPra
     }
 
     @Override
-    public List<TravauxPratiquesResDto> getBySousModule(String sousModuleId) {
-        projectAccessChecker.verifyAccessToEntity(sousModuleId, SousModules.class);
+    public List<TravauxPratiquesResDto> getBySousModule(String moduleId) {
+        projectAccessChecker.verifyAccessToEntity(moduleId, Modules.class);
 
-        return travauxPratiquesDao.findBySousModulesId(sousModuleId).stream()
+        return travauxPratiquesDao.findByModuleId(moduleId).stream()
                 .map(this::mapToDto)
                 .collect(Collectors.toList());
     }
@@ -118,12 +118,12 @@ public class EncadrantTravauxPratiquesServiceImpl implements EncadrantTravauxPra
         TravauxPratiques tp = travauxPratiquesDao.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("TravauxPratiques not found with id: " + id));
 
-        SousModules sousModules = tp.getSousModules();
-        if (sousModules == null || sousModules.getDirectory() == null) {
-            throw new IllegalStateException("SousModule directory not initialized.");
+        Modules module = tp.getModule();
+        if (module == null || module.getDirectory() == null) {
+            throw new IllegalStateException("Module directory not initialized.");
         }
 
-        String fileName = fileStorageService.storeFile(sousModules.getDirectory().getId(), file);
+        String fileName = fileStorageService.storeFile(module.getDirectory().getId(), file);
         tp.setFileUrl(fileName);
 
         TravauxPratiques saved = travauxPratiquesDao.save(tp);
@@ -182,7 +182,7 @@ public class EncadrantTravauxPratiquesServiceImpl implements EncadrantTravauxPra
                 .preRequis(tp.getPreRequis())
                 .indications(tp.getIndications())
                 .pointsAbordes(tp.getPointsAbordes())
-                .sousModuleId(tp.getSousModules() != null ? tp.getSousModules().getId() : null)
+                .sousModuleId(tp.getModule() != null ? tp.getModule().getId() : null)
                 .fileUrl(tp.getFileUrl())
                 .chapitresCouverts(chapitres)
                 .exercices(exos)
@@ -195,7 +195,7 @@ public class EncadrantTravauxPratiquesServiceImpl implements EncadrantTravauxPra
                 .name(ch.getName())
                 .description(ch.getDescription())
                 .chapitreContent(ch.getChapitreContent())
-                .sousModuleId(ch.getSousModules() != null ? ch.getSousModules().getId() : null)
+                .sousModuleId(ch.getModule() != null ? ch.getModule().getId() : null)
                 .stepType(ch.getStepType())
                 .build();
     }

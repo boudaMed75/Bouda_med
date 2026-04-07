@@ -25,7 +25,6 @@ public class EntityAccessAspect {
     
     private final ProjectAccessAspect projectAccessAspect;
     private final ModulesDao modulesRepository;
-    private final SousModulesDao sousModulesRepository;
     private final ChapitreDao chapitreRepository;
     private final TachesDao tachesRepository;
     private final CertificateService certificateService;
@@ -52,23 +51,24 @@ public class EntityAccessAspect {
                     .id(module.getProjet().getProjectID())
                     .certificat(certificateService.hasFullAccess(module.getId(),securityUtils.getCurrentUserIdOrThrow())).build();
             
-        } else if (entityType == SousModules.class) {
-            SousModules sousModule = sousModulesRepository.findById(entityId)
-                    .orElseThrow(() -> new RuntimeException("Sous-module non trouvé"));
+        } else if (entityType == SousModules.class || entityType == Modules.class) {
+            // SousModules supprimé : les sous-modules sont maintenant des Modules avec parentModule
+            Modules module = modulesRepository.findById(entityId)
+                    .orElseThrow(() -> new RuntimeException("Module non trouvé"));
             return RequestAccessDTO.builder()
-                    .id(sousModule.getModule().getProjet().getProjectID())
-                    .certificat(certificateService.hasFullAccess(sousModule.getId(), securityUtils.getCurrentUserIdOrThrow())).build();
+                    .id(module.getProjet().getProjectID())
+                    .certificat(certificateService.hasFullAccess(module.getId(), securityUtils.getCurrentUserIdOrThrow())).build();
         } else if (entityType == Chapitre.class) {
             Chapitre chapitre = chapitreRepository.findById(entityId)
                     .orElseThrow(() -> new RuntimeException("Chapitre non trouvé"));
             return RequestAccessDTO.builder()
-                    .id(chapitre.getSousModules().getModule().getProjet().getProjectID())
+                    .id(chapitre.getModule().getProjet().getProjectID())
                     .certificat(certificateService.hasFullAccess(chapitre.getId(), securityUtils.getCurrentUserIdOrThrow())).build();
         } else if (entityType == Taches.class) {
             Taches tache = tachesRepository.findById(entityId)
                     .orElseThrow(() -> new RuntimeException("Tâche non trouvée"));
             return RequestAccessDTO.builder()
-                    .id(tache.getChapitre().getSousModules().getModule().getProjet().getProjectID())
+                    .id(tache.getChapitre().getModule().getProjet().getProjectID())
                     .certificat(certificateService.hasFullAccess(tache.getId(), securityUtils.getCurrentUserIdOrThrow())).build();
         }
         throw new IllegalArgumentException("Type d'entité non supporté: " + entityType.getSimpleName());

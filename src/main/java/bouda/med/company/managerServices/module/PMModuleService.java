@@ -14,4 +14,6 @@ public interface PMModuleService {
     List<ModuleWithEncadrantDto> getModulessByProjectId(String projectId);
     List<ModuleWithEncadrantDto> getModulessByUserId(String userId);
     Map<String, String> getModuleIdAndNamesByProjectId(String projectId);
+    List<ModuleWithEncadrantDto> getModulesByParentId(String parentId);
+    List<ModuleWithEncadrantDto> getModulesByDomaineId(String domaineId);
 }

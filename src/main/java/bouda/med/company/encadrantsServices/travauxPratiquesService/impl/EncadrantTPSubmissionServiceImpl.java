@@ -7,7 +7,7 @@ import bouda.med.company.encadrantsServices.travauxPratiquesService.EncadrantTPS
 import bouda.med.company.models.TPSubmission;
 import bouda.med.company.models.TravauxPratiques;
 import bouda.med.company.models.access.ProjectAccessChecker;
-import bouda.med.company.models.SousModules;
+import bouda.med.company.models.Modules;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,8 +28,8 @@ public class EncadrantTPSubmissionServiceImpl implements EncadrantTPSubmissionSe
         TravauxPratiques tp = travauxPratiquesDao.findById(tpId)
                 .orElseThrow(() -> new EntityNotFoundException("TravauxPratiques not found with id: " + tpId));
 
-        if (tp.getSousModules() != null) {
-            accessChecker.verifyAccessToEntity(tp.getSousModules().getId(), SousModules.class);
+        if (tp.getModule() != null) {
+            accessChecker.verifyAccessToEntity(tp.getModule().getId(), Modules.class);
         }
 
         return tpSubmissionDao.findByTravauxPratiquesId(tpId).stream()
@@ -43,9 +43,9 @@ public class EncadrantTPSubmissionServiceImpl implements EncadrantTPSubmissionSe
                 .orElseThrow(() -> new EntityNotFoundException("Submission not found with id: " + submissionId));
 
         // Security Check: Ensure Encadrant has access to the TP of this submission
-        if (submission.getTravauxPratiques() != null && submission.getTravauxPratiques().getSousModules() != null) {
-            accessChecker.verifyAccessToEntity(submission.getTravauxPratiques().getSousModules().getId(),
-                    SousModules.class);
+        if (submission.getTravauxPratiques() != null && submission.getTravauxPratiques().getModule() != null) {
+            accessChecker.verifyAccessToEntity(submission.getTravauxPratiques().getModule().getId(),
+                    Modules.class);
         }
 
         submission.setNote(gradeDto.getNote());

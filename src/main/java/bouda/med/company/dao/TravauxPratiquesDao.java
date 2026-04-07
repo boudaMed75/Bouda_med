@@ -8,5 +8,5 @@ import java.util.List;
 
 @Repository
 public interface TravauxPratiquesDao extends JpaRepository<TravauxPratiques, String> {
-    List<TravauxPratiques> findBySousModulesId(String sousModulesId);
+    List<TravauxPratiques> findByModuleId(String moduleId);
 }

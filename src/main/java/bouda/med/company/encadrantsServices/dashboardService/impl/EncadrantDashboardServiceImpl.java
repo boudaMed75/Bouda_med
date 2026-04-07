@@ -9,7 +9,6 @@ import bouda.med.company.dao.ModulesDao;
 import bouda.med.company.encadrantsServices.dashboardService.EncadrantDashboardService;
 import bouda.med.company.models.Modules;
 import bouda.med.company.models.Projet;
-import bouda.med.company.models.SousModules;
 import bouda.med.company.security.SecurityUtils;
 import bouda.med.company.services.ProjetService.ProjetService;
 import lombok.RequiredArgsConstructor;
@@ -78,7 +77,7 @@ public class EncadrantDashboardServiceImpl implements EncadrantDashboardService 
                 .build();
     }
 
-    private SousModuleFullDto mapSousModuleToFullDto(SousModules sm) {
+    private SousModuleFullDto mapSousModuleToFullDto(Modules sm) {
         List<DashboardContentSummaryDto> chapitres = (sm.getChapitres() == null) ? new ArrayList<>()
                 : sm.getChapitres().stream()
                         .map(c -> new DashboardContentSummaryDto(c.getId(), c.getName(),
@@ -101,7 +100,7 @@ public class EncadrantDashboardServiceImpl implements EncadrantDashboardService 
                 .id(sm.getId())
                 .name(sm.getName())
                 .description(sm.getDescription())
-                .active(sm.getActive()) // Using 'active' as per SousModules entity definition
+                .active(sm.getIs_active())
                 .chapitres(chapitres)
                 .travauxDiriges(tds)
                 .travauxPratiques(tps)

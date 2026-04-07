@@ -19,5 +19,9 @@ public class ModuleWithEncadrantDto {
     private Date end_date;
     private Double note_mo;
     private String code_module;
+    private String type;
+    private Boolean is_active;
+    private Boolean is_sub_module;
+    private Boolean has_sub_module;
     private EncadrantSimpleDto encadrant;
 }

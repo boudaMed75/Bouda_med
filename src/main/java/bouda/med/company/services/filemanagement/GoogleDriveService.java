@@ -44,7 +44,7 @@ public class GoogleDriveService {
             InputStream in = GoogleDriveService.class.getResourceAsStream("/google-credentials.json");
             if (in == null) {
                 log.error("Resource not found: /google-credentials.json");
-                throw new RuntimeException("Resource not found: /google-credentials.json");
+                throw new IOException("Resource not found: /google-credentials.json");
             }
 
             GoogleCredential credential = GoogleCredential.fromStream(in)

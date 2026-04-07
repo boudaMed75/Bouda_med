@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import jakarta.transaction.Transactional;
 
 import bouda.med.company.models.Chapitre;
-import bouda.med.company.models.SousModules;
+import bouda.med.company.models.Modules;
 
 @Repository
 public interface ChapitreDao extends JpaRepository<Chapitre, String> {
@@ -19,19 +19,19 @@ public interface ChapitreDao extends JpaRepository<Chapitre, String> {
 
     Optional<Chapitre> findTopByOrderByIdDesc();
 
-    List<Chapitre> findBySousModules(SousModules sousModules);
+    List<Chapitre> findByModule(Modules module);
 
-    List<Chapitre> findBySousModulesId(String sousModuleId);
+    List<Chapitre> findByModuleId(String moduleId);
 
-    List<Chapitre> findBySousModules_Module_Projet_ProjectID(String projectId);
+    List<Chapitre> findByModule_Projet_ProjectID(String projectId);
 
-    List<Chapitre> findBySousModules_Module_Id(String moduleId);
+    List<Chapitre> findByModule_Id(String moduleId);
 
     /**
-     * Delete all chapters by sub-module ID
+     * Delete all chapters by module ID
      */
     @Modifying
     @Transactional
-    @Query("DELETE FROM Chapitre c WHERE c.sousModules.id = :sousModuleId")
-    void deleteBySousModuleId(String sousModuleId);
+    @Query("DELETE FROM Chapitre c WHERE c.module.id = :moduleId")
+    void deleteByModuleId(String moduleId);
 }

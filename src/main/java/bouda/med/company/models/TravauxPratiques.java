@@ -16,8 +16,8 @@ import java.util.UUID;
 @Builder
 @Entity
 @EntityListeners(EncryptionEntityListener.class)
-@EqualsAndHashCode(callSuper = true, exclude = { "sousModules", "chapitresCouverts", "submissions", "exercices" })
-@ToString(exclude = { "sousModules", "chapitresCouverts", "submissions", "exercices" })
+@EqualsAndHashCode(callSuper = true, exclude = { "module", "sousModules", "chapitresCouverts", "submissions", "exercices" })
+@ToString(exclude = { "module", "sousModules", "chapitresCouverts", "submissions", "exercices" })
 public class TravauxPratiques extends AuditableEntity {
 
     @Id
@@ -47,6 +47,11 @@ public class TravauxPratiques extends AuditableEntity {
     private String pointsAbordes;
 
     private String fileUrl;
+
+    @JsonIgnore
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "module_id")
+    private Modules module;
 
     @JsonIgnore
     @ManyToOne(fetch = FetchType.LAZY)
